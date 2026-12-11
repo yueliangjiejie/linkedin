@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-11T22:48:30.547Z",
+  "assets": {
+    "/images/annotated-scorecard.png": {
+      "path": "/images/annotated-scorecard.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#070708",
+        "#141617",
+        "#63796a",
+        "#4e6659",
+        "#282325"
+      ],
+      "contentDescription": "一只手握红色笔，在绿色桌面的打印文书上划线批注，旁边有笔记本电脑，人物身穿黑色外套。",
+      "subjectTags": [
+        "手",
+        "红笔",
+        "文档批注",
+        "办公桌",
+        "笔记本电脑",
+        "编辑"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-11T22:48:30.547Z",
+      "sourceEtag": "d74c2b5719731106fba0f39da7fff07a"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-11T22:48:30.547Z"
+  }
+}

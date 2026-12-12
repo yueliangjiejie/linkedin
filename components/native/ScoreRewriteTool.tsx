@@ -129,7 +129,7 @@ function ScoreCard({
           const ratio = dim.max > 0 ? dim.score / dim.max : 0;
           const fillClass =
             ratio >= 1 ? "score-fill-ok" : ratio >= 0.7 ? "score-fill-mid" : ratio >= 0.4 ? "score-fill-low" : "score-fill-bad";
-          const expandable = dim.info.length > 0 || dim.findings.length > 0;
+          const expandable = dim.findings.length > 0;
           const head = (
             <div className="score-dim-head">
               <span className="score-dim-label">
@@ -204,6 +204,11 @@ function ScoreCard({
             <div className="score-row" key={dim.id} style={{ "--i": String(index) } as CSSProperties}>
               {head}
               {bar}
+              {dim.info.map((info) => (
+                <p key={info} className="score-note-info">
+                  {info}
+                </p>
+              ))}
             </div>
           );
         })}
@@ -344,22 +349,7 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
         />
         <div className="score-tool-note">
           <span>{ready ? s.charCount.replace("{n}", String(text.replace(/\s+/g, "").length)) : null}</span>
-          <button
-            type="button"
-            className="score-example"
-            data-shipsite-example
-            onClick={() => {
-              setTask("profile");
-              setText(s.exampleText);
-              textRef.current?.focus();
-            }}
-          >
-            {s.exampleLabel}
-          </button>
         </div>
-        <p className="score-example-credit" data-shipsite-example-credit>
-          {s.exampleCredit}
-        </p>
       </div>
       <PrimaryAction
         data-jtbd-action=""

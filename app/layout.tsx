@@ -5,6 +5,14 @@
 // the site's recipe sheet. app/frame.css (the platform's layout kit: the page's
 // lines, spacing and type scale) comes first, so the site's own sheet wins on
 // every look.
+// Self-hosted fonts (OFL, @fontsource, exact pinned versions): the same faces
+// the site's design direction names, served from the site's own hashed assets
+// instead of fonts.googleapis.com — no third-party host at runtime (P51), so
+// page load never waits on an outside connection. Imported before frame.css so
+// @font-face is registered ahead of every rule that names the families.
+import "@fontsource/noto-sans-sc/400.css";
+import "@fontsource/noto-sans-sc/700.css";
+import "@fontsource/zcool-qingke-huangyou/400.css";
 import "./frame.css";
 import "./globals.css";
 import { AnalyticsTags } from "../components/AnalyticsTags";

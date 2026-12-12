@@ -380,26 +380,7 @@ button.ss-secondary:active, a.ss-secondary:active {
   font-size: 0.88rem;
   color: var(--text-muted);
 }
-.score-example {
-  appearance: none;
-  background: none;
-  border: 0;
-  padding: 0.35rem 0;
-  margin: 0;
-  color: var(--secondary-ink);
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  cursor: pointer;
-}
-.score-example:hover { color: var(--accent-ink); }
-.score-example-credit {
-  margin: 0;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
+
 
 /* ---- 评分进行中 ---- */
 .score-status {
@@ -518,8 +499,7 @@ button.ss-secondary:active, a.ss-secondary:active {
   transition: transform 150ms ease-out;
 }
 .score-row[open] .score-dim-mark { transform: rotate(45deg); }
-.score-row:not([open]) .score-note-info,
-.score-row:not([open]) .score-findings { display: none; }
+details.score-row:not([open]) .score-findings { display: none; }
 .score-rows { display: grid; gap: 0.35rem; }
 .score-row {
   display: grid;
@@ -753,7 +733,8 @@ button.ss-secondary:active, a.ss-secondary:active {
 .doc-lede { color: var(--text-muted); margin: 0; }
 .doc-section { margin-top: 2.75rem; }
 .doc-section h2 { font-size: var(--text-title); margin: 0 0 0.6rem; }
-.doc-section > p { margin: 0.4rem 0 0; }
+.doc-section > p { margin: 0.75rem 0 0; }
+.doc-section > p + p { margin-top: 1rem; }
 .doc-list { list-style: none; margin: 0.75rem 0 0; padding: 0; }
 .doc-list li + li { margin-top: 1rem; }
 .doc-list strong { display: block; margin-bottom: 0.15rem; }
@@ -836,7 +817,8 @@ button.ss-secondary:active, a.ss-secondary:active {
 .compare-table th, .compare-table td { padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .compare-table th + th, .compare-table td + td { text-align: right; }
 .compare-table thead th { background: var(--surface-alt); }
-.table-note, .table-caption { color: var(--text-muted); margin: 0.6rem 0 0; font-size: 0.9375rem; }
+.table-note, .table-caption { color: var(--text-muted); margin: 0.75rem 0 0; font-size: 0.9375rem; }
+.table-note + .table-note, .table-caption + .table-note, .table-note + .table-caption { margin-top: 1rem; }
 
 /* 评分工具：宽屏两栏时结果列限高滚动，输入、按钮与结果同屏（一屏内完成评分流程） */
 @container ss-tool (min-width: 46rem) {

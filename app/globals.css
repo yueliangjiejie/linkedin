@@ -146,7 +146,6 @@ a:hover { text-decoration-color: var(--accent); }
 /* ---- 页眉 ---- */
 .ss-header {
   background: var(--surface);
-  border-block-end: 1px solid var(--line);
 }
 .ss-header-row {
   display: flex;
@@ -708,7 +707,6 @@ details.score-row:not([open]) .score-findings { display: none; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 0.7rem;
-  border-block-start: 1px solid rgb(255 255 255 / 0.12);
   margin-block-start: 2.2rem;
   padding-block: 1.2rem;
   font-size: 0.82rem;
@@ -785,7 +783,11 @@ details.score-row:not([open]) .score-findings { display: none; }
 .toggle-btn:active { background: var(--secondary-line); }
 .toggle-btn.is-on { background: var(--secondary); border-color: var(--secondary); color: #ffffff; }
 .toggle-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.plans-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+/* The plans run full-width, one tier per row, wider than the article's
+   46rem measure: three narrow columns set the tiers' body text at ~13 CJK
+   characters a line; the wide rows keep it in the comfortable 45-75 range. */
+.plans { width: 60rem; margin-inline: calc(50% - 30rem); }
+.plans-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: stretch; }
 .plan-card {
   position: relative;
   display: flex;
@@ -810,7 +812,7 @@ details.score-row:not([open]) .score-findings { display: none; }
 .plan-cta { margin-top: 1rem; width: 100%; }
 .plan-freenote { color: var(--text-muted); font-size: 0.9375rem; margin: 0.75rem 0 0; }
 .plan-marks { color: var(--text-muted); font-size: 0.8125rem; margin: 0.5rem 0 0; }
-@media (max-width: 56.25rem) { .plans-grid { grid-template-columns: 1fr; } }
+@media (max-width: 64rem) { .plans { width: auto; margin-inline: 0; } }
 
 .table-scroll { overflow-x: auto; }
 .compare-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); font-size: 0.95rem; }

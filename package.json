@@ -16,6 +16,8 @@
     "cf-preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
+    "@fontsource/noto-sans-sc": "5.3.2",
+    "@fontsource/zcool-qingke-huangyou": "5.3.0",
     "@opennextjs/cloudflare": "1.20.16",
     "@waffo/pancake-ts": "0.30.0",
     "fflate": "0.8.3",

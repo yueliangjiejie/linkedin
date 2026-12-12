@@ -45,7 +45,7 @@ export type ReasonCode =
 const zh = {
   skipLink: "跳到主内容",
   menu: "菜单",
-  headerCta: "开始免费评分",
+  headerCta: "粘贴文本，开始免费评分",
 
   docBackToTool: "回到评分卡，免费再测一次",
 

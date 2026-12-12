@@ -716,10 +716,10 @@ button.ss-secondary:active, a.ss-secondary:active {
 /* ===== 内页共用：法务文档、联系页、定价页 ===== */
 .doc { max-width: 46rem; margin: 0 auto; }
 .doc-head { margin: 2.5rem 0 0.5rem; }
-.doc-head h1 { font-size: 2.1rem; line-height: 1.25; margin: 0 0 0.75rem; }
+.doc-head h1 { font-size: var(--text-display); line-height: 1.15; margin: 0 0 0.75rem; }
 .doc-lede { color: var(--text-muted); margin: 0; }
 .doc-section { margin-top: 2.75rem; }
-.doc-section h2 { font-size: 1.3rem; margin: 0 0 0.6rem; }
+.doc-section h2 { font-size: var(--text-title); margin: 0 0 0.6rem; }
 .doc-section > p { margin: 0.4rem 0 0; }
 .doc-list { list-style: none; margin: 0.75rem 0 0; padding: 0; }
 .doc-list li + li { margin-top: 1rem; }
@@ -803,3 +803,12 @@ button.ss-secondary:active, a.ss-secondary:active {
 .compare-table th + th, .compare-table td + td { text-align: right; }
 .compare-table thead th { background: var(--surface-alt); }
 .table-note, .table-caption { color: var(--text-muted); margin: 0.6rem 0 0; font-size: 0.9375rem; }
+
+/* 评分工具：宽屏两栏时结果列限高滚动，输入、按钮与结果同屏（一屏内完成评分流程） */
+@container ss-tool (min-width: 46rem) {
+  .ss-tool-body[data-split] .score-rows {
+    overflow-y: auto;
+    max-height: min(42vh, 380px);
+    padding-inline-end: 0.25rem;
+  }
+}

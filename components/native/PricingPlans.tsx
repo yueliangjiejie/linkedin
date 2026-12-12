@@ -23,9 +23,8 @@ export type PricingLabels = {
 };
 
 /**
- * The pricing surface: a billing-period toggle over five tiers (both the
- * monthly and the annual set are server-rendered into the HTML; the toggle
- * only switches which set is visible). The site launches free-first
+ * The pricing surface: a billing-period toggle over three tiers. Only the
+ * active billing set is rendered, so each fact appears once in the HTML. The site launches free-first
  * (publicSalesAllowed=false): paid plans carry a coming-soon note instead of
  * a checkout control; the CTA markup goes in when payments are turned on.
  */
@@ -60,20 +59,17 @@ export default function PricingPlans({
         </button>
       </div>
       <ul className="plans-grid" data-billing={billing}>
-        {month.map((tier, index) => (
-          <PlanCard key={`m${index}-${tier.id}`} tier={tier} hidden={billing !== "month"} labels={labels} />
-        ))}
-        {year.map((tier, index) => (
-          <PlanCard key={`y${index}-${tier.id}`} tier={tier} hidden={billing !== "year"} labels={labels} />
+        {(billing === "month" ? month : year).map((tier, index) => (
+          <PlanCard key={`${billing === "month" ? "m" : "y"}${index}-${tier.id}`} tier={tier} labels={labels} />
         ))}
       </ul>
     </div>
   );
 }
 
-function PlanCard({ tier, hidden, labels }: { tier: PlanTier; hidden: boolean; labels: PricingLabels }) {
+function PlanCard({ tier, labels }: { tier: PlanTier; labels: PricingLabels }) {
   return (
-    <li className="plan-card" hidden={hidden} data-tier={tier.id}>
+    <li className="plan-card" data-tier={tier.id}>
       <div className="plan-head">
         <h3>{tier.name}</h3>
         {tier.badge ? <span className="plan-badge">{tier.badge}</span> : null}

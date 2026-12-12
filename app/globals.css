@@ -537,6 +537,7 @@ button.ss-secondary:active, a.ss-secondary:active {
   border-radius: 8px;
   padding: 0.6rem 0.85rem;
 }
+.score-rewrite-title { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
 .score-rewrite-from {
   margin: 0;
   color: var(--text-muted);

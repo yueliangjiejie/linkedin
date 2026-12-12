@@ -149,6 +149,7 @@ function ScoreCard({
                         <span className="score-finding">{fill(s.reasons[finding.code], { w: finding.from })}</span>
                         {finding.from || finding.to ? (
                           <div className="score-rewrite">
+                            <p className="score-rewrite-title">{s.rewriteTitle}</p>
                             {finding.from ? (
                               <p className="score-rewrite-from">
                                 {s.fromLabel}：{finding.from}

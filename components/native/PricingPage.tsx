@@ -58,13 +58,13 @@ export default function PricingPage({ route, content }: { route: Route; content:
   };
 
   const proBullets = [
-    "每月 200 次云端改写",
+    "改写配额按个人使用计算",
     "八个维度与改写对照全部解锁",
     "改写对照一键复制，评分报告一键导出",
     "云端改写排队优先",
   ];
   const teamBullets = [
-    "每月 600 次云端改写",
+    "改写配额按团队共享",
     "3 个席位，适合小团队",
     "团队统一的语气规范与关键词库",
     "云端改写最高优先级",

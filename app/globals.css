@@ -488,6 +488,38 @@ button.ss-secondary:active, a.ss-secondary:active {
   font-size: 0.92rem;
   font-weight: 600;
 }
+.score-report-link { justify-self: start; }
+.score-side {
+  display: grid;
+  gap: 0.5rem;
+  align-content: center;
+  min-width: 0;
+  flex: 1;
+}
+.score-dim-toggle {
+  cursor: pointer;
+  list-style: none;
+}
+.score-dim-toggle::-webkit-details-marker { display: none; }
+.score-dim-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.score-dim-mark {
+  display: inline-block;
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  margin-inline-end: 0.45rem;
+  border: 2px solid currentColor;
+  border-block-start: none;
+  border-inline-start: none;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease-out;
+}
+.score-row[open] .score-dim-mark { transform: rotate(45deg); }
+.score-row:not([open]) .score-note-info,
+.score-row:not([open]) .score-findings { display: none; }
 .score-rows { display: grid; gap: 0.35rem; }
 .score-row {
   display: grid;
@@ -809,7 +841,7 @@ button.ss-secondary:active, a.ss-secondary:active {
 @container ss-tool (min-width: 46rem) {
   .ss-tool-body[data-split] .score-rows {
     overflow-y: auto;
-    max-height: min(42vh, 380px);
+    max-height: min(40vh, 360px);
     padding-inline-end: 0.25rem;
   }
 }

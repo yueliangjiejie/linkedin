@@ -112,11 +112,16 @@ function ScoreCard({
             </div>
           </div>
         </div>
-        {result.priority ? (
-          <p className="score-priority">{fill(s.priorityLine, { label: s.dims[result.priority].label })}</p>
-        ) : (
-          <p className="score-perfect">{s.perfectNote}</p>
-        )}
+        <div className="score-side">
+          {result.priority ? (
+            <p className="score-priority">{fill(s.priorityLine, { label: s.dims[result.priority].label })}</p>
+          ) : (
+            <p className="score-perfect">{s.perfectNote}</p>
+          )}
+          <a className="ss-secondary score-report-link" href={reportUrl} download="linkedin-scorecard.md" data-shipsite-export>
+            {s.downloadLabel}
+          </a>
+        </div>
       </div>
       <div className="score-rows">
         {result.dims.map((dim, index) => {
@@ -124,17 +129,25 @@ function ScoreCard({
           const ratio = dim.max > 0 ? dim.score / dim.max : 0;
           const fillClass =
             ratio >= 1 ? "score-fill-ok" : ratio >= 0.7 ? "score-fill-mid" : ratio >= 0.4 ? "score-fill-low" : "score-fill-bad";
-          return (
-            <div className="score-row" key={dim.id} style={{ "--i": String(index) } as CSSProperties}>
-              <div className="score-dim-head">
-                <span className="score-dim-label">{meta.label}</span>
-                <span className="score-dim-score">
-                  {dim.score} / {meta.max}
-                </span>
-              </div>
-              <div className={`score-bar ${fillClass}`} aria-hidden="true">
-                <i style={{ width: `${Math.round(ratio * 100)}%` }} />
-              </div>
+          const expandable = dim.info.length > 0 || dim.findings.length > 0;
+          const head = (
+            <div className="score-dim-head">
+              <span className="score-dim-label">
+                {expandable ? <span className="score-dim-mark" aria-hidden="true" /> : null}
+                {meta.label}
+              </span>
+              <span className="score-dim-score">
+                {dim.score} / {meta.max}
+              </span>
+            </div>
+          );
+          const bar = (
+            <div className={`score-bar ${fillClass}`} aria-hidden="true">
+              <i style={{ width: `${Math.round(ratio * 100)}%` }} />
+            </div>
+          );
+          const body = (
+            <>
               {dim.info.map((info) => (
                 <p key={info} className="score-note-info">
                   {info}
@@ -177,15 +190,26 @@ function ScoreCard({
                   })}
                 </ul>
               ) : null}
+            </>
+          );
+          return expandable ? (
+            <details className="score-row" key={dim.id} style={{ "--i": String(index) } as CSSProperties}>
+              <summary className="score-dim-toggle">
+                {head}
+                {bar}
+              </summary>
+              {body}
+            </details>
+          ) : (
+            <div className="score-row" key={dim.id} style={{ "--i": String(index) } as CSSProperties}>
+              {head}
+              {bar}
             </div>
           );
         })}
       </div>
       <div className="score-meta">
         <span>{s.metaNote}</span>
-        <a className="ss-secondary" href={reportUrl} download="linkedin-scorecard.md" data-shipsite-export>
-          {s.downloadLabel}
-        </a>
       </div>
     </div>
   );

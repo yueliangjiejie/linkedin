@@ -63,6 +63,11 @@ export default function PricingPlans({
           <PlanCard key={`${billing === "month" ? "m" : "y"}${index}-${tier.id}`} tier={tier} labels={labels} />
         ))}
       </ul>
+      {/* The paid tiers' coming-soon line, once for the grid — the site
+          launches free-first, so no checkout control anywhere. */}
+      <p className="plan-freenote plan-soon">
+        专业版与团队版{labels.comingSoon}
+      </p>
     </div>
   );
 }
@@ -89,7 +94,6 @@ function PlanCard({ tier, labels }: { tier: PlanTier; labels: PricingLabels }) {
           <li key={bullet}>{bullet}</li>
         ))}
       </ul>
-      {tier.id !== "free" ? <p className="plan-freenote plan-soon">{labels.comingSoon}</p> : null}
       {tier.freeNote ? <p className="plan-freenote">{tier.freeNote}</p> : null}
     </li>
   );

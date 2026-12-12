@@ -162,6 +162,8 @@ function ctaMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Rec
   return out;
 }
 
+import { siteLanguage, uiStringsFor } from "@/lib/ui-strings";
+
 // ---- Look: the site's tokens, a fallback where the site defines none ----
 
 const look = {
@@ -170,6 +172,7 @@ const look = {
   list: { margin: 0, paddingInlineStart: "1.25em", listStylePosition: "outside", textAlign: "start", display: "grid", gap: "4px" },
   button: { boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", width: "100%", minHeight: "52px", padding: "14px 20px", border: "none", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontSize: "1.125rem", fontWeight: 700, lineHeight: 1.3, textAlign: "center", textDecoration: "none", whiteSpace: "normal", overflowWrap: "anywhere", cursor: "pointer" },
   terms: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)", textAlign: "center" },
+  marks: { margin: "6px 0 0", fontSize: "0.8125rem", color: "var(--text-muted, inherit)", textAlign: "center" },
   aside: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
   facts: { margin: 0, display: "grid", gap: "8px" },
   fact: { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", columnGap: "12px", rowGap: "4px" },
@@ -200,11 +203,14 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
+const checkoutWords = uiStringsFor(siteLanguage);
+
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
       <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      {checkoutWords.paymentMarks ? <p style={look.marks}>{checkoutWords.paymentMarks}</p> : null}
     </>
   );
 }

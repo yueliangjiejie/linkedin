@@ -828,6 +828,7 @@ button.ss-secondary:active, a.ss-secondary:active {
 .plan-bullets { list-style: disc; margin: 0.6rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; }
 .plan-cta { margin-top: 1rem; width: 100%; }
 .plan-freenote { color: var(--text-muted); font-size: 0.9375rem; margin: 0.75rem 0 0; }
+.plan-marks { color: var(--text-muted); font-size: 0.8125rem; margin: 0.5rem 0 0; }
 @media (max-width: 56.25rem) { .plans-grid { grid-template-columns: 1fr; } }
 
 .table-scroll { overflow-x: auto; }

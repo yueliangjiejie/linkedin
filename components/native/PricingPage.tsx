@@ -79,6 +79,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
       strike: "$9/月",
       note: "之后 $9/月，随时可取消",
       bullets: proBullets,
+      marks: s.paymentMarks,
     },
     {
       id: "team",
@@ -98,6 +99,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
       unit: "/月",
       note: "按年 $90 计费 · 比月付省 17%",
       bullets: [...proBullets, "按年一次计费 $90"],
+      marks: s.paymentMarks,
     },
     {
       id: "team-annual",

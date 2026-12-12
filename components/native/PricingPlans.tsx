@@ -12,6 +12,8 @@ export type PlanTier = {
   badge?: string;
   bullets: string[];
   freeNote?: string;
+  /** The checkout methods' text marks, under the entry offer's card. */
+  marks?: string;
 };
 
 export type PricingLabels = {
@@ -95,6 +97,7 @@ function PlanCard({ tier, labels }: { tier: PlanTier; labels: PricingLabels }) {
         ))}
       </ul>
       {tier.freeNote ? <p className="plan-freenote">{tier.freeNote}</p> : null}
+      {tier.marks ? <p className="plan-marks">{tier.marks}</p> : null}
     </li>
   );
 }

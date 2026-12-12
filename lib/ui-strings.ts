@@ -66,6 +66,7 @@ const zh = {
   pricingMonth: "月付",
   pricingYear: "年付",
   plansComingSoon: "即将上线，暂不可购买",
+  paymentMarks: "支持的付款方式：信用卡（Visa / Mastercard）、支付宝、微信支付",
 
   tasks: {
     profile: "个人主页",

@@ -74,6 +74,8 @@ const zh = {
     post: "帖子",
   } as Record<TaskId, string>,
 
+  moreOptionsLabel: "更多选项",
+
   toolLabel: "LinkedIn 优化评分卡",
   taskLabel: "优化对象",
   textLabel: "粘贴要优化的文本",

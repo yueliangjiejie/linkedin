@@ -77,7 +77,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
       name: "专业版",
       headline: "首月 $2",
       strike: "$9/月",
-      note: "之后 $9/月，随时可取消",
+      note: "随时可取消",
       bullets: proBullets,
       marks: s.paymentMarks,
     },

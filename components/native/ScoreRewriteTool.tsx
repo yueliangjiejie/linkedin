@@ -434,6 +434,26 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
       state={phase === "working" ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle"}
         input={input}
         result={resultPart}
+        optionsLabel={s.moreOptionsLabel}
+        options={
+          <>
+            <button
+              type="button"
+              className="score-example"
+              data-shipsite-example
+              onClick={() => {
+                setTask("profile");
+                setText(s.exampleText);
+                textRef.current?.focus();
+              }}
+            >
+              {s.exampleLabel}
+            </button>
+            <p className="score-example-credit" data-shipsite-example-credit>
+              {s.exampleCredit}
+            </p>
+          </>
+        }
       />
     </div>
   );

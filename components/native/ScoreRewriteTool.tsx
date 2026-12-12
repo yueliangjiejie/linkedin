@@ -291,6 +291,7 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
         </label>
         <select
           id="score-task"
+          data-tool-input="task"
           className="score-select"
           value={task}
           onChange={(event) => setTask(event.target.value as TaskId)}
@@ -308,6 +309,7 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
         </label>
         <textarea
           id="score-text"
+          data-tool-input="text"
           ref={textRef}
           className="score-textarea"
           placeholder={s.textPlaceholder}
@@ -335,6 +337,7 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
         </p>
       </div>
       <PrimaryAction
+        data-jtbd-action=""
         aria-disabled={phase !== "done" && !ready ? true : undefined}
         aria-busy={working ? true : undefined}
         className={working ? "is-working" : undefined}
@@ -386,7 +389,11 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
       </div>
     );
   } else if (phase === "done" && result) {
-    resultPart = <ScoreCard result={result} labels={s} copied={copied} onCopy={onCopy} />;
+    resultPart = (
+      <div data-tool-output="result">
+        <ScoreCard result={result} labels={s} copied={copied} onCopy={onCopy} />
+      </div>
+    );
   } else if (phase === "error") {
     resultPart = (
       <div className="score-error" data-tool-output="error" role="alert">
@@ -399,7 +406,7 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
   }
 
   return (
-    <div data-capability="score-rewrite" data-state={phase} className="score-capability">
+    <div data-capability="score-rewrite" data-operation="tool-spec" data-state={phase} className="score-capability">
       <ToolFrame
         id="score-tool"
       label={s.toolLabel}

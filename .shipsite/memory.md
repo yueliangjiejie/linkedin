@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-12 · Conversion-check numbers live at GET /api/_site/stats ({results7d, visits7d} from D1 shipsite_events, last 7 days); RealResultsNote on /pricing/ shows the results count only when >0 — a zero or failed fetch stays silent, — why: Owner requests orq_r15vw6dd16 (record visits) / orq_r165vs2ch3 (trust: refund line + real results beside the offer); proof must be real per the owner's 底线. (from run_bfd76874-960)
 - 2026-12-12 · Payments run on Waffo store STO_0z8cvwq4BwoQJPusM2rX5n; preview uses test products PROD_6sLGjYpmJpjEFsaf4EiPMe / PROD_4fVBC286EO4xr6fikJaPMV / PROD_605FR3NcLZhvVZkVsxa5YP / PROD_12bnowTJ6bjIuda2a06il5 + coupon CPN_6cogWp — why: The pricing contract's ladder (pro 9/90, team 29/290, intro first month $2 first-time only) must keep matching the store; checkout.go-live must verify the live-key lane (live-mode publish needs a different flow, live coupon CPN_6FKHWxK4nkDLR9vxwozFdC created,  (from run_2dbd2f8e-378)
 
 ## Open issues

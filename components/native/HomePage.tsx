@@ -157,6 +157,9 @@ export default function HomePage({ route, content, config }: HomePageProps) {
               </a>
             ))}
           </div>
+          <p>
+            不知道从哪改起？先照<a href="/profile/">个人主页优化指南</a>逐项过一遍，再回来评分。
+          </p>
         </Section>
       </main>
       <SiteFooter config={siteConfig} />

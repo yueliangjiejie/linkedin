@@ -35,3 +35,25 @@ export async function handleEvents(request, env) {
   }
   return json({ ok: true, stored });
 }
+
+// GET /api/_site/stats — the conversion-check numbers (owner requests
+// orq_r15vw6dd16 / orq_r165vs2ch3): visits and real completed scoring runs
+// recorded in the last 7 days, read straight from this environment's D1. A
+// storage failure answers zeros so the page never shows a fabricated count.
+export async function handleStats(request, env) {
+  if (request.method !== "GET") return errorJson("method_not_allowed", 405);
+  const since = new Date(Date.now() - 7 * 86400e3).toISOString();
+  let results7d = 0;
+  let visits7d = 0;
+  try {
+    const counts = await env.DB.batch([
+      env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ?1").bind(since),
+      env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'page_view' AND occurred_at >= ?1").bind(since),
+    ]);
+    results7d = counts[0]?.results?.[0]?.n ?? 0;
+    visits7d = counts[1]?.results?.[0]?.n ?? 0;
+  } catch (error) {
+    console.error("stats-error:", error?.stack ?? String(error));
+  }
+  return json({ ok: true, results7d, visits7d });
+}

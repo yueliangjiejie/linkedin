@@ -45,6 +45,15 @@ const MEASUREMENT_CONNECT_HOSTS = [
   "https://cloudflareinsights.com",
 ];
 
+// The Worker's own API routes (backend contract + owner-accounts.md). The
+// asset layer answers no /api path; everything under /api/ is answered here,
+// before the asset fetch, and is never slash-redirected.
+import { handleAuth } from "./backend/auth.mjs";
+import { handlePay } from "./backend/pay.mjs";
+import { handleGenerate } from "./backend/generate.mjs";
+import { handleContact } from "./backend/contact.mjs";
+import { handleEvents } from "./backend/events.mjs";
+
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
 export function withMeasurementHosts(policy, extraHosts = []) {
   const parts = String(policy ?? "").split(";").map((part) => part.trim()).filter(Boolean);
@@ -160,6 +169,8 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const requestPath = new URL(request.url).pathname;
+    if (requestPath === "/api" || requestPath.startsWith("/api/")) return apiResponse(request, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -201,7 +212,65 @@ export default {
       const manifest = await loadCspManifest(env, request.url);
       headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
     }
+    // Previews stay out of search engines no matter how a crawler arrives
+    // (transport rule preview_noindex); production never sends the header.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
-};
+
+  // Daily sweep, one D1 batch per environment: the cloud-rewrite store's
+  // 7-day retention, one-time OAuth states after an hour, expired sessions,
+  // seen webhook ids after a month, rate-limit windows after a day.
+  async scheduled(controller, env) {
+    const now = Date.now();
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM generations WHERE created_at < ?1").bind(new Date(now - 7 * 86400e3).toISOString()),
+      env.DB.prepare("DELETE FROM oauth_states WHERE created_at < ?1").bind(new Date(now - 3600e3).toISOString()),
+      env.DB.prepare("DELETE FROM sessions WHERE expires_at < ?1").bind(new Date(now).toISOString()),
+      env.DB.prepare("DELETE FROM event_dedupe WHERE created_at < ?1").bind(new Date(now - 30 * 86400e3).toISOString()),
+      env.DB.prepare("DELETE FROM rate_limits WHERE window_start < ?1").bind(Math.floor(now / 1000) - 86400),
+    ]);
+  },
+}
+
+// The Worker's own API responses. They keep the page headers' security
+// envelope (the CSP base, HSTS, nosniff, referrer and permissions policies)
+// plus a preview's X-Robots-Tag, and the handlers' own shapes and statuses
+// pass through untouched (contract).
+async function apiResponse(request, env) {
+  let api;
+  const { pathname } = new URL(request.url);
+  try {
+    if (pathname === "/api/auth/config" || pathname.startsWith("/api/auth/")) api = await handleAuth(request, env, pathname);
+    else if (pathname.startsWith("/api/pay/")) api = await handlePay(request, env, pathname);
+    else if (pathname === "/api/generate") api = await handleGenerate(request, env);
+    else if (pathname === "/api/_site/contact") api = await handleContact(request, env);
+    else if (pathname === "/api/_site/events") api = await handleEvents(request, env);
+    else api = jsonError("not_found", 404);
+  } catch (error) {
+    console.error(`api-error:${pathname}:`, error?.stack ?? String(error));
+    api = jsonError("internal_error", 500);
+  }
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  const headers = new Headers(api.headers);
+  headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}`);
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+  headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+  if (preview) {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+    headers.delete("X-Frame-Options");
+  } else {
+    headers.set("X-Frame-Options", "DENY");
+  }
+  return new Response(api.body, { status: api.status, headers });
+}
+
+function jsonError(error, status) {
+  return new Response(JSON.stringify({ error }), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+  });
+}

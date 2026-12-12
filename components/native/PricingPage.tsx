@@ -1,0 +1,200 @@
+import type { Route } from "@/lib/content";
+import { inline } from "@/components/Layout";
+import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import siteConfigJson from "@/lib/site-config.json";
+import PricingPlans, { type PlanTier, type PricingLabels } from "./PricingPlans";
+
+type CtaLike = { label: string; href: string; primary?: boolean };
+type PricingSection = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: Array<{ title: string; body: string }>;
+  table?: {
+    caption?: string;
+    columns: string[];
+    rows: Array<{ cells: string[]; recordKey?: string }>;
+    lastCheckedAt?: string;
+  };
+  caption?: string;
+  lastCheckedAt?: string;
+  faq?: Array<{ question: string; answer: string }>;
+  ctas?: CtaLike[];
+};
+type PricingContent = {
+  h1?: string;
+  heroText?: string;
+  ctas?: CtaLike[];
+  sections?: PricingSection[];
+};
+
+/**
+ * The pricing page. Tier numbers come from the pricing contract and are
+ * rendered verbatim: the entry offer (first month $2) leads the professional
+ * tier, the real price sits beside it struck through, and the annual tiers
+ * show the per-month equivalent with the yearly total and the saving.
+ * The site launches free-first (publicSalesAllowed=false, sign-in deferred):
+ * paid tiers show the coming-soon note instead of a checkout control — no
+ * link into /api/pay anywhere — until payments are turned on.
+ */
+export default function PricingPage({ route, content }: { route: Route; content: unknown }) {
+  const c = content as PricingContent;
+  const s = uiStringsFor(siteConfigJson.language);
+
+  const freeTier: PlanTier = {
+    id: "free",
+    name: "免费版",
+    headline: "$0",
+    bullets: [
+      "逐项评分不限次数",
+      "专业标题、个人简介、核心关键词、经历与技能四个维度",
+      "无需注册，打开就能用",
+      "文本全程不出设备",
+    ],
+    freeNote: "免费档全程在你的设备上运行，文本不上传。",
+  };
+
+  const proBullets = [
+    "每月 200 次云端改写",
+    "八个维度与改写对照全部解锁",
+    "改写对照一键复制，评分报告一键导出",
+    "云端改写排队优先",
+  ];
+  const teamBullets = [
+    "每月 600 次云端改写",
+    "3 个席位，适合小团队",
+    "团队统一的语气规范与关键词库",
+    "云端改写最高优先级",
+  ];
+
+  const month: PlanTier[] = [
+    freeTier,
+    {
+      id: "pro",
+      name: "专业版",
+      headline: "首月 $2",
+      strike: "$9/月",
+      note: "之后 $9/月，随时可取消",
+      bullets: proBullets,
+    },
+    {
+      id: "team",
+      name: "团队版",
+      headline: "$29",
+      unit: "/月",
+      bullets: teamBullets,
+    },
+  ];
+
+  const year: PlanTier[] = [
+    freeTier,
+    {
+      id: "pro-annual",
+      name: "专业版 · 年付",
+      headline: "$7.50",
+      unit: "/月",
+      note: "按年 $90 计费 · 比月付省 17%",
+      bullets: [...proBullets, "按年一次计费 $90"],
+    },
+    {
+      id: "team-annual",
+      name: "团队版 · 年付",
+      headline: "$24.17",
+      unit: "/月",
+      note: "按年 $290 计费 · 比月付省 17%",
+      bullets: [...teamBullets, "按年一次计费 $290"],
+    },
+  ];
+
+  const labels: PricingLabels = {
+    month: s.pricingMonth,
+    year: s.pricingYear,
+    groupAria: s.pricingToggleAria,
+    comingSoon: s.plansComingSoon,
+  };
+  month[1].badge = "推荐";
+
+  return (
+    <>
+      <SkipLink />
+      <SiteHeader route={route} />
+      <main id="main">
+        <article className="doc pricing">
+          <header className="doc-head">
+            <h1>{c.h1}</h1>
+            {c.heroText ? <p className="doc-lede">{inline(c.heroText)}</p> : null}
+          </header>
+          {(c.sections ?? []).map((section) => (
+            <section key={section.id} id={section.id} className="doc-section">
+              {section.title ? <h2>{section.title}</h2> : null}
+              {section.body ? <p>{inline(section.body)}</p> : null}
+              {section.id === "plans" ? (
+                <PricingPlans labels={labels} month={month} year={year} />
+              ) : null}
+              {section.table ? (
+                <div>
+                  <div className="table-scroll">
+                    <table className="compare-table">
+                      {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                      <thead>
+                        <tr>
+                          {section.table.columns.map((col) => (
+                            <th key={col} scope="col">
+                              {col}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row) => (
+                          <tr key={row.recordKey ?? row.cells[0]}>
+                            {row.cells.map((cell, cellIndex) => (
+                              <td key={cellIndex}>{inline(cell)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {section.table.lastCheckedAt ? (
+                    <p className="table-note">
+                      价格核对于{" "}
+                      <time dateTime={section.lastCheckedAt}>{section.lastCheckedAt}</time>
+                      ，如有调整以结账页为准。
+                    </p>
+                  ) : null}
+                  {section.caption ? <p className="table-caption">{inline(section.caption)}</p> : null}
+                </div>
+              ) : null}
+              {section.faq ? (
+                <div className="faq-open">
+                  {section.faq.map((entry) => (
+                    <div key={entry.question} className="faq-item">
+                      <h3>{entry.question}</h3>
+                      <p>{inline(entry.answer)}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+              {section.ctas ? (
+                <p className="doc-ctas">
+                  {section.ctas.map((cta) => (
+                    <a
+                      key={cta.href}
+                      className={cta.primary ? "ss-primary" : "ss-secondary"}
+                      href={cta.href}
+                    >
+                      {cta.label}
+                    </a>
+                  ))}
+                </p>
+              ) : null}
+            </section>
+          ))}
+        </article>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

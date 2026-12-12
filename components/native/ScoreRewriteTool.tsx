@@ -278,7 +278,7 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
       : phase === "done"
         ? s.againLabel
         : phase === "error"
-          ? s.retryLabel
+          ? text.trim() ? s.retryLabel : s.notReadyLabel
           : ready
             ? s.startLabel
             : s.notReadyLabel;
@@ -338,7 +338,6 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
       </div>
       <PrimaryAction
         data-jtbd-action=""
-        aria-disabled={phase !== "done" && !ready ? true : undefined}
         aria-busy={working ? true : undefined}
         className={working ? "is-working" : undefined}
         hint={phase === "idle" && !ready ? s.notReadyHint : undefined}
@@ -351,6 +350,7 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
             void run();
             return;
           }
+          setPhase("error");
           textRef.current?.focus();
         }}
       >
@@ -395,18 +395,24 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
       </div>
     );
   } else if (phase === "error") {
+    const missing = !text.trim();
     resultPart = (
       <div className="score-error" data-tool-output="error" role="alert">
         <p>
-          <strong>{s.errorLead}</strong>
+          <strong>{missing ? s.notReadyHint : s.errorLead}</strong>
         </p>
-        <p>{s.errorBody}</p>
+        {missing ? null : <p>{s.errorBody}</p>}
       </div>
     );
   }
 
   return (
-    <div data-capability="score-rewrite" data-operation="tool-spec" data-state={phase} className="score-capability">
+    <div
+      data-capability="score-rewrite"
+      data-operation="tool-spec"
+      data-state={phase === "done" ? "success" : phase}
+      className="score-capability"
+    >
       <ToolFrame
         id="score-tool"
       label={s.toolLabel}

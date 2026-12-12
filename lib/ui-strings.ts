@@ -108,6 +108,7 @@ const zh = {
   copyFailed: "复制失败，请手动选择文本复制。",
   fromLabel: "原文",
   toLabel: "改后",
+  rewriteTitle: "改写对照",
 
   downloadLabel: "下载评分报告（.md）",
   metaNote: "评分按本页公开的规则在你的浏览器内完成，文本没有上传。",

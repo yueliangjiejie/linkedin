@@ -23,8 +23,15 @@ export async function handleEvents(request, env) {
   const path = typeof body.path === "string" && body.path ? body.path.slice(0, 200) : "/";
   const props = body.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 2000) : "{}";
   const sid = typeof body.sid === "string" && body.sid ? body.sid.slice(0, 64) : null;
-  await env.DB.prepare(
-    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)"
-  ).bind(hexId("evt", 8), name, path, props, nowIso(), sid).run();
-  return json({ ok: true });
+  // Best-effort inbox: the page has already sent the event, so a storage
+  // failure must never fail the visitor's request — acknowledge it either way.
+  let stored = true;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)"
+    ).bind(hexId("evt", 8), name, path, props, nowIso(), sid).run();
+  } catch {
+    stored = false;
+  }
+  return json({ ok: true, stored });
 }

@@ -1,0 +1,112 @@
+name = "linkedin"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[triggers]
+crons = ["23 3 * * *"]
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-e2dbb3c3-ed6-linkedin.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_e2dbb3c3-ed6"
+WAFFO_STORE_ID = "STO_0z8cvwq4BwoQJPusM2rX5n"
+
+[env.preview]
+name = "linkedin-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-e2dbb3c3-ed6-linkedin.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_e2dbb3c3-ed6"
+WAFFO_STORE_ID = "STO_0z8cvwq4BwoQJPusM2rX5n"
+# The pricing contract's ladder, one product per tier+period, created by
+# .cache/waffo-products.mjs in the store's test environment (the preview
+# charges with the PAYMENT_TEST_* pair).
+WAFFO_PRODUCT_PRO = "PROD_6sLGjYpmJpjEFsaf4EiPMe"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_4fVBC286EO4xr6fikJaPMV"
+WAFFO_PRODUCT_TEAM = "PROD_605FR3NcLZhvVZkVsxa5YP"
+WAFFO_PRODUCT_TEAM_ANNUAL = "PROD_12bnowTJ6bjIuda2a06il5"
+WAFFO_COUPON_PRO_INTRO = "CPN_6cogWp6pgZPOiGM6tbv8IG"
+
+# The site's own database (users, sessions, orders, usage counters, the
+# cloud-rewrite store, the measurement inbox). Separate database per
+# environment so QA's test rows never reach the visitors' data.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "linkedin-preview"
+database_id = "def53f59-4c08-4d91-ae50-4ccc60f42552"
+
+[env.preview.triggers]
+crons = ["23 3 * * *"]
+
+[env.production]
+name = "linkedin"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-e2dbb3c3-ed6-linkedin.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_e2dbb3c3-ed6"
+WAFFO_STORE_ID = "STO_0z8cvwq4BwoQJPusM2rX5n"
+# The published products (created in the store's test environment, then
+# published, so production versions exist) and the live-environment intro
+# coupon. Production charges with the live PAYMENT_* pair and never goes live
+# before the owner's explicit approval; the first real checkout must be
+# verified then (P48/P50).
+WAFFO_PRODUCT_PRO = "PROD_6sLGjYpmJpjEFsaf4EiPMe"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_4fVBC286EO4xr6fikJaPMV"
+WAFFO_PRODUCT_TEAM = "PROD_605FR3NcLZhvVZkVsxa5YP"
+WAFFO_PRODUCT_TEAM_ANNUAL = "PROD_12bnowTJ6bjIuda2a06il5"
+WAFFO_COUPON_PRO_INTRO = "CPN_6FKHWxK4nkDLR9vxwozFdC"
+
+# Production database (its own D1; the preview's rows stay in the preview
+# database). The daily sweep (generations > 7 days, dead states/sessions)
+# runs on both environments.
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "linkedin-prod"
+database_id = "b93df06f-c164-4104-9a52-e53b11858ed1"
+
+[env.production.triggers]
+crons = ["23 3 * * *"]

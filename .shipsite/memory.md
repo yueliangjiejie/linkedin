@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-12 · Payments run on Waffo store STO_0z8cvwq4BwoQJPusM2rX5n; preview uses test products PROD_6sLGjYpmJpjEFsaf4EiPMe / PROD_4fVBC286EO4xr6fikJaPMV / PROD_605FR3NcLZhvVZkVsxa5YP / PROD_12bnowTJ6bjIuda2a06il5 + coupon CPN_6cogWp — why: The pricing contract's ladder (pro 9/90, team 29/290, intro first month $2 first-time only) must keep matching the store; checkout.go-live must verify the live-key lane (live-mode publish needs a different flow, live coupon CPN_6FKHWxK4nkDLR9vxwozFdC created,  (from run_2dbd2f8e-378)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-12 · Re-reading a file/output already fetched in the same turn returns a set-aside pointer chain instead of content — never write a file whole from memory when its current text was not actually delivered this turn; restore un — why: In run 8 a blind whole-file rewrite of worker.mjs/wrangler.toml invented structure and a syntax bug; git checkout of the untouched files recovered them, and every later write used freshly delivered text. (from run_2dbd2f8e-378)

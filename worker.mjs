@@ -52,7 +52,7 @@ import { handleAuth } from "./backend/auth.mjs";
 import { handlePay } from "./backend/pay.mjs";
 import { handleGenerate } from "./backend/generate.mjs";
 import { handleContact } from "./backend/contact.mjs";
-import { handleEvents } from "./backend/events.mjs";
+import { handleEvents, handleStats } from "./backend/events.mjs";
 
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
 export function withMeasurementHosts(policy, extraHosts = []) {
@@ -247,6 +247,7 @@ async function apiResponse(request, env) {
     else if (pathname === "/api/generate") api = await handleGenerate(request, env);
     else if (pathname === "/api/_site/contact") api = await handleContact(request, env);
     else if (pathname === "/api/_site/events") api = await handleEvents(request, env);
+    else if (pathname === "/api/_site/stats") api = await handleStats(request, env);
     else api = jsonError("not_found", 404);
   } catch (error) {
     console.error(`api-error:${pathname}:`, error?.stack ?? String(error));

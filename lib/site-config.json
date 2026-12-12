@@ -210,12 +210,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/profile/",
+      "contentKey": "profile",
+      "role": "guide",
+      "title": "LinkedIn 个人主页优化指南：头像、标题行、About、经历逐项怎么写",
+      "description": "LinkedIn 个人主页优化完整指南：逐项讲清头像与横幅、专业标题、About 个人简介、经历与技能怎么写，让招聘方按职位关键词、技能词和所在地搜得到你；改完用站内免费评分工具逐项打分自查档案完整度，求职季照清单翻新即可。",
+      "index": true,
+      "navLabel": "个人主页优化",
+      "lastModified": "2026-12-12",
+      "canonical": "/profile/"
     }
   ],
   "nav": [
     {
       "label": "LinkedIn 优化",
       "href": "/"
+    },
+    {
+      "label": "个人主页优化",
+      "href": "/profile/"
     },
     {
       "label": "价格",
@@ -1129,6 +1144,10 @@
         {
           "label": "免费评分工具",
           "href": "/"
+        },
+        {
+          "label": "个人主页优化指南",
+          "href": "/profile/"
         },
         {
           "label": "价格",

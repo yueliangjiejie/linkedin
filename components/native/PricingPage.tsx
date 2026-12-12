@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import siteConfigJson from "@/lib/site-config.json";
 import PricingPlans, { type PlanTier, type PricingLabels } from "./PricingPlans";
+import RealResultsNote from "./RealResultsNote";
 
 type CtaLike = { label: string; href: string; primary?: boolean };
 type PricingSection = {
@@ -131,7 +132,29 @@ export default function PricingPage({ route, content }: { route: Route; content:
               {section.title ? <h2>{section.title}</h2> : null}
               {section.body ? <p>{inline(section.body)}</p> : null}
               {section.id === "plans" ? (
-                <PricingPlans labels={labels} month={month} year={year} />
+                <>
+                  <PricingPlans labels={labels} month={month} year={year} />
+                  {/* Refund and cancellation beside the offer (P44 wording
+                      matches content/refund.json). */}
+                  <p className="table-note">
+                    两种订阅都可以随时取消，没有最短合约。取消在当前计费周期结束时生效；错误扣款的退款按
+                    <a href="/refund/">退款与取消</a>的说明处理。
+                  </p>
+                  <RealResultsNote />
+                  <p className="table-note">
+                    不知道从哪改起？先照<a href="/profile/">个人主页优化指南</a>逐项过一遍，再选方案。
+                  </p>
+                </>
+              ) : null}
+              {section.items ? (
+                <ul className="doc-list">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <p>{inline(item.body)}</p>
+                    </li>
+                  ))}
+                </ul>
               ) : null}
               {section.table ? (
                 <div>
@@ -193,6 +216,19 @@ export default function PricingPage({ route, content }: { route: Route; content:
               ) : null}
             </section>
           ))}
+          {c.ctas ? (
+            <p className="doc-ctas">
+              {c.ctas.map((cta) => (
+                <a
+                  key={cta.href}
+                  className={cta.primary ? "ss-primary" : "ss-secondary"}
+                  href={cta.href === "/" ? "/#tool" : cta.href}
+                >
+                  {cta.label}
+                </a>
+              ))}
+            </p>
+          ) : null}
         </article>
       </main>
       <SiteFooter config={siteConfig} />

@@ -1,5 +1,6 @@
 import { HeroTool, Points, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import ScoreRewriteTool from "./ScoreRewriteTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { Route } from "@/lib/content";
@@ -52,7 +53,7 @@ export default function HomePage({ route, content, config }: HomePageProps) {
   return (
     <>
       <SkipLink />
-      <SiteHeader route={route} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool id="tool" title={c.h1} intro={c.heroText}>
           <ScoreRewriteTool labels={s} />
@@ -158,7 +159,7 @@ export default function HomePage({ route, content, config }: HomePageProps) {
           </div>
         </Section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

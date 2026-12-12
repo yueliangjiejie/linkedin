@@ -43,7 +43,7 @@
   --surface: #ffffff;
   --surface-alt: #f3f7f9;
   --text: #17262e;
-  --text-muted: #5b6e7c;
+  --text-muted: color-mix(in srgb, var(--text) 71%, var(--background));
   --line: #c6d2da;
   --on-accent: #ffffff;
 

@@ -1,6 +1,7 @@
 import type { Route } from "@/lib/content";
 import { inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import siteConfigJson from "@/lib/site-config.json";
 import PricingPlans, { type PlanTier, type PricingLabels } from "./PricingPlans";
@@ -118,7 +119,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
   return (
     <>
       <SkipLink />
-      <SiteHeader route={route} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <article className="doc pricing">
           <header className="doc-head">
@@ -194,7 +195,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
           ))}
         </article>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

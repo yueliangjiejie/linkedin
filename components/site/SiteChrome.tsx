@@ -1,6 +1,9 @@
+"use client";
+
 import { Brand, Footer, Header } from "@/components/Layout";
-import type { Route } from "@/lib/content";
+import { usePathname } from "next/navigation";
 import { normalizeRoutePath, siteConfig } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 /** The skip link every page renders as its first element. */
@@ -14,19 +17,20 @@ export function SkipLink() {
 }
 
 /** The shared header row: brand, the config's nav with aria-current, the free-scoring CTA. */
-export function SiteHeader({ route }: { route: Route }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const s = uiStringsFor(siteConfig.language);
-  const current = normalizeRoutePath(route.path);
+  const pathname = usePathname();
+  const current = normalizeRoutePath(currentPath ?? pathname ?? "/");
   return (
     <Header
       brand={
         <Brand
-          name={siteConfig.brandName}
-          logo={siteConfig.brandLogo ? <img src={siteConfig.brandLogo} alt="" width={32} height={32} /> : undefined}
+          name={config.brandName}
+          logo={config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} /> : undefined}
           href="/"
         />
       }
-      links={siteConfig.nav.map((item) => (
+      links={config.nav.map((item) => (
         <a key={item.href} href={item.href} aria-current={normalizeRoutePath(item.href) === current ? "page" : undefined}>
           {item.label}
         </a>
@@ -42,17 +46,17 @@ export function SiteHeader({ route }: { route: Route }) {
 }
 
 /** The shared footer: the config's groups (every inner page is in one) and the small print. */
-export function SiteFooter() {
+export function SiteFooter({ config }: { config: SiteConfig }) {
   const year = new Date().getFullYear();
-  const groups = siteConfig.footerGroups ?? [];
+  const groups = config.footerGroups ?? [];
   return (
     <Footer
       smallprint={
         <>
           <span>
-            © {year} {siteConfig.brandName}
+            © {year} {config.brandName}
           </span>
-          {siteConfig.footerNote ? <span>{siteConfig.footerNote}</span> : null}
+          {config.footerNote ? <span>{config.footerNote}</span> : null}
         </>
       }
     >

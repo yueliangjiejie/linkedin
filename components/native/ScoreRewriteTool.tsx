@@ -122,7 +122,7 @@ function ScoreCard({
         {result.dims.map((dim, index) => {
           const meta = s.dims[dim.id];
           const ratio = dim.max > 0 ? dim.score / dim.max : 0;
-          const fill =
+          const fillClass =
             ratio >= 1 ? "score-fill-ok" : ratio >= 0.7 ? "score-fill-mid" : ratio >= 0.4 ? "score-fill-low" : "score-fill-bad";
           return (
             <div className="score-row" key={dim.id} style={{ "--i": String(index) } as CSSProperties}>
@@ -132,7 +132,7 @@ function ScoreCard({
                   {dim.score} / {meta.max}
                 </span>
               </div>
-              <div className={`score-bar ${fill}`} aria-hidden="true">
+              <div className={`score-bar ${fillClass}`} aria-hidden="true">
                 <i style={{ width: `${Math.round(ratio * 100)}%` }} />
               </div>
               {dim.info.map((info) => (
@@ -146,7 +146,7 @@ function ScoreCard({
                     const key = `${dim.id}-${fi}`;
                     return (
                       <li key={key}>
-                        <span className="score-finding">{s.reasons[finding.code](finding.from)}</span>
+                        <span className="score-finding">{fill(s.reasons[finding.code], { w: finding.from })}</span>
                         {finding.from || finding.to ? (
                           <div className="score-rewrite">
                             {finding.from ? (
@@ -364,7 +364,7 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
   let resultPart: ReactNode = null;
   if (working) {
     resultPart = (
-      <div className="score-card" data-tool-output="progress" aria-label={s.progressLabel}>
+      <div role="group" className="score-card" data-tool-output="progress" aria-label={s.progressLabel}>
         <p className="score-status">{status || s.workingLabel}</p>
         <div
           className="score-progress"

@@ -399,12 +399,14 @@ export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
   }
 
   return (
-    <ToolFrame
-      id="score-tool"
+    <div data-capability="score-rewrite" data-state={phase} className="score-capability">
+      <ToolFrame
+        id="score-tool"
       label={s.toolLabel}
       state={phase === "working" ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle"}
-      input={input}
-      result={resultPart}
-    />
+        input={input}
+        result={resultPart}
+      />
+    </div>
   );
 }

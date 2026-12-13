@@ -52,7 +52,7 @@ const idealRange = (task: TaskId): [number, number] => (task === "post" ? [120, 
 /* ------------------------------------------------------------------ */
 
 const BUZZ_RE =
-  /行业领先|数字化转型|客户至上|追求卓越|底层逻辑|一站式|全方位|优质服务|passionate about|results[- ]driven|thought leader|best-in-class|world-class|致力于|赋能|助力|秉承|不断|深耕|闭环|抓手|极致|领先|卓越|完美|synergy|leverage/gi;
+  /行业领先|数字化转型|客户至上|追求卓越|底层逻辑|一站式|全方位|优质服务|passionate about|results[- ]driven|thought leader|best-in-class|world-class|致力于|赋能|助力|秉承|不断|深耕|经验丰富|持续迭代|闭环|抓手|极致|领先|卓越|完美|synergy|leverage/gi;
 
 function buzzHits(text: string): string[] {
   const hits: string[] = [];

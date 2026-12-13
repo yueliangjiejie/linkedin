@@ -1,325 +1,450 @@
 {
-  "title": "Linkedin 优化｜免费逐项评分与改写工具",
-  "description": "免费在线 LinkedIn 优化工具：粘贴个人主页、公司主页或帖子文本，立即逐项评分并拿到可直接替换发布的改写文案。无需注册，评分全免费。",
+  "title": "Linkedin 优化｜免费领英档案、帖子与公司主页评分改写工具",
+  "description": "免费在线 LinkedIn 优化工具：粘贴个人档案、公司主页或帖子文本，立即得到逐项评分卡与可直接复制替换的优化文案。评分在浏览器本地完成，无需注册。",
   "brandName": "Linkedin 优化",
   "domain": "linkedin.shipsite-preview.dev",
   "language": "zh",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Linkedin 优化｜免费逐项评分与改写工具",
-      "description": "免费逐项评分你的 LinkedIn 个人档案与帖子，指出问题、给可复制的改写建议；不用注册、不限次数。需要更地道的成品时，专业版在云端几秒完成。",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "LinkedIn 优化",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "49fbde1b9a1cbc57906d16277b2931e64630089f93d786561aeca3c95354494e",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:41c2094ee15275d07d11bd94b3bf792662d33493b1f7bbe6e0cfd121289320ae",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "LinkedIn 优化收费：免费评分与专业版价格 | Linkedin 优化",
-      "description": "Linkedin 优化提供免费设备端逐项评分，无需注册。需要云端高质量改写可选专业版，首月 $2，之后 $9/月，200 次云端改写，随时可取消。",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "价格",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "9cdc742dee1a279d5ae04f6f72335128183efa99347cfecd6968eab4b78f9681",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:390385e33f91879a069bc19c042413c003b5c989778dc37e1002dfce0f731739",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "联系 Linkedin 优化 | Linkedin 优化",
-      "description": "给 Linkedin 优化留言：评分结果有疑问、缺功能、付费或退款问题、隐私请求，都通过页面表单发送。",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "联系",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "bd633c8b5088c03dc5ac5bef9d26b05bb079a082a270ad72dfeef380a6942667",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:dbb941c87cd0692f2a2655a616694115d19459eb5c980e534fd31d4793f02d31",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "隐私政策 | Linkedin 优化",
-      "description": "Linkedin 优化如何处理你的数据：免费评分在你的设备上完成，不上传档案；云端改写会把你的输入发送到本站服务器。",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "隐私政策",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "6a8b14d505995f79eb4ef0e20ec5fb5d42dae7635754a7618269c891103227c9",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:2cc5faf215542cc293b5217ac8508a382933c10384b935b8c2537ba0f3682cea",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "服务条款 | Linkedin 优化",
-      "description": "使用 Linkedin 优化的条款：免费版按现状提供，付费方案按周期自动续费，可随时取消，退款按本页规则处理。",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "服务条款",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "504be05f643496ed212ff56075e2e4ca73ba51d9b7942c5052f1c235aa858907",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:8e72bc9a101c78358e3bb8e335c0fe17b162755e6cd18fc76f3305315d10ae29",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie 政策｜Linkedin 优化",
-      "description": "Linkedin 优化如何在你的设备与服务器之间存放数据：本地偏好、云端生成与支付环节各自用了什么，以及如何清除。",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookie 政策｜Linkedin 优化",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "550b1c77cbf1e08b6ca75f7db04cb18de8734949180e1863a3ee04e2887708db",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:eb0108db73aff61ed9f47a99790a8ec1bf7fbe81fa45c8f2dee9cc992ed6eddd",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "退款与取消｜Linkedin 优化",
-      "description": "Linkedin 优化订阅随时可取消，取消在当期结束后生效；错误扣款可通过联系表单申请退款。价格与额度以价格页为准。",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "退款与取消｜Linkedin 优化",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "a31c74a5ca923188155875dc2e95261b07171a47a1ebbd37c6411de439961d26",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4c27939d8c67c4bbb9121d71182569398231a5d1f308e41f01703422c72ab963",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/profile/",
-      "contentKey": "profile",
-      "role": "guide",
-      "title": "LinkedIn 个人主页优化指南：头像、标题行、About、经历逐项怎么写",
-      "description": "LinkedIn 个人主页优化完整指南：逐项讲清头像与横幅、专业标题、About 个人简介、经历与技能怎么写，让招聘方按职位关键词、技能词和所在地搜得到你；改完用站内免费评分工具逐项打分自查档案完整度，求职季照清单翻新即可。",
-      "index": true,
-      "navLabel": "个人主页优化",
-      "lastModified": "2026-12-12",
-      "canonical": "/profile/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Linkedin 优化｜免费领英档案、帖子与公司主页评分改写工具",
+    "description": "免费的 LinkedIn 优化评分与改写工具：粘贴个人档案、帖子或公司主页文本，逐项打分并给出可复制的改写成品，无需登录，在你的设备上完成。",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Linkedin 优化",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "118ab98e1d9253b9c6868ce96379b8af3d0ec64dcbf94c608cf9f76232f9c551",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:6c708d7b7d621f81b62c0b161adef769bf7ee3484b36df0025464d29afa4b62d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/profile/",
+    "contentKey": "profile",
+    "title": "Linkedin 优化｜LinkedIn 个人主页优化指南与免费评分工具",
+    "description": "LinkedIn 个人主页优化怎么做：专业标题、简介、关键词、头像与技能逐项改好，再用免费评分工具当场打分，本机运行、档案内容不上传。",
+    "index": true,
+    "canonical": "/profile/",
+    "navLabel": "个人主页优化",
+    "role": "guide",
+    "routeArchetype": "account",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/profile/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "0698f588a413b4c341f9566ac10e94570e6d54eb53140d72310eee0c1f67e258",
+    "requiredStates": [
+      "unauthenticated_redirect",
+      "loading",
+      "ready",
+      "error",
+      "session_expired"
+    ],
+    "requiredActions": [
+      "load_session_identity",
+      "navigate_account_sections",
+      "logout"
+    ],
+    "copyContractRef": "copy:474243cd1d1a59792e59bfc8ba600709aa8d9f470d95cef42ad35a684ed67fd4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Linkedin 优化定价：免费评分，订阅云端改写",
+    "description": "Linkedin 优化价格：免费评分在自己设备上完成，无需注册；Pro 会员每月 80 次、团队版每月 400 次云端改写，新客首月 1 美元，随时取消。",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "定价",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b6bdcd93e00271dbfacb15b5c27b12c92b8b34b37ae1a0c07873e3fe02f6d2c5",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:8839da53f2e92c82bde59fd494da28e853a60e2d1627b2d704223378e9114860",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "联系 Linkedin 优化：给站长留言",
+    "description": "用站内表单给 Linkedin 优化站长留言：评分结果有疑问、功能建议、付费问题或隐私请求，都写在这里，站长逐条阅读。",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "联系我们",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5337d6416a059c92d2f5d268e63cc1d4d8daf2318f25ee4eff7a4bb4a1b9251f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f31b6dc1a8c0f264ac87b6ec579f1c55883280eacbf19cefefc6a7439d2150ab",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "隐私政策",
+    "description": "Linkedin 优化如何处理你的数据：免费评分不出设备，云端改写仅发送当次输入，付款走支付服务商，删除请求随时可提。",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "隐私政策",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "1413a1f9ffc25db6a00c324a1e9d0f0c55e574003cb65252880a54208ccb501c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:bf0aa88a394bff86316ded6492b904782ba411504fa934294309d35c16febf51",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "服务条款",
+    "description": "使用 Linkedin 优化的条款：独立站点、免费评分按现状提供、订阅与退费规则、禁止滥用与责任限制。",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "服务条款",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "603d1a8135eab2ac2eacee76e2e05ee766ebf32160c03903e1a745bf940f190c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b77039d87e820708b364550c504429fcdb7507fa41f333a06306966ae2d5e336",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie 说明：本站存什么、如何清除｜Linkedin 优化",
+    "description": "Linkedin 优化只在你自己的设备上保存评分偏好：存什么、为什么存、如何清除，以及云端改写的数据去向，都在这一页说清。",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie 说明",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e4eecca180e352badd64479cd019d972161f426d7905d24bc959e58575bf1eb9",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:10d8bb84fafe2e19b6289699b00cb10eee44ef40f560465ab6ca74b76336d0f9",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "退款与取消政策｜Linkedin 优化",
+    "description": "Linkedin 优化的订阅随时可取消：取消何时生效、哪些情况退款、哪些不退，以及如何通过联系页表单办理，见本页。",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "退款政策",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2b56448b871a2e174f917c2bdfc9a0ae14c33c59b09e489ced22da3370897da2",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6990df0db812b3d32430d5e58e64d812741e7bde35655d12614dcf6d7d62512a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-13"
+  }
+],
   "nav": [
-    {
-      "label": "LinkedIn 优化",
-      "href": "/"
-    },
-    {
-      "label": "个人主页优化",
-      "href": "/profile/"
-    },
-    {
-      "label": "价格",
-      "href": "/pricing/"
-    }
-  ],
+  {
+    "label": "首页",
+    "href": "/"
+  },
+  {
+    "label": "定价",
+    "href": "/pricing/"
+  },
+  {
+    "label": "个人主页优化",
+    "href": "/profile/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#e7edf1",
-    "surface": "#ffffff",
-    "text": "#17262e",
-    "accent": "#b3261e",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#0d1a13",
+  "surface": "#17271e",
+  "text": "#efead9",
+  "accent": "#e8563f",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "一张工作台：首屏是一张白色工具卡浮在冷灰蓝纸地上，以下每个区块都是纸地上的明度台阶，共用同一条内容左缘",
-    "navigationModel": "页眉左字标、三链接成组紧随、右端一枚描边按钮回工具；页脚三组补全全部路由；工具与内页之间靠页内链接与页脚往返",
-    "heroComposition": "一行紧凑标题压在工具卡上方，工具卡占满内容宽度，结果区（评分卡）在卡内按钮下方原位展开",
-    "radiusFamily": "一个圆角族：卡片 14px、控件与按钮 10px、图片 12px，不做胶囊",
-    "buttonGeometry": "实心矩形，48px 高、10px 圆角、左右 24px 内边距；主按钮唯一批注红填充白字，次动作是 1.5px 描边或带",
-    "surfaceTreatment": "两级明度：冷灰蓝纸地上一张纯白工具卡，内页区块用比地面亮一阶的白卡；不描边不投影，阴影只给真悬浮的菜单与对话框",
-    "backgroundTexture": "无纹理：纸地保持平净，唯一的『质地』是代码绘制的批注杠与得分条",
-    "dataDisplay": "评分以得分条 + 批注杠呈现（代码绘制 SVG），对比用真表格，数字列右对齐等宽",
-    "iconLanguage": "1.5px 描边线性小图标（24 栅格）：复制、勾、批注杠；不给每张卡配图标",
-    "sectionSequence": [],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "评分卡各行依次淡入上移 200ms",
-      "总分环 800ms 描画（prefers-reduced-motion 下直接呈现）",
-      "改写对照的原文划红线 300ms 划出"
-    ],
-    "typeScale": 1.4,
-    "headingWeight": 500,
-    "headingCase": "none",
-    "contentMeasure": 48,
-    "maxWidth": 1160,
-    "colors": {
-      "background": "#e7edf1",
-      "surface": "#ffffff",
-      "text": "#17262e",
-      "accent": "#b3261e",
-      "secondary": "#2e5f7e",
-      "gradient": {
-        "angle": 150,
-        "from": "#e1d5d8",
-        "to": "#d7b1b2"
-      },
-      "font": "'Noto Sans SC',-apple-system,'PingFang SC',sans-serif",
-      "headingFont": "'ZCOOL QingKe HuangYou','Noto Sans SC',sans-serif"
+  "layoutArchetype": "批改桌：深墨绿地面上一张浅纸工作台（首页与工具），内页是纸面文档排版摊在同一张桌上",
+  "navigationModel": "页眉字标在左、四链接成组紧随，右端一枚描边按钮回工具；页脚三组补全全部路由，内页靠页内链接与页脚往返",
+  "heroComposition": "一行紧凑工具标题压在通栏工具卡上方，标题下无任何元素；短答在工具卡下方",
+  "radiusFamily": "一个圆角族：卡与纸工作台 12–14px、控件与按钮 8px、评分条 3px，不做胶囊",
+  "buttonGeometry": "实心矩形 48px 高、8px 圆角、左右 24px 内边距；唯一批注红实心主按钮配墨字；次动作为带下划线的文字链接",
+  "surfaceTreatment": "两级明度：深墨绿地上深一阶的墨绿面板，工具卡与内页文档用浅纸 #F4EFE2 一级；不描边不投影，阴影只给真悬浮的下拉与",
+  "backgroundTexture": "无纹理：批改桌保持平净，唯一的质地是代码绘制的评分条、红圈扣分记号与红下划线",
+  "dataDisplay": "评分卡：维度名+0–100 分+6px 红色分数条+扣分原因一行；对照表数字右对齐、行间明度交替",
+  "iconLanguage": "1.5px 描边线性小图标（24 栅格）：粘贴、复制、红笔勾、外链；不给每张卡配图标",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "scoring-dimensions",
+    "faq"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "评分条从 0 长到得分（700ms，reduced-motion 直接显示终值）",
+    "红圈扣分记号在评分完成时以描边圈出（300ms）",
+    "按钮按压加深一档"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#0d1a13",
+    "surface": "#17271e",
+    "text": "#efead9",
+    "accent": "#e8563f",
+    "secondary": "#9fb8a6",
+    "gradient": {
+      "angle": 150,
+      "from": "#272118",
+      "to": "#4f2c20"
     },
-    "variantDefaults": {
-      "hero": "一行紧凑标题直接压在工具卡上方，无导语、无徽章、无图片",
-      "tool": "一张白色工作台卡：优化对象选择 + 大粘贴框 + 批注红实心主按钮，结果区为代码绘制的评分卡，各行淡入上移 200ms、",
-      "faq": "单列问答：问句 600 加粗同字号，答句正文色，问答靠 24px 间距分隔，不画线不折叠",
-      "cards": "白卡：24px 内边距、无描边无投影、等高；推荐卡以批注红 2px 描边与唯一实心按钮区分",
-      "table": "真表格：行标签左对齐、数字列右对齐等宽；≤900px 转带行标签的行卡",
-      "statusStrip": "工具卡内底缘一行 13px #5B6E7C 次级色小字，与卡内容靠间距分隔，不画线",
-      "button": "主按钮：批注红 #B3261E 实心、白字，48px 高、10px 圆角、左右 24px 内边距；hover 加深为 #",
-      "input": "文字输入框与多行粘贴框：白色底、1.5px #7E93A2 边（对白底 ≥3:1）、10px 圆角、48px 高（文本域",
-      "select": "下拉框与输入框同族：appearance:none，右侧自绘 45° 双线段箭头，展开面板白底带阴影（真悬浮才用阴影），",
-      "slider": "本站无滑轨；如日后出现：4px 可见轨道、批注红 thumb、旁边随动 output 数值文本",
-      "upload": "本站无上传区（工具吃粘贴文本不吃文件）；若日后出现：2px 虚线 #7E93A2 可见边界、区内一枚『选择文件』实心小按"
-    },
-    "aestheticDirection": "红笔评分卡",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1,
-        "section": 1.1
-      },
-      "displayFloorBoost": 1,
-      "textureOpacity": 0.06,
-      "motion": {
-        "duration": 1,
-        "distance": 0.5,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "逐项评分，改到能发布",
-      "lede": "粘贴你的 LinkedIn 文本，几秒拿到逐项评分和能直接替换发布的改写。"
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Noto Sans SC', sans-serif",
+    "headingFont": "'Noto Sans SC', sans-serif"
   },
+  "variantDefaults": {
+    "hero": "Noto Sans SC 700，clamp(30px,3.6vw,46px)，一行，左对齐压在工具卡上方；无导语无徽章",
+    "cards": "纸面卡：24px 内边距、无描边无投影、等高；推荐卡以批注红 2px 描边与唯一实心按钮区分",
+    "faq": "单列问答：问句 600 加粗同字号，答句正文色，靠 24px 间距分隔，不画线不折叠",
+    "input": "文本/数字输入与文本域：#FBF8EF 浅纸底、1.5px #6E7A64 边（对纸底不低于 3:1）、8px 圆角、4",
+    "table": "真表格：行标签左对齐、数字右对齐；行间明度交替，仅表头下一条 1.5px 线；900px 以下转带行标签的行卡",
+    "media": "照片降饱和压暗融入墨绿桌（saturate .85、brightness .85）、12px 圆角、一行 14px 图注",
+    "button": "主按钮：批注红 #E8563F 实心、墨字 #17211B、48px 高、8px 圆角、左右 24px 内边距；hove",
+    "select": "自绘下拉：appearance:none、与 input 同族、右侧自绘 45 度双线段箭头、展开面板为浅纸面板带阴影（",
+    "slider": "Slider：本站暂无滑轨；若日后出现：6px 可见轨道 #DDD6C4、已过段批注红填充、20px 批注红圆 thum",
+    "upload": "本站工具只收粘贴文本，无上传区；若日后出现：2px 虚线 #6E7A64 可见边界、浅纸底、8px 圆角、最小高 160"
+  },
+  "aestheticDirection": "红笔批注（深墨绿批改桌×浅纸评分卡×批注红）",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "每一分都告诉你扣在哪",
+    "lede": "粘贴领英档案、帖子或公司主页文本，几秒拿到逐项评分和可直接复制的改写。"
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "一行紧凑工具标题，左对齐，压在工具卡上方，无导语无徽章",
+        "source": "tool",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "浅纸色批注工作台卡：左栏任务切换（档案/帖子/主页）+ 大粘贴框 + 红实心主按钮，右栏评分卡结果区（输入前完全空着），",
+        "source": "tool",
+        "capability": "linkedin-score"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "四步普通序号正文排版，无徽章",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "付费云端改写一段，安静排版",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "规则公开导语与三条小注",
+                "source": "scoring-dimensions"
+              },
+              {
+                "type": "table",
+                "variant": "真表格：维度列左对齐、分值列右对齐，行间明度交替",
+                "source": "scoring-dimensions",
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "media",
+                "variant": "批注照片，压暗融入墨绿桌面，圆角 12px，一行图注",
+                "source": "scoring-dimensions"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "单列问答：问句加重同字号，答句正文色，靠间距分隔不画线",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "variant": "一枚主按钮样式的页内链接回本页工具，文字用工具自己的动词：免费评分我的档案",
+        "source": "faq"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/profile/": {
     "root": {
       "type": "shell",
       "children": [
@@ -327,57 +452,31 @@
           "type": "nav"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "紧凑单行标题，直接压在工具卡上方，无导语无徽章",
-              "emphasis": "lead",
-              "span": 12
-            },
-            {
-              "type": "tool",
-              "variant": "一张白色工作台卡：任务选择 + 大粘贴框 + 批注红实心主按钮，结果区在按钮下方原位展开为评分卡",
-              "span": 12,
-              "capability": "score-rewrite",
-              "motion": "评分卡各行在结果出现时依次淡入上移 200ms，总分环 800ms 描画，prefers-reduced-motion"
-            }
-          ]
-        },
-        {
-          "type": "statusStrip",
-          "variant": "工具卡内底缘一行 13px 次级色小字：本地评分不上传",
-          "source": "tool"
+          "type": "hero",
+          "variant": "左对齐大标题与一句立场导语，无图无徽章",
+          "source": "answer",
+          "emphasis": "lead"
         },
         {
           "type": "steps",
-          "variant": "四步以正文同字号普通序号竖排两列，无徽章",
-          "source": "how-it-works",
-          "span": 12
+          "variant": "六步清单以正文同字号序号排出，每步给出可套用写法",
+          "source": "checklist"
         },
         {
           "type": "table",
-          "variant": "真表格：维度、检查内容、满分三列，数字列右对齐，手机端转带行标签的行卡",
-          "source": "scoring-dimensions",
-          "span": 12,
+          "variant": "改写前后对照真表格，改后列用红下划线标出改动处",
+          "source": "before-after",
           "mobilePresentation": "cards"
         },
         {
-          "type": "media",
-          "variant": "小幅 4:3 图片配一行图注，降饱和融入冷灰蓝纸地",
-          "source": "how-it-works",
-          "span": 5
-        },
-        {
           "type": "faq",
-          "variant": "单列问答：问句 600 加粗同字号，答句正文色，靠间距分隔，不画线不折叠",
-          "source": "faq",
-          "span": 12
+          "variant": "单列问答，靠间距分隔",
+          "source": "faq"
         },
         {
           "type": "actions",
-          "variant": "一个安静的页内链接回本页工具，文字用工具自己的动词：回到上面的评分卡，再测一次",
-          "source": "faq"
+          "variant": "一枚主按钮样式的链接打开首页免费评分工具：打开免费评分工具",
+          "source": "before-after"
         },
         {
           "type": "footer"
@@ -385,809 +484,798 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "短标题 + 月付/年付切换，价格卡紧随其后",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "三张方案卡并排一屏：免费版最安静、专业版推荐位带批注红描边与唯一实心按钮、团队版作锚；年付在切换后展示折合月价与省幅",
-            "source": "plans",
-            "span": 12
-          },
-          {
-            "type": "table",
-            "variant": "对比表：能力、免费版、专业版、团队版四列，推荐列淡红底",
-            "source": "comparison",
-            "span": 12,
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "faq",
-            "variant": "单列问答，靠间距分隔不折叠",
-            "source": "faq",
-            "span": 12
-          },
-          {
-            "type": "actions",
-            "variant": "一行信任句 + 一个回到免费评分的页内链接",
-            "source": "cta"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "write-about"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "cannot-help",
-                    "emphasis": "quiet"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "what-to-expect",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "free-path"
-          },
-          {
-            "type": "prose",
-            "source": "cloud-path"
-          },
-          {
-            "type": "prose",
-            "source": "account-data"
-          },
-          {
-            "type": "prose",
-            "source": "your-rights"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "service"
-          },
-          {
-            "type": "prose",
-            "source": "free-use"
-          },
-          {
-            "type": "prose",
-            "source": "paid-subscription"
-          },
-          {
-            "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-store"
-          },
-          {
-            "type": "prose",
-            "source": "cloud-generation"
-          },
-          {
-            "type": "prose",
-            "source": "payments"
-          },
-          {
-            "type": "prose",
-            "source": "how-to-clear"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "cancel-anytime"
-          },
-          {
-            "type": "prose",
-            "source": "yearly-plans"
-          },
-          {
-            "type": "prose",
-            "source": "intro-offer"
-          },
-          {
-            "type": "prose",
-            "source": "refund-requests"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "紧凑单行标题，直接压在工具卡上方，无导语无徽章",
-                "emphasis": "lead",
-                "span": 12
-              },
-              {
-                "type": "tool",
-                "variant": "一张白色工作台卡：任务选择 + 大粘贴框 + 批注红实心主按钮，结果区在按钮下方原位展开为评分卡",
-                "span": 12,
-                "capability": "score-rewrite",
-                "motion": "评分卡各行在结果出现时依次淡入上移 200ms，总分环 800ms 描画，prefers-reduced-motion"
-              }
-            ]
-          },
-          {
-            "type": "statusStrip",
-            "variant": "工具卡内底缘一行 13px 次级色小字：本地评分不上传",
-            "source": "tool"
-          },
-          {
-            "type": "steps",
-            "variant": "四步以正文同字号普通序号竖排两列，无徽章",
-            "source": "how-it-works",
-            "span": 12
-          },
-          {
-            "type": "table",
-            "variant": "真表格：维度、检查内容、满分三列，数字列右对齐，手机端转带行标签的行卡",
-            "source": "scoring-dimensions",
-            "span": 12,
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "media",
-            "variant": "小幅 4:3 图片配一行图注，降饱和融入冷灰蓝纸地",
-            "source": "how-it-works",
-            "span": 5
-          },
-          {
-            "type": "faq",
-            "variant": "单列问答：问句 600 加粗同字号，答句正文色，靠间距分隔，不画线不折叠",
-            "source": "faq",
-            "span": 12
-          },
-          {
-            "type": "actions",
-            "variant": "一个安静的页内链接回本页工具，文字用工具自己的动词：回到上面的评分卡，再测一次",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "联系表单",
-      "summary": "联系页的留言表单：姓名、邮箱与留言内容提交给站长，状态行如实说明是否已发送",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "count"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "留言只用于回复本次来信",
-      "inputs": [
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "name",
-          "kind": "text",
-          "label": "怎么称呼你",
-          "required": true
+          "type": "nav"
         },
         {
-          "id": "email",
-          "kind": "text",
-          "label": "回复用邮箱",
-          "required": true
+          "type": "hero",
+          "variant": "一行定价标题",
+          "source": "plans",
+          "emphasis": "lead"
         },
         {
-          "id": "message",
-          "kind": "text",
-          "label": "想说什么",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "value",
-          "label": "发送状态"
-        }
-      ],
-      "states": {
-        "idle": "表单为空，主按钮未就绪并写明还缺什么",
-        "working": "正在发送留言",
-        "success": "留言已发送，站长一般两个工作日内回复",
-        "error": "发送失败，请检查邮箱格式后重试",
-        "empty": "尚未填写任何内容"
-      },
-      "validation": [
-        {
-          "id": "email-format",
-          "rule": "email 必须是有效邮箱格式",
-          "message": "请填写有效的邮箱地址"
+          "type": "cards",
+          "variant": "三档方案卡并排：免费版安静、Pro 卡以批注红描边与唯一实心按钮突出，卡上大字是今天实付价（首月 $1 大字、原价划线、",
+          "source": "plans"
         },
         {
-          "id": "message-required",
-          "rule": "留言不能为空",
-          "message": "请写一句话说明你的问题"
+          "type": "table",
+          "variant": "三方案能力对比真表格，推荐列着色",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "variant": "账单、取消与退款的收起式问答",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "结尾一枚主按钮链接回首页工具：免费评分我的领英档案",
+          "source": "cta"
+        },
+        {
+          "type": "footer"
         }
-      ],
-      "limits": {
-        "notes": "留言经站内联系通道转给站长，不做自动回复"
-      },
-      "telemetry": [
-        "contact-submit"
       ]
     }
-  ],
-  "toolSpecs": [
-    {
-      "id": "score-rewrite",
-      "title": "LinkedIn 优化评分卡",
-      "jtbd": "访客选择优化对象（个人主页/公司主页/帖子）并粘贴一段 LinkedIn 文本，工具在浏览器内按首页公开的八维度规则逐项检查文本，按各维度满分（头像与封面15、专业标题12、个人简介15、核心关键词12、经历与技能12、帖子钩子12、去AI味12、档案完整度10）打分并汇总 0–100 总分；每个维度列出得分、扣分理由和一条可直接复制的改写前后对照；纯文本无法核对的图像项（头像与封面）如实标注『需在 LinkedIn 上人工核对，不计入本次扣分』。帖子任务侧重帖子钩子与去AI",
-      "inputs": [
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "task",
-          "kind": "select",
-          "label": "优化对象",
-          "required": true,
-          "options": [
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行联系标题与一句说明",
+          "source": "form",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
             {
-              "value": "profile",
-              "label": "个人主页"
+              "type": "form",
+              "source": "form",
+              "span": 7,
+              "capability": "contact-message",
+              "children": [
+                {
+                  "type": "input",
+                  "label": "怎么称呼你",
+                  "name": "name",
+                  "required": true,
+                  "inputType": "text"
+                },
+                {
+                  "type": "input",
+                  "label": "回复邮箱",
+                  "name": "email",
+                  "required": true,
+                  "inputType": "email"
+                },
+                {
+                  "type": "textarea",
+                  "label": "留言内容",
+                  "name": "message",
+                  "required": true
+                }
+              ]
             },
             {
-              "value": "company",
-              "label": "公司主页"
-            },
-            {
-              "value": "post",
-              "label": "帖子"
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "四条「写清什么更快解决」横条卡",
+                  "source": "form"
+                },
+                {
+                  "type": "prose",
+                  "variant": "这里帮不上的事，安静列表",
+                  "source": "limits"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "text",
-          "kind": "text",
-          "label": "粘贴要优化的文本",
-          "placeholder": "把个人简介、专业标题或帖子全文粘到这里，中英文都可以",
-          "required": true,
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "一段 100–800 字的中文 LinkedIn 简介、标题或帖子全文"
-          }
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "站长是谁、为什么做这个站、规则为何公开，三小节",
+                  "source": "owner"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "什么时候回复",
+                  "source": "reach"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
         }
-      ],
-      "output": {
-        "label": "逐项评分卡",
-        "description": "八个维度各一行得分条（得分/满分）与扣分批注，0–100 总分环，每条扣分附『原文 → 改后』可一键复制的改写对照；图像项给出人工核对提示而不是扣分"
-      },
-      "acceptance": [
-        {
-          "id": "thin-headline",
-          "given": {
-            "task": "profile",
-            "text": "产品经理"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "专业标题"
-            },
-            {
-              "kind": "contains",
-              "value": "总分"
-            },
-            {
-              "kind": "contains",
-              "value": "复制"
-            },
-            {
-              "kind": "contains",
-              "value": "头像与封面"
-            }
-          ]
-        },
-        {
-          "id": "full-about",
-          "given": {
-            "task": "profile",
-            "text": "帮助出海 B2B 企业做海外内容营销。5 年里带 3 人团队把官网自然流量从 0 做到每月 8 万次访问，客户续约率 92%。擅长 SEO、LinkedIn 内容矩阵和出海品牌定位，常用工具：Ahrefs、GA4。"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "个人简介"
-            },
-            {
-              "kind": "contains",
-              "value": "总分"
-            },
-            {
-              "kind": "contains",
-              "value": "改写"
-            }
-          ]
-        },
-        {
-          "id": "post-hook",
-          "given": {
-            "task": "post",
-            "text": "分享一个想法。今天聊聊我的转行经历，三年前我从会计转型做数据分析，踩过很多坑，也总结出三条最值得提前准备的事。"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "帖子钩子"
-            },
-            {
-              "kind": "contains",
-              "value": "去 AI 味"
-            },
-            {
-              "kind": "contains",
-              "value": "总分"
-            }
-          ]
-        },
-        {
-          "id": "empty-text",
-          "given": {
-            "task": "profile",
-            "text": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "先粘贴要优化的文本"
-            }
-          ],
-          "expectedState": "error"
-        },
-        {
-          "id": "company-mission",
-          "given": {
-            "task": "company",
-            "text": "我们是一家致力于为客户提供优质服务的科技公司，成立于 2015 年，秉承客户至上的理念，不断追求卓越，助力企业数字化转型。"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "核心关键词"
-            },
-            {
-              "kind": "contains",
-              "value": "去 AI 味"
-            },
-            {
-              "kind": "contains",
-              "value": "复制"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "评分与基础改写全部在访客浏览器内完成，文本不离开设备、不上传；只有专业版的云端改写才把输入发送到站内服务器"
+      ]
     }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "text-transform"
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行法务标题",
+          "source": "collect",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "collect"
+        },
+        {
+          "type": "prose",
+          "source": "payments"
+        },
+        {
+          "type": "prose",
+          "source": "rights"
+        },
+        {
+          "type": "prose",
+          "source": "linkedin"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行法务标题",
+          "source": "independent",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "independent"
+        },
+        {
+          "type": "prose",
+          "source": "service"
+        },
+        {
+          "type": "prose",
+          "source": "subscription"
+        },
+        {
+          "type": "prose",
+          "source": "use"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行法务标题",
+          "source": "why-this-page",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "why-this-page"
+        },
+        {
+          "type": "prose",
+          "source": "local-scoring"
+        },
+        {
+          "type": "prose",
+          "source": "what-is-stored"
+        },
+        {
+          "type": "steps",
+          "variant": "两步清除指引",
+          "source": "how-to-clear"
+        },
+        {
+          "type": "prose",
+          "source": "cloud-lane"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行法务标题",
+          "source": "how-to-cancel",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-cancel"
+        },
+        {
+          "type": "prose",
+          "source": "when-we-refund"
+        },
+        {
+          "type": "prose",
+          "source": "when-we-dont"
+        },
+        {
+          "type": "prose",
+          "source": "disputes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑工具标题，左对齐，压在工具卡上方，无导语无徽章",
+          "source": "tool",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "浅纸色批注工作台卡：左栏任务切换（档案/帖子/主页）+ 大粘贴框 + 红实心主按钮，右栏评分卡结果区（输入前完全空着），",
+          "source": "tool",
+          "capability": "linkedin-score"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "四步普通序号正文排版，无徽章",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "付费云端改写一段，安静排版",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "规则公开导语与三条小注",
+                  "source": "scoring-dimensions"
+                },
+                {
+                  "type": "table",
+                  "variant": "真表格：维度列左对齐、分值列右对齐，行间明度交替",
+                  "source": "scoring-dimensions",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "批注照片，压暗融入墨绿桌面，圆角 12px，一行图注",
+                  "source": "scoring-dimensions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "单列问答：问句加重同字号，答句正文色，靠间距分隔不画线",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "一枚主按钮样式的页内链接回本页工具，文字用工具自己的动词：免费评分我的档案",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "给站长留言",
+    "summary": "联系页表单：整理并提交留言给站长后台",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "留言保存于本站后台，只用于回复；见隐私政策",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "怎么称呼你",
+        "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "回复邮箱",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "留言内容",
+        "required": true
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": false
-  },
-  "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "提交状态"
+      }
+    ],
+    "states": {
+      "idle": "表单空白，说明写什么能更快解决",
+      "working": "提交中，按钮按下即显示等待",
+      "success": "同一行内确认「已收到，站长会读每一条」",
+      "error": "beside 提交失败与缺失字段一次列明",
+      "empty": "未提交前无状态行"
+    },
+    "validation": [
+      {
+        "id": "email-format",
+        "rule": "邮箱含 @",
+        "message": "请填写有效的回复邮箱"
+      }
+    ],
+    "limits": {
+      "notes": "留言内容 1–2000 字"
+    },
+    "telemetry": [
+      "contact-submit"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "linkedin-score",
+    "title": "LinkedIn 优化评分与改写",
+    "jtbd": "对粘贴的中文文本按公开规则在浏览器本地做确定性检查并逐项打分：档案模式检查专业标题是否含「｜」分隔的价值点、个人简介是否含具体数字（百分数或量词数字）、是否出现套话（赋能、深耕、经验丰富、持续迭代，每检出一次在对应维度的扣分说明里写出该词）；帖子模式检查首行钩子是否短于 40 字、结尾是否有提问（缺时在意见里写明「缺结尾提问」）；主页模式检查简介是否短于 600 字。输出：总分（满分 100）、各维度 0–100 分、每条扣分说明写明扣分原因，并按评分建议给出可复制的改写方向",
+    "inputs": [
+      {
+        "id": "mode",
+        "kind": "select",
+        "label": "任务类型",
+        "required": true,
+        "options": [
+          {
+            "value": "profile",
+            "label": "档案体检"
+          },
+          {
+            "value": "post",
+            "label": "帖子改写"
+          },
+          {
+            "value": "page",
+            "label": "主页简介"
+          }
+        ]
+      },
+      {
+        "id": "text",
+        "kind": "text",
+        "label": "粘贴文本",
+        "placeholder": "粘贴你的档案、帖子或公司主页文本…",
+        "required": true,
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "一段 100–800 字的中文领英档案、帖子或公司主页文本"
+        }
+      }
+    ],
+    "output": {
+      "label": "逐项评分卡与改写建议",
+      "description": "总分（满分 100）、各维度 0–100 分、每条扣分说明与可复制的改写方向；头像与封面、档案完整度两项按文案给出检查清单建议不计分"
+    },
+    "acceptance": [
+      {
+        "id": "profile-good",
+        "given": {
+          "mode": "profile",
+          "text": "帮 B2B 出海团队把询盘量做起来｜海外市场负责人\n去年带团队实现 37% 增长，熟悉 Google Ads 与独立站运营。"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "专业标题"
+          },
+          {
+            "kind": "contains",
+            "value": "总分"
+          },
+          {
+            "kind": "not-contains",
+            "value": "经验丰富"
+          }
+        ]
+      },
+      {
+        "id": "profile-cliche",
+        "given": {
+          "mode": "profile",
+          "text": "大家好，我从事运营工作多年，经验丰富。"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "经验丰富"
+          },
+          {
+            "kind": "contains",
+            "value": "个人简介"
+          }
+        ]
+      },
+      {
+        "id": "post-no-hook",
+        "given": {
+          "mode": "post",
+          "text": "大家好，分享一下我的出海心得。写了很多内容，希望对大家有帮助。"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "结尾提问"
+          }
+        ]
+      },
+      {
+        "id": "empty-input",
+        "given": {
+          "mode": "profile",
+          "text": ""
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "请先粘贴文本"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "评分规则引擎在访客浏览器本地运行，粘贴的文本不上传；设备端改写由页面加载的开源小模型完成，云端改写只在付费档把当次输入发到本站服务器"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "bef138a321733d5667a8eefc1d1baf13cdb53cb0201f1330311b8e1fa5b12407",
   "assetPlan": [
-    {
-      "path": "/images/annotated-scorecard.png",
-      "subject": "",
-      "purpose": "",
-      "alt": "section media",
-      "source": "https://images.pexels.com/photos/7596911/pexels-photo-7596911.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-in-black-long-sleeve-shirt-writing-on-white-paper-7596911/",
-      "license": "pexels-license",
-      "attribution": "cottonbro studio via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "降饱和融入冷灰蓝纸地（saturate .85、brightness .96），圆角 12px，小幅 4:3 设在 how-it-works 文字旁，图注一行次级色"
-    },
-    {
-      "path": "/images/entities/dim-avatar-cover.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "dim-avatar-cover",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/dim-headline.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "dim-headline",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/dim-summary.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "dim-summary",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/dim-keywords.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "dim-keywords",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/dim-experience.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "dim-experience",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/dim-hooks.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "dim-hooks",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/dim-ai-tone.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "dim-ai-tone",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/dim-completeness.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "dim-completeness",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-score-rows.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-score-rows",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-runs-where.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-runs-where",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-quota.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-quota",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-signin.svg",
-      "subject": "",
-      "purpose": "",
-      "alt": "entity icon",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-signin",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#E7EDF1;--surface:#FFFFFF;--text:#17262E;--accent:#B3261E;--secondary:#2E5F7E;--line:#C6D2DA;--radius:10px;--radius-card:14px;--font-display:'ZCOOL QingKe HuangYou','Noto Sans SC',sans-serif;--font-body:'Noto Sans SC',-apple-system,sans-serif}body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.75}h1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:0;line-height:1.28}a{color:var(--secondary)}.ss-primary,.ss-tool .ss-primary{background:var(--accent);color:#fff}input,select,textarea{background:var(--surface);border:1.5px solid #7E93A2;border-radius:var(--radius)}input:hover,select:hover,textarea:hover{border-color:var(--secondary)}input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}.ss-tool{background:var(--surface);border-radius:var(--radius-card)}.score-bar{background:var(--surface)}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  {
+    "path": "/images/annotated-scorecard.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/7596911/pexels-photo-7596911.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-in-black-long-sleeve-shirt-writing-on-white-paper-7596911/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "scoring-dimensions",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "降饱和压暗（saturate .85、brightness .85）融入墨绿批改桌，12px 圆角竖挂在规则表右栏，一行 14px 图注",
+    "shape": "4:5 竖幅圆角矩形"
+  },
+  {
+    "path": "/images/entities/dim-headline.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "dim-headline",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/dim-summary.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "dim-summary",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/dim-keywords.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "dim-keywords",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/dim-skills.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "dim-skills",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/dim-visual.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "dim-visual",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/dim-completeness.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "dim-completeness",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/headline-example.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "headline-example",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/about-example.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "about-example",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#0D1A13;--surface:#17271E;--surface-alt:#1D3025;--paper:#F4EFE2;--ink:#17211B;--text:#EFEAD9;--accent:#E8563F;--on-accent:#17211B;--secondary:#9FB8A6;--line:#2A3D31;--radius:12px;--radius-control:8px;} body{background:var(--background);color:var(--text);font-family:'Noto Sans SC',sans-serif;line-height:1.75;} h1,h2,h3{font-family:'Noto Sans SC',sans-serif;font-weight:700;letter-spacing:-0.01em;color:var(--text);} .tool-card{background:var(--paper);color:var(--ink);border-radius:14px;} .tool-card .ss-field-label{color:#41503F;} .score-bar{height:6px;background:#DDD6C4;border-radius:3px;} .score-bar>i{display:block;height:100%;background:var(--accent);border-radius:3px;} .mark-circle{box-shadow:0 0 0 2px var(--accent);border-radius:999px;} .pen-underline{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px;} a{color:var(--text);text-decoration-color:var(--secondary);} a:hover{color:var(--accent);} button.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-control);min-height:48px;} button.ss-primary:hover{background:#D4452F;} button.ss-primary:active{background:#B93B27;} button.ss-primary[aria-disabled='true']{opacity:.55;} input,select,textarea{background:#FBF8EF;border:1.5px solid #6E7A64;border-radius:var(--radius-control);color:var(--ink);} input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} input:disabled,textarea:disabled{background:#E6E0CF;border-color:#B9B29C;color:#6E6F63;} ::selection{background:var(--accent);color:var(--on-accent);} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "contact-message",
-      "score-rewrite"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [],
+  "executableCapabilityIds": [
+    "contact-message",
+    "linkedin-score"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"],
   "ogImage": "/images/annotated-scorecard.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "产品",
-      "links": [
-        {
-          "label": "免费评分工具",
-          "href": "/"
-        },
-        {
-          "label": "个人主页优化指南",
-          "href": "/profile/"
-        },
-        {
-          "label": "价格",
-          "href": "/pricing/"
-        },
-        {
-          "label": "联系站长",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "规则",
-      "links": [
-        {
-          "label": "隐私政策",
-          "href": "/privacy/"
-        },
-        {
-          "label": "服务条款",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie 政策",
-          "href": "/cookies/"
-        },
-        {
-          "label": "退款与取消",
-          "href": "/refund/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "本站为独立工具，与 LinkedIn 官方无关联；评分与改写为优化建议，不承诺具体排名或流量。有疑问请通过联系表单留言，一般两个工作日内回复。",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
+  {
+    "title": "产品",
+    "links": [
+      {
+        "label": "免费评分工具",
+        "href": "/"
+      },
+      {
+        "label": "定价",
+        "href": "/pricing/"
+      }
     ]
   },
-  "analyticsTags": {
-    "ga4": "G-3LL8F553BX"
+  {
+    "title": "指南",
+    "links": [
+      {
+        "label": "个人主页优化",
+        "href": "/profile/"
+      }
+    ]
   },
-  "googleSiteVerification": "gUKGiKbbvoHK0qPMTmCYnuyh97Xqe7yUz8nTu55dzEA"
+  {
+    "title": "信任与支持",
+    "links": [
+      {
+        "label": "联系我们",
+        "href": "/contact/"
+      },
+      {
+        "label": "隐私政策",
+        "href": "/privacy/"
+      },
+      {
+        "label": "服务条款",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie 说明",
+        "href": "/cookies/"
+      },
+      {
+        "label": "退款政策",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Linkedin 优化是站长独立运营的网站，与 LinkedIn 及微软无任何隶属、赞助或背书关系；评分仅供参考，不承诺平台内曝光结果。留言与退款申请请走联系页表单。"
 }

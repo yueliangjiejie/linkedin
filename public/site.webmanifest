@@ -1,11 +1,11 @@
 {
   "name": "Linkedin 优化",
   "short_name": "Linkedin 优化",
-  "description": "免费在线 LinkedIn 优化工具：粘贴个人主页、公司主页或帖子文本，立即逐项评分并拿到可直接替换发布的改写文案。无需注册，评分全免费。",
+  "description": "免费在线 LinkedIn 优化工具：粘贴个人档案、公司主页或帖子文本，立即得到逐项评分卡与可直接复制替换的优化文案。评分在浏览器本地完成，无需注册。",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#e7edf1",
-  "theme_color": "#e7edf1",
+  "background_color": "#0d1a13",
+  "theme_color": "#0d1a13",
   "icons": [
     {
       "src": "/favicon.svg",

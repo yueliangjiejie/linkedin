@@ -1,34 +1,43 @@
 {
-  "title": "隐私政策 — Linkedin 优化",
-  "description": "Linkedin 优化 的隐私政策：数据实践、承诺与联系方式。",
+  "title": "隐私政策",
+  "description": "Linkedin 优化如何处理你的数据：免费评分不出设备，云端改写仅发送当次输入，付款走支付服务商，删除请求随时可提。",
   "h1": "隐私政策",
-  "heroText": "本页说明 Linkedin 优化 的隐私政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "我们收集哪些数据",
-      "body": "本站处理以下类别的数据：What a visitor gives the tool (files, text, settings)（来源：the visitor；用途：to do the job the visitor asked for；保留：only for the request; not kept after it unless the visitor saves it；处理方：the visitor's own browser, or Gemini（站长 LLM_API_KEY） for the paid tools that run on a server；法律依据：contract）；Account email（来源：the visitor, at sign-in；用途：sign-in, purchases and the receipts and notices that go with them；保留：while the account is open, then deleted on request；处理方：the site's sign-in provider；法律依据：contract）；Payment details（来源：the visitor, at checkout；用途：to take payment；保留：held by the payment provider, never by this site；处理方：the hosted payment provider；法律依据：contract）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
+      "id": "collect",
+      "title": "我们收集什么",
+      "body": "分三种情况说清楚，不绕弯子。",
+      "items": [
+        {
+          "title": "免费评分",
+          "body": "全部在你自己的设备上完成，档案内容、帖子和公司主页资料不上传，本站服务器收不到。"
+        },
+        {
+          "title": "云端改写",
+          "body": "只对订阅用户开放。每次改写会把当次输入发到本站服务器处理，完成后保留改写记录方便回看。"
+        },
+        {
+          "title": "联系留言",
+          "body": "你通过联系页表单写的内容会保存在本站后台，只用于回复你。"
+        }
+      ]
     },
     {
-      "id": "processors",
-      "title": "数据处理方",
-      "body": "处理这些数据的一方：the visitor's own browser, or Gemini（站长 LLM_API_KEY） for the paid tools that run on a server：What a visitor gives the tool (files, text, settings)；the site's sign-in provider：Account email；the hosted payment provider：Payment details。除此之外，数据不会提供给其他任何一方。"
+      "id": "payments",
+      "title": "付款信息",
+      "body": "订阅付款由支付服务商处理，本站不存储你的完整银行卡信息，只保留订阅状态与账单记录。"
     },
     {
-      "id": "retention",
-      "title": "数据保留",
-      "body": "各类数据的保留期限：What a visitor gives the tool (files, text, settings)：only for the request; not kept after it unless the visitor saves it；Account email：while the account is open, then deleted on request；Payment details：held by the payment provider, never by this site。期限届满后数据会被删除。"
-    },
-    {
-      "id": "rights-contact",
+      "id": "rights",
       "title": "你的权利",
-      "body": "你有权了解、更正或要求删除与你相关的数据。通过本站页面提供的联系渠道提出请求，运营者会在合理时限内回应。"
+      "body": "想删除云端改写记录或留言数据，去[联系页](/contact/)留言，站长确认后删除。本站不出售数据，也不把你的档案内容用于训练或广告。"
     },
     {
-      "id": "non-affiliation",
-      "title": "非官方声明",
-      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
+      "id": "linkedin",
+      "title": "与 LinkedIn 的关系",
+      "body": "本站是独立站点，与 LinkedIn 公司无任何隶属、合作或授权关系，不代 LinkedIn 收集或转交任何数据。"
     },
     {
       "id": "your-files",
@@ -39,7 +48,6 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "隐私政策",
-    "dateModified": "2026-12-11"
+    "name": "隐私政策"
   }
 }

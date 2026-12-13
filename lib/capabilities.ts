@@ -5,18 +5,19 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
-    "title": "联系表单",
-    "summary": "联系页的留言表单：姓名、邮箱与留言内容提交给站长，状态行如实说明是否已发送",
+    "title": "给站长留言",
+    "summary": "联系页表单：整理并提交留言给站长后台",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "count"
+        "trim",
+        "collapse-whitespace"
       ],
       "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "留言只用于回复本次来信",
+    "privacyNote": "留言保存于本站后台，只用于回复；见隐私政策",
     "inputs": [
       {
         "id": "name",
@@ -27,43 +28,38 @@ export const capabilityContracts: CapabilityContract[] = [
       {
         "id": "email",
         "kind": "text",
-        "label": "回复用邮箱",
+        "label": "回复邮箱",
         "required": true
       },
       {
         "id": "message",
         "kind": "text",
-        "label": "想说什么",
+        "label": "留言内容",
         "required": true
       }
     ],
     "outputs": [
       {
-        "kind": "value",
-        "label": "发送状态"
+        "kind": "text",
+        "label": "提交状态"
       }
     ],
     "states": {
-      "idle": "表单为空，主按钮未就绪并写明还缺什么",
-      "working": "正在发送留言",
-      "success": "留言已发送，站长一般两个工作日内回复",
-      "error": "发送失败，请检查邮箱格式后重试",
-      "empty": "尚未填写任何内容"
+      "idle": "表单空白，说明写什么能更快解决",
+      "working": "提交中，按钮按下即显示等待",
+      "success": "同一行内确认「已收到，站长会读每一条」",
+      "error": "beside 提交失败与缺失字段一次列明",
+      "empty": "未提交前无状态行"
     },
     "validation": [
       {
         "id": "email-format",
-        "rule": "email 必须是有效邮箱格式",
-        "message": "请填写有效的邮箱地址"
-      },
-      {
-        "id": "message-required",
-        "rule": "留言不能为空",
-        "message": "请写一句话说明你的问题"
+        "rule": "邮箱含 @",
+        "message": "请填写有效的回复邮箱"
       }
     ],
     "limits": {
-      "notes": "留言经站内联系通道转给站长，不做自动回复"
+      "notes": "留言内容 1–2000 字"
     },
     "telemetry": [
       "contact-submit"

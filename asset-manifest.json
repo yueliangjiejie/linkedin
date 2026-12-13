@@ -2,18 +2,14 @@
   "available": [
     "/images/annotated-scorecard.png",
     "/images/vision-manifest.json",
-    "/images/entities/dim-avatar-cover.svg",
     "/images/entities/dim-headline.svg",
     "/images/entities/dim-summary.svg",
     "/images/entities/dim-keywords.svg",
-    "/images/entities/dim-experience.svg",
-    "/images/entities/dim-hooks.svg",
-    "/images/entities/dim-ai-tone.svg",
+    "/images/entities/dim-skills.svg",
+    "/images/entities/dim-visual.svg",
     "/images/entities/dim-completeness.svg",
-    "/images/entities/pricing-score-rows.svg",
-    "/images/entities/pricing-runs-where.svg",
-    "/images/entities/pricing-quota.svg",
-    "/images/entities/pricing-signin.svg"
+    "/images/entities/headline-example.svg",
+    "/images/entities/about-example.svg"
   ],
   "missing": []
 }

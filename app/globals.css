@@ -830,3 +830,11 @@ details.score-row:not([open]) .score-findings { display: none; }
     padding-inline-end: 0.25rem;
   }
 }
+
+/* ---- 版式修订（2026-12-13 修复）：行距、首屏标题层级与中文行宽，统一从版式令牌取值 ---- */
+/* 阅读节奏 A1：引导段与正文同一行距，中文按 1.75 呼吸 */
+:where(.ss-lead, .ss-hero-lead) { line-height: 1.75; }
+/* 设计底线 A22：首屏主标题用展示层级（text-display = --step-4） */
+.ss-hero h1 { font-size: var(--step-4); }
+/* 行宽 A23/A6：中文正文行宽放到可读区间（45–75 字/行） */
+:root:lang(zh) { --ss-measure: 46em; }

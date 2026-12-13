@@ -1179,6 +1179,7 @@
     }
   ],
   "footerNote": "本站为独立工具，与 LinkedIn 官方无关联；评分与改写为优化建议，不承诺具体排名或流量。有疑问请通过联系表单留言，一般两个工作日内回复。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1186,7 +1187,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-3LL8F553BX",
     "plausible": {

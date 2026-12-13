@@ -819,6 +819,10 @@ details.score-row:not([open]) .score-findings { display: none; }
 .compare-table th, .compare-table td { padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .compare-table th + th, .compare-table td + td { text-align: right; }
 .compare-table thead th { background: var(--surface-alt); }
+/* Prose tables (row header beside one wide text column, e.g. the pricing
+   page's plan list): same compare-table frame, but read left-aligned. */
+.compare-table.doc-table th + th,
+.compare-table.doc-table td + td { text-align: left; }
 .table-note, .table-caption { color: var(--text-muted); margin: 0.75rem 0 0; font-size: 0.9375rem; }
 .table-note + .table-note, .table-caption + .table-note, .table-note + .table-caption { margin-top: 1rem; }
 

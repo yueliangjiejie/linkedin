@@ -149,14 +149,24 @@ export default function PricingPage({ route, content }: { route: Route; content:
                 </>
               ) : null}
               {section.items ? (
-                <ul className="doc-list">
-                  {section.items.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}</strong>
-                      <p>{inline(item.body)}</p>
-                    </li>
-                  ))}
-                </ul>
+                <div className="table-scroll">
+                  <table className="compare-table doc-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">方案</th>
+                        <th scope="col">说明</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.items.map((item) => (
+                        <tr key={item.title}>
+                          <th scope="row">{item.title}</th>
+                          <td>{inline(item.body)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               ) : null}
               {section.table ? (
                 <div>

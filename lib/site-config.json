@@ -1186,8 +1186,13 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
-    "ga4": "G-3LL8F553BX"
+    "ga4": "G-3LL8F553BX",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "linkedinoptimizer.org"
+    }
   },
   "googleSiteVerification": "gUKGiKbbvoHK0qPMTmCYnuyh97Xqe7yUz8nTu55dzEA"
 }

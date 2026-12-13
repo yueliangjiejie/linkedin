@@ -1,14 +1,23 @@
 import type { Route } from "@/lib/content";
 import { inline, Points } from "@/components/Layout";
+import ScoreRewriteTool from "./ScoreRewriteTool";
+import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 
 type ItemLike = { title: string; body: string };
-type SectionLike = { id: string; title?: string; body?: string; items?: ItemLike[] };
+type TableLike = {
+  caption?: string;
+  columns: string[];
+  rows: Array<{ cells: string[] }>;
+  lastCheckedAt?: string;
+};
+type SectionLike = { id: string; title?: string; body?: string; items?: ItemLike[]; table?: TableLike };
 type CtaLike = { label: string; href: string; primary?: boolean };
 type ProfileContent = {
   h1?: string;
   heroText?: string;
+  lastUpdated?: string;
   ctas?: CtaLike[];
   sections?: SectionLike[];
   faq?: Array<{ question: string; answer: string }>;
@@ -27,6 +36,7 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
   const sections = c.sections ?? [];
   const faq = c.faq ?? [];
   const ctas = c.ctas ?? [];
+  const toolStrings = uiStringsFor("zh-CN");
 
   return (
     <>
@@ -37,6 +47,11 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
           <header className="doc-head">
             <h1>{c.h1}</h1>
             {c.heroText ? <p className="doc-lede">{inline(c.heroText)}</p> : null}
+            {c.lastUpdated ? (
+              <p className="doc-updated">
+                最后更新于 <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+              </p>
+            ) : null}
             {ctas.length ? (
               <p className="doc-ctas">
                 {ctas.map((cta) => (
@@ -55,6 +70,41 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
             <section key={section.id} id={section.id} className="doc-section">
               {section.title ? <h2>{section.title}</h2> : null}
               {section.body ? <p>{inline(section.body)}</p> : null}
+              {section.table ? (
+                <>
+                  <div className="ss-scroll">
+                    <table className="score-table">
+                      {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                      <thead>
+                        <tr>
+                          {section.table.columns.map((column) => (
+                            <th key={column} scope="col">
+                              {column}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row, index) => (
+                          <tr key={index}>
+                            {row.cells.map((cell, cellIndex) => (
+                              <td key={cellIndex}>{inline(cell)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {section.table.lastCheckedAt ? (
+                    <p className="score-table-note">
+                      规则最后核对于{" "}
+                      <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>
+                      ；工具按同一套规则在浏览器里扣分。
+                    </p>
+                  ) : null}
+                </>
+              ) : null}
+              {section.id === "post-scorer" ? <ScoreRewriteTool labels={toolStrings} initialTask="post" /> : null}
               {section.items ? (
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
               ) : null}

@@ -220,8 +220,15 @@ function ScoreCard({
   );
 }
 
-export default function ScoreRewriteTool({ labels: s }: { labels: UiStrings }) {
-  const [task, setTask] = useState<TaskId>("profile");
+export default function ScoreRewriteTool({
+  labels: s,
+  initialTask = "profile",
+}: {
+  labels: UiStrings;
+  /** Preset the scorer for a given page: "post" preselects 帖子 mode (embedded on /profile). */
+  initialTask?: TaskId;
+}) {
+  const [task, setTask] = useState<TaskId>(initialTask);
   const [text, setText] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [doneCount, setDoneCount] = useState(0);

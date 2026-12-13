@@ -358,14 +358,14 @@ button.ss-secondary:active, a.ss-secondary:active {
   background-position: right 0.85rem center;
 }
 .score-textarea {
-  min-block-size: 10.5rem;
+  min-block-size: 8rem;
   resize: vertical;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
 /* ---- 工具输入区 ---- */
-.score-fields { display: grid; gap: 1.05rem; }
+.score-fields { display: grid; gap: 0.85rem; }
 .ss-closing-ctas { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
 
 /* ---- 工具内小字行 ---- */
@@ -440,7 +440,7 @@ button.ss-secondary:active, a.ss-secondary:active {
   gap: 0.9rem 1.2rem;
 }
 .score-ring-block { display: flex; align-items: center; gap: 0.8rem; }
-.score-ring { inline-size: 104px; block-size: 104px; flex: none; }
+.score-ring { inline-size: 88px; block-size: 88px; flex: none; }
 .score-ring .track { stroke: #dde6eb; }
 .score-ring .fill {
   stroke: var(--secondary);
@@ -473,7 +473,7 @@ button.ss-secondary:active, a.ss-secondary:active {
   display: grid;
   gap: 0.5rem;
   align-content: center;
-  min-width: 0;
+  min-width: 15rem;
   flex: 1;
 }
 .score-dim-toggle {
@@ -822,11 +822,42 @@ details.score-row:not([open]) .score-findings { display: none; }
 .table-note, .table-caption { color: var(--text-muted); margin: 0.75rem 0 0; font-size: 0.9375rem; }
 .table-note + .table-note, .table-caption + .table-note, .table-note + .table-caption { margin-top: 1rem; }
 
-/* 评分工具：宽屏两栏时结果列限高滚动，输入、按钮与结果同屏（一屏内完成评分流程） */
-@container ss-tool (min-width: 46rem) {
-  .ss-tool-body[data-split] .score-rows {
+/* 免费承诺段的数据流向图：纯代码绘制（free-unlimited 段配图） */
+.score-flow { margin: 0; }
+.score-flow-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 0.9rem;
+}
+.score-flow-step {
+  border: 1px solid var(--secondary-line);
+  background: var(--surface-alt);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.score-flow-arrow { color: var(--text-muted); font-size: 1.1rem; }
+.score-flow figcaption { color: var(--text-muted); font-size: 0.875rem; margin: 0.5rem 0 0; }
+
+/* 评分工具内嵌在正文栏（.doc 的 46rem 文字栏）时，容器只有约 40rem 宽：
+   40rem 起同样分栏并限高结果列，评分流程（输入、按钮、结果）整体落在一屏内。 */
+@container ss-tool (min-width: 40rem) {
+  .score-capability .ss-tool-body[data-split] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .score-capability .ss-tool-body[data-split] .score-rows {
     overflow-y: auto;
     max-height: min(40vh, 360px);
     padding-inline-end: 0.25rem;
   }
 }
+

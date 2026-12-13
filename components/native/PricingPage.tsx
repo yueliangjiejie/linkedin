@@ -117,7 +117,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
     groupAria: s.pricingToggleAria,
     comingSoon: s.plansComingSoon,
   };
-  month[1].badge = "推荐";
+
 
   return (
     <>

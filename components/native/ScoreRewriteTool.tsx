@@ -351,7 +351,7 @@ export default function ScoreRewriteTool({
           className="score-textarea"
           placeholder={s.textPlaceholder}
           value={text}
-          rows={7}
+          rows={5}
           onChange={(event) => setText(event.target.value)}
         />
         <div className="score-tool-note">

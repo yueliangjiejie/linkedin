@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import MemberRewrite from "./MemberRewrite";
 import { editDraft } from "@/lib/draft";
 import { PrimaryAction, ToolFrame } from "@/components/Layout";
 import {
@@ -223,9 +224,11 @@ function ScoreCard({
 
 export default function ScoreRewriteTool({
   labels: s,
+  language,
   initialTask = "profile",
 }: {
   labels: UiStrings;
+  language: "en" | "zh";
   /** Preset the scorer for a given page: "post" preselects 帖子 mode (embedded on /profile). */
   initialTask?: TaskId;
 }) {
@@ -426,6 +429,7 @@ export default function ScoreRewriteTool({
           </button>
           {copied === "failed" && <p role="alert">{s.copyFailed}</p>}
         </section>
+        <MemberRewrite text={text} task={task} language={language} copyText={copyText} />
         <ScoreCard result={result} labels={s} copied={copied} onCopy={onCopy} />
       </div>
     );

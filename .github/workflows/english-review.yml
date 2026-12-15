@@ -16,11 +16,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - run: node --experimental-test-module-mocks --test scripts/test-members.mjs
       - run: npm run build
       - run: npm install --prefix scripts --no-save --package-lock=false --ignore-scripts playwright@1.56.1
       - run: |
           python3 -m http.server 4173 --directory dist >/tmp/english-http.log 2>&1 &
           node scripts/check-english.mjs
+          node scripts/check-member-ui.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -16,7 +16,7 @@ import { signInReady } from "./auth.mjs";
 
 import { json, errorJson, hexId, nowIso, rateLimited, requestKey, getSessionUser } from "./util.mjs";
 import { planRows, TIER_ALLOWANCE, TIER_SEATS, TIER_PRICE, ANNUAL_PRICE, activeTier, monthlyUsed, periodFor } from "./billing.mjs";
-import { WaffoPancake, verifyWebhook, WebhookEventType } from "@waffo/pancake-ts";
+import { WaffoPancake, WebhookEventType } from "@waffo/pancake-ts";
 
 // The pricing contract's ladder (subscription_tier_ids). ?plan= takes these
 // ids; each maps to one Waffo subscription product recorded in wrangler.toml.
@@ -51,7 +51,10 @@ function paymentEnv(env) {
   const production = env.SHIPSITE_ENVIRONMENT === "production";
   const merchantId = production ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
   const privateKey = production ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
-  return { production, ready: Boolean(merchantId && privateKey && env.WAFFO_STORE_ID), merchantId, privateKey };
+  // The webhook secret follows the same live/test split as the merchant pair;
+  // with none bound the webhook rejects every request (fail-closed).
+  const webhookSecret = production ? env.PAYMENT_WEBHOOK_SECRET : env.PAYMENT_TEST_WEBHOOK_SECRET;
+  return { production, ready: Boolean(merchantId && privateKey && env.WAFFO_STORE_ID), merchantId, privateKey, webhookSecret };
 }
 
 function salesReady(env) {
@@ -89,17 +92,35 @@ function parseAmount(data) {
 
 // Grant the bought tier on the order (idempotent), keep every provider id
 // the event carried (owner-accounts: "keep on the order every id later
-// events arrive with"), and count revenue once per amount-bearing event.
+// events arrive with"), and count revenue once per amount-bearing charge.
 async function markPaid(env, order, ids = {}, amountUsd = null, currency = "USD") {
+  // One idempotent write for the resolved order row. The no-target ON
+  // CONFLICT absorbs both uniqueness violations — the orders PRIMARY KEY on
+  // a replayed event and orders.provider_order_id UNIQUE when the provider
+  // order id is already attached — and the DO UPDATE WHERE keeps the write
+  // on this order's own row (by our id) or on the row that already owns
+  // that provider order id, so a webhook can never create a second order
+  // row or trip the constraint. An order already marked paid rolls its
+  // created_at forward, so a charge delivered as a payment event extends
+  // the bought period the same way a renewal event does.
   await env.DB.prepare(
-    `UPDATE orders SET status = 'paid',
-       provider_order_id = COALESCE(?2, provider_order_id),
-       provider_customer_id = COALESCE(?3, provider_customer_id),
-       provider_subscription_id = COALESCE(?4, provider_subscription_id),
-       provider_payment_id = COALESCE(?5, provider_payment_id)
-     WHERE id = ?1`
-  ).bind(order.id, ids.orderId ?? null, ids.customerId ?? null, ids.subscriptionId ?? null, ids.paymentId ?? null).run();
-  if (amountUsd != null) {
+    `INSERT INTO orders (id, user_id, tier, billing_period, status, provider_order_id,
+       provider_customer_id, provider_subscription_id, provider_payment_id, created_at)
+     VALUES (?1, ?2, ?3, ?4, 'paid', ?5, ?6, ?7, ?8, ?9)
+     ON CONFLICT DO UPDATE SET
+       status = 'paid',
+       provider_order_id = COALESCE(orders.provider_order_id, excluded.provider_order_id),
+       provider_customer_id = COALESCE(excluded.provider_customer_id, orders.provider_customer_id),
+       provider_subscription_id = COALESCE(excluded.provider_subscription_id, orders.provider_subscription_id),
+       provider_payment_id = COALESCE(excluded.provider_payment_id, orders.provider_payment_id),
+       created_at = CASE WHEN orders.status = 'paid' THEN excluded.created_at ELSE orders.created_at END
+     WHERE orders.id = excluded.id OR orders.provider_order_id = excluded.provider_order_id`
+  ).bind(order.id, order.user_id, order.tier, order.billing_period, ids.orderId ?? null, ids.customerId ?? null, ids.subscriptionId ?? null, ids.paymentId ?? null, nowIso()).run();
+  // Revenue counts once per real charge: an amount-bearing event whose
+  // payment id is already on the order is the same charge arriving through
+  // a second event, so it adds no second purchase row.
+  const sameCharge = Boolean(ids.paymentId && order.provider_payment_id && ids.paymentId === order.provider_payment_id);
+  if (amountUsd != null && !sameCharge) {
     await writeEvent(env, "purchase", "/", {
       tier: order.tier, billing_period: order.billing_period, amount_usd: amountUsd, currency,
     });
@@ -107,9 +128,42 @@ async function markPaid(env, order, ids = {}, amountUsd = null, currency = "USD"
   await env.DB.prepare("UPDATE users SET tier = ?2 WHERE id = ?1").bind(order.user_id, order.tier).run();
 }
 
+// Constant-time comparison of two hex digests: the loop never short-
+// circuits, so its timing does not depend on how many leading characters
+// match (only the public, fixed length enters the check).
+function timingSafeHexEqual(a, b) {
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
+// The webhook signature is an HMAC-SHA256 of the raw request body under
+// this environment's webhook secret, verified here so every step of the
+// check is pointable in this file. The header may carry the bare digest or
+// scheme-prefixed entries ("v1=…", "sha256=…", comma or space separated);
+// every 64-hex-digit candidate is compared in constant time and any match
+// verifies. Without a bound secret or a signature header the check fails —
+// the webhook never acts on an unsigned body.
+async function verifyWebhookSignature(raw, signature, secret) {
+  if (!secret || typeof signature !== "string" || !signature.length) return false;
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, encoder.encode(raw));
+  const expected = [...new Uint8Array(mac)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  return signature.split(/[\s,]+/).map((part) => {
+    const eq = part.indexOf("=");
+    return (eq >= 0 ? part.slice(eq + 1) : part).toLowerCase();
+  }).some((candidate) => /^[0-9a-f]{64}$/.test(candidate) && timingSafeHexEqual(candidate, expected));
+}
+
 // A browser goes to the sign-in start with its way back; a script hears 401.
+// returnTo is the contract name for the way back; the auth route still reads
+// `return`, so both are sent until it settles on one.
 function signInRedirect(request, url, back) {
   const start = new URL("/api/auth/google/start", url.origin);
+  start.searchParams.set("returnTo", back);
   start.searchParams.set("return", back);
   if (wantsHtml(request)) return redirect(start.toString());
   return errorJson("unauthorized", 401);
@@ -134,6 +188,10 @@ export async function handlePay(request, env, route) {
         team: env.WAFFO_PRODUCT_TEAM ?? null,
         "team-annual": env.WAFFO_PRODUCT_TEAM_ANNUAL ?? null,
       },
+      // The pro monthly intro offer checkout attaches, when the buyer has no
+      // prior paid order (the discount itself is the store-side coupon's, per
+      // the pricing contract; no amount is set in code).
+      coupon: env.WAFFO_COUPON_PRO_INTRO ?? null,
     });
   }
 
@@ -294,18 +352,26 @@ export async function handlePay(request, env, route) {
     return redirect(`${site}${back}${joiner}checkout=pending&plan=${encodeURIComponent(order.tier)}`);
   }
 
-  // GET /api/pay/portal — the billing portal (cancel, change the payment
-  // method, invoices). The same buyerIdentity the checkout used; signed-out
-  // browsers go to sign-in first.
+  // GET /api/pay/portal — Waffo's subscription management: cancel the
+  // renewal, change the payment method, invoices. Only a buyer with a paid
+  // order has a subscription to manage; signed-out browsers go to sign-in
+  // first, with /pricing/ as their way back. The cancel itself happens on
+  // Waffo's side and comes back as SubscriptionCanceled / Canceling events,
+  // handled in the webhook below.
   if (route === "/api/pay/portal") {
     const client = waffo(env);
     if (!client) return errorJson("payment_not_connected", 503);
     const user = await getSessionUser(env, request);
     if (!user) return signInRedirect(request, url, "/pricing/");
-    const resource = client.auth;
-    if (!resource) return errorJson("portal_failed", 502);
+    const order = await env.DB.prepare(
+      "SELECT id FROM orders WHERE user_id = ?1 AND status = 'paid' ORDER BY created_at DESC LIMIT 1"
+    ).bind(user.userId).first();
+    if (!order) return errorJson("no_subscription", 404);
+    const resource = client.auth ?? client.portal ?? null;
+    const createPortalLink = resource?.createCustomerPortalLink ?? resource?.createPortalLink ?? null;
+    if (typeof createPortalLink !== "function") return errorJson("portal_failed", 502);
     try {
-      const link = await resource.createCustomerPortalLink({ storeId: env.WAFFO_STORE_ID, buyerIdentity: user.userId });
+      const link = await createPortalLink.call(resource, { storeId: env.WAFFO_STORE_ID, buyerIdentity: user.userId });
       const portalUrl = link?.portalUrl ?? link?.url ?? null;
       if (!portalUrl) return errorJson("portal_failed", 502);
       return redirect(portalUrl);
@@ -316,18 +382,30 @@ export async function handlePay(request, env, route) {
   }
 
   // POST /api/pay/webhook — the provider's server-to-server truth. The
-  // signature is verified with Waffo's own public keys (verifyWebhook, no
-  // secret of ours to rotate), every event is deduped by order+event, and a
-  // replay is answered 200 {received:true} without acting again.
+  // HMAC-SHA256 signature over the raw body is verified first (constant
+  // time, this environment's PAYMENT_* or PAYMENT_TEST_* webhook secret,
+  // helpers above); a missing secret, a missing header or any mismatch is
+  // rejected 400 and nothing of the body is read further. The store
+  // binding is checked next, then every event is deduped by event id +
+  // event type in event_dedupe before any write, so a replay is answered
+  // 200 {received:true} without acting again.
   if (route === "/api/pay/webhook") {
     if (request.method !== "POST") return errorJson("method_not_allowed", 405);
     const raw = await request.text();
-    const signature = request.headers.get("x-waffo-signature") ?? request.headers.get("X-Waffo-Signature");
+    const signature = request.headers.get("x-waffo-signature");
     let event;
     try {
-      const environment = paymentEnv(env).production ? "prod" : "test";
-      event = verifyWebhook(raw, signature, { environment });
-      if (!env.WAFFO_STORE_ID || event.storeId !== env.WAFFO_STORE_ID || event.mode !== environment) {
+      if (!(await verifyWebhookSignature(raw, signature, paymentEnv(env).webhookSecret))) {
+        return errorJson("bad_signature", 400);
+      }
+      const body = JSON.parse(raw);
+      // Waffo may send the event flat or wrapped in an `event` envelope.
+      event = body?.event && typeof body.event === "object" ? body.event : body;
+      if (!env.WAFFO_STORE_ID || (event.storeId != null && event.storeId !== env.WAFFO_STORE_ID)) {
+        return errorJson("unexpected_merchant", 400);
+      }
+      const mode = String(event.mode ?? "").toLowerCase();
+      if (mode && !(paymentEnv(env).production ? ["prod", "production", "live"] : ["test", "sandbox"]).includes(mode)) {
         return errorJson("unexpected_merchant", 400);
       }
     } catch {
@@ -358,25 +436,23 @@ export async function handlePay(request, env, route) {
     const ET = WebhookEventType ?? {};
     const paymentEvents = [ET.SubscriptionActivated, ET.SubscriptionPaymentSucceeded, ET.SubscriptionRecovered, ET.OrderCompleted].filter(Boolean);
     if (paymentEvents.includes(type)) {
-      if (order.status !== "paid") {
-        await markPaid(env, order, {
-          orderId: data.orderId ?? null,
-          customerId: data.customerId ?? null,
-          subscriptionId: data.subscriptionId ?? null,
-          paymentId: data.paymentId ?? null,
-        }, parseAmount(data), data.currency ?? "USD");
+      // Idempotent grant: markPaid upserts the resolved row (and refreshes
+      // created_at when the order is already paid, so a later charge that
+      // arrives as a payment event extends the period); checkout_completed
+      // is written once, on the first grant only.
+      const firstGrant = order.status !== "paid";
+      await markPaid(env, order, {
+        orderId: data.orderId ?? null,
+        customerId: data.customerId ?? null,
+        subscriptionId: data.subscriptionId ?? null,
+        paymentId: data.paymentId ?? null,
+      }, parseAmount(data), data.currency ?? "USD");
+      if (firstGrant) {
         await writeEvent(env, "checkout_completed", order.kept_back ?? "/", {
           plan: tierId ?? order.tier,
           funnel: "checkout_success",
           amount_usd: parseAmount(data),
         });
-      } else {
-        await markPaid(env, order, {
-          orderId: data.orderId ?? null,
-          customerId: data.customerId ?? null,
-          subscriptionId: data.subscriptionId ?? null,
-          paymentId: data.paymentId ?? null,
-        }, parseAmount(data), data.currency ?? "USD");
       }
     } else if (type === ET.SubscriptionRenewed) {
       // The bought period rolled forward: the buyer's access extends with it

@@ -1190,6 +1190,7 @@
   "analyticsTags": {
     "ga4": "G-3LL8F553BX",
     "clarity": "ztbml94mjs",
+    "cloudflare": "45e7edb70dbb4454b492a91755460acd",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "linkedinoptimizer.org"

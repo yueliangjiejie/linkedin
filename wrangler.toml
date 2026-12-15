@@ -85,7 +85,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-e2dbb3c3-ed6-linkedin.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://linkedinoptimizer.org"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_e2dbb3c3-ed6"
 WAFFO_STORE_ID = "STO_0z8cvwq4BwoQJPusM2rX5n"

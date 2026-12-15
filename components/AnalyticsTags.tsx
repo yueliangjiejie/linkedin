@@ -1,8 +1,8 @@
 "use client";
-// The owner's analytics tags (lib/site-config.json, `analyticsTags`; Shipsite
-// keeps the ids current from the owner's settings, so a later id change needs
-// no code here — no id is written into this file or read from the
-// environment). Mounted once by the root layout; renders nothing and, on the
+// The owner's analytics ids live once in the site's own settings
+// (lib/site-config.json, `analyticsTags` — the Cloudflare Web Analytics beacon
+// token among them), so a later id change needs no code here — no id is
+// written into this file or read from the environment. Mounted once by the root layout; renders nothing and, on the
 // production build only (NEXT_PUBLIC_BUILD_ENV=production), never on a
 // preview, installs each vendor's tag once:
 //   GA4      — the gtag.js bootstrap in code, then googletagmanager.com/gtag/js?id=<ga4>;
@@ -43,10 +43,13 @@ export function AnalyticsTags() {
       addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`);
     }
     if (tags.clarity) {
+      // The vendor's queue shim as ordinary code, exactly as the measurement
+      // contract writes it: calls made before the tag loads replay once
+      // clarity.ms/tag/<clarity> arrives.
       w.clarity =
         w.clarity ||
-        function (...args: unknown[]) {
-          (w.clarity.q = w.clarity.q || []).push(args);
+        function () {
+          (w.clarity.q = w.clarity.q || []).push(arguments);
         };
       addScript(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
     }

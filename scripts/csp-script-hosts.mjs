@@ -29,6 +29,12 @@ export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
   "https://www.googletagmanager.com/gtm.js",
   "https://www.clarity.ms/tag/",
   "https://plausible.io/js/script.js",
+  // The owner's self-hosted Plausible bootstrap (analyticsTags.plausible.src)
+  // and Cloudflare Web Analytics' beacon (analyticsTags.cloudflare): the
+  // production analytics loader appends exactly these, so the QA gate
+  // sanctions them alongside the other tag hosts.
+  "https://plausible.shipsolo.io/js/script.js",
+  "https://static.cloudflareinsights.com/beacon.min.js",
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
 ]);
 
@@ -53,6 +59,12 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.clarity.ms",
   // Cloudflare Web Analytics' beacon (the owner's analyticsTags.cloudflare).
   "https://static.cloudflareinsights.com",
+  // The owner's self-hosted Plausible (the analyticsTags.plausible.src host):
+  // the script and its /api/event reporting endpoint share this origin, so
+  // one host covers both. Statically listed so production never depends on
+  // the site config for it; for a configured site the Set dedupes the
+  // dynamically derived origin, leaving the generated allowlist identical.
+  "https://plausible.shipsolo.io",
 ]);
 
 /**

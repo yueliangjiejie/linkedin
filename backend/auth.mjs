@@ -8,7 +8,24 @@
 import { json, errorJson, hexId, nowIso, rateLimited, requestKey, getSessionUser, parseCookies } from "./util.mjs";
 import { allowanceFor, activeTier, monthlyUsed } from "./billing.mjs";
 
-const RETURN_PATHS = ["/", "/zh/", "/pricing/", "/zh/pricing/"];
+// Where a signed-in browser goes back to (webhook audit W-1): a path of this
+// site, or a full URL that starts with the request's own origin. Any other
+// host, and any protocol-relative "//host" or "/\host" spelling, comes back
+// null, so the callback can never be turned into an open redirect. The target
+// is re-derived from the parsed URL (pathname + search); the raw string is
+// never put into a Location header.
+function returnTarget(value, origin) {
+  if (typeof value !== "string" || !value || value.length > 512) return null;
+  if (/[\\\s\x00-\x1f\x7f]|%5c/i.test(value) || /^\/(?:\/|%2f)/i.test(value)) return null;
+  let target;
+  try {
+    target = new URL(value, origin);
+  } catch {
+    return null;
+  }
+  if (target.origin !== origin) return null;
+  return target.pathname + target.search;
+}
 
 const RATES = {
   config: [60, 60],
@@ -59,9 +76,13 @@ export async function handleAuth(request, env, route) {
       if (wantsHtml(request)) return Response.redirect(new URL("/?sign_in=google_auth_not_configured", url.origin).toString(), 302);
       return errorJson("google_auth_not_configured", 409);
     }
-    const back = url.searchParams.get("return");
-    const page = RETURN_PATHS.indexOf(back);
-    const state = Math.max(0, page) + "." + hexId("st", 16);
+    // The way back after sign-in (webhook audit W-1): returnTo wins, the
+    // checkout's older `return` handoff still works, and nothing given falls
+    // back to the homepage. The validated target rides inside the state
+    // ("random.path"); the callback re-checks it against the same origin.
+    const requested = url.searchParams.get("returnTo") || url.searchParams.get("return");
+    const back = returnTarget(requested, url.origin) ?? "/";
+    const state = hexId("st", 16) + "." + back;
     await env.DB.prepare("INSERT INTO oauth_states (state, created_at) VALUES (?1, ?2)").bind(state, nowIso()).run();
     const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     redirect.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -117,7 +138,13 @@ export async function handleAuth(request, env, route) {
     const sessionId = hexId("sess", 16);
     const expiresAt = new Date(Date.now() + 30 * 86400000).toISOString();
     await env.DB.prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?1, ?2, ?3)").bind(sessionId, user.id, expiresAt).run();
-    const target = new URL(RETURN_PATHS[Number(state.split(".")[0])] || "/", url.origin);
+    // The state's part after the first dot is the way back that /start
+    // validated; re-check it here anyway — the round trip through Google
+    // cannot smuggle in another host (returnTarget allows this origin only).
+    // A start with no target carried "/" and still lands on the homepage.
+    const dot = state.indexOf(".");
+    const back = dot > 0 ? returnTarget(state.slice(dot + 1), url.origin) : null;
+    const target = new URL(back ?? "/", url.origin);
     target.searchParams.set("signed_in", "1");
     return new Response(null, {
       status: 302,

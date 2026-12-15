@@ -225,6 +225,7 @@ siteConfig.language = DEFAULT_LOCALE;
 // The English wordmark for the default chrome; the contract's brand string
 // stays untouched in lib/site-config.json.
 siteConfig.brandName = "LinkedIn Optimizer";
+siteConfig.locales = [{ code: "zh", label: "中文", routes: siteConfig.routes }];
 
 // Route paths are compared after normalization. The catch-all segment array
 // never carries a trailing slash, while route contracts frequently do

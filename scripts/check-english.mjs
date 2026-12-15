@@ -1,0 +1,42 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  for (const width of [390, 1280]) {
+    const page = await browser.newPage({
+      baseURL: process.env.REVIEW_URL || "http://localhost:4173",
+      viewport: { width, height: 850 },
+      permissions: ["clipboard-read", "clipboard-write"],
+    });
+    page.setDefaultTimeout(10000);
+    for (const slug of ["profile", "pricing", "contact", "privacy", "cookies", "terms", "refund", ""]) {
+      const path = slug ? "/" + slug + "/" : "/";
+      assert.equal((await page.goto(path)).status(), 200, path);
+      assert.equal(await page.locator("html").getAttribute("lang"), "en");
+      const body = await page.locator("body").innerText();
+      assert.doesNotMatch((await page.title()) + body.replace("中文", ""), /[一-龥]/, path + ": " + body.split("\n").filter(line => /[一-龥]/.test(line)).join(", "));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + " overflow at " + width);
+    }
+    const sample = "Product designer helping teams simplify onboarding. I utilized research to reduce abandoned carts by 20% in three months.";
+    await page.locator("#score-text").fill(sample);
+    await page.getByRole("button", { name: "Start free scoring" }).click();
+    await page.locator('[data-state="success"]').first().waitFor();
+    await page.locator("[data-copy-draft]").click();
+    await page.getByText("Copied", { exact: true }).first().waitFor();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "Product designer | Helping teams simplify onboarding.\n\nI used research to reduce abandoned carts by 20% in three months.");
+    for (const lang of ["zh", "en"]) {
+      await page.locator(".language-link").click();
+      await page.waitForURL("**/?lang=" + lang);
+      await page.waitForFunction(l => localStorage.getItem("lio.locale") === l, lang);
+      await page.goto("/");
+      await page.locator('html[lang="' + lang + '"] #score-text').waitFor();
+      await page.reload();
+      assert.equal(await page.locator("html").getAttribute("lang"), lang);
+      console.log(width, lang, await page.title());
+    }
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}

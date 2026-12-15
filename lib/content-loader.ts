@@ -14,7 +14,7 @@ import path from "path";
 import type { Route } from "./site-config";
 import { normalizeRoutePath } from "./site-config";
 import { contentFromRoute, localizedPageContent, sanitizePageContent, type PageContent } from "./content";
-import { siteLanguage } from "./ui-strings";
+import { pageLanguage } from "./i18n";
 
 export async function loadPageContent(key: string, route?: Route): Promise<PageContent> {
   const candidates = [key, normalizeRoutePath(route?.path ?? "/").slice(1) || "home"];
@@ -26,7 +26,7 @@ export async function loadPageContent(key: string, route?: Route): Promise<PageC
       // Content files carry both locale blocks ({ en, zh }); the export is
       // built in the site's default language (English) and the runtime locale
       // layer (lib/i18n.ts) owns serving zh to visitors who chose it.
-      const localized = localizedPageContent(parsed, siteLanguage);
+      const localized = localizedPageContent(parsed, pageLanguage(route?.path ?? "/"));
       if (localized && typeof localized.h1 === "string") return sanitizePageContent(localized);
     } catch {
       continue;

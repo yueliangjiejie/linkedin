@@ -106,6 +106,10 @@ const zh = {
   perfectNote: "这一段没有触发扣分项；对照改写建议都已达标，可以下载报告，也可以继续润色。",
 
   copyLabel: "复制",
+  draftTitle: "全文草稿",
+  originalTitle: "原文（未找到可自动修改的内容）",
+  copyDraft: "复制全文",
+  copyFailed: "复制失败，请手动选择文本。",
   copiedLabel: "已复制",
   copyAria: "复制「{label}」的改写对照",
   copyFailed: "复制失败，请手动选择文本复制。",
@@ -283,6 +287,10 @@ const en: UiStrings = {
   perfectNote: "Nothing was deducted here; this section already meets every rewrite suggestion. Download the report or keep polishing.",
 
   copyLabel: "Copy",
+  draftTitle: "Edited draft",
+  originalTitle: "Original text · No automatic edits found",
+  copyDraft: "Copy full draft",
+  copyFailed: "Copy failed. Select the text and copy it manually.",
   copiedLabel: "Copied",
   copyAria: "Copy the before/after rewrite for “{label}”",
   copyFailed: "Could not copy — select the text and copy it manually.",

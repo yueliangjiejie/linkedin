@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import { editDraft } from "@/lib/draft";
 import { PrimaryAction, ToolFrame } from "@/components/Layout";
 import {
   DIM_ORDER,
@@ -331,7 +332,8 @@ export default function ScoreRewriteTool({
           data-tool-input="task"
           className="score-select"
           value={task}
-          onChange={(event) => setTask(event.target.value as TaskId)}
+          disabled={working}
+          onChange={(event) => { setPhase("idle"); setCopied(null); setTask(event.target.value as TaskId); }}
         >
           {(Object.keys(s.tasks) as TaskId[]).map((id) => (
             <option key={id} value={id}>
@@ -352,7 +354,8 @@ export default function ScoreRewriteTool({
           placeholder={s.textPlaceholder}
           value={text}
           rows={5}
-          onChange={(event) => setText(event.target.value)}
+          disabled={working}
+          onChange={(event) => { setPhase("idle"); setCopied(null); setText(event.target.value); }}
         />
         <div className="score-tool-note">
           <span>{ready ? s.charCount.replace("{n}", String(text.replace(/\s+/g, "").length)) : null}</span>
@@ -411,8 +414,18 @@ export default function ScoreRewriteTool({
       </div>
     );
   } else if (phase === "done" && result) {
+    const draft = editDraft(text, task);
     resultPart = (
       <div data-tool-output="result">
+        <section className="score-card">
+          <h2>{draft === text.trim() ? s.originalTitle : s.draftTitle}</h2>
+          <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }} data-draft="">{draft}</p>
+          <button type="button" className="ss-secondary" data-copy-draft=""
+            onClick={async () => setCopied(await copyText(draft) ? "draft" : "failed")}>
+            {copied === "draft" ? s.copiedLabel : s.copyDraft}
+          </button>
+          {copied === "failed" && <p role="alert">{s.copyFailed}</p>}
+        </section>
         <ScoreCard result={result} labels={s} copied={copied} onCopy={onCopy} />
       </div>
     );

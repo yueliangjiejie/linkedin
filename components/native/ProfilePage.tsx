@@ -1,3 +1,4 @@
+import { pageLanguage } from "@/lib/i18n";
 import type { Route } from "@/lib/content";
 import { inline, Points } from "@/components/Layout";
 import ScoreRewriteTool from "./ScoreRewriteTool";
@@ -32,11 +33,12 @@ type ProfilePageProps = { route: Route; content: unknown; config: unknown };
  * every other page does.
  */
 export default function ProfilePage({ route, content }: ProfilePageProps) {
+  const zh = pageLanguage(route.path) === "zh";
   const c = content as ProfileContent;
   const sections = c.sections ?? [];
   const faq = c.faq ?? [];
   const ctas = c.ctas ?? [];
-  const toolStrings = uiStringsFor("zh-CN");
+  const toolStrings = uiStringsFor(pageLanguage(route.path));
 
   return (
     <>
@@ -49,7 +51,7 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
             {c.heroText ? <p className="doc-lede">{inline(c.heroText)}</p> : null}
             {c.lastUpdated ? (
               <p className="doc-updated">
-                最后更新于 <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+                {zh ? "最后更新于 " : "Last updated "}<time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
               </p>
             ) : null}
             {ctas.length ? (
@@ -97,9 +99,9 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
                   </div>
                   {section.table.lastCheckedAt ? (
                     <p className="score-table-note">
-                      规则最后核对于{" "}
+                      {zh ? "规则最后核对于" : "Rules last reviewed on"}{" "}
                       <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>
-                      ；工具按同一套规则在浏览器里扣分。
+                      {zh ? "；工具按同一套规则在浏览器里扣分。" : ". The tool uses these rules to calculate deductions in your browser."}
                     </p>
                   ) : null}
                 </>
@@ -112,7 +114,7 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
           ))}
           {faq.length ? (
             <section id="faq" className="doc-section">
-              <h2>常见问题</h2>
+              <h2>{zh ? "常见问题" : "Frequently asked questions"}</h2>
               <div className="faq-open">
                 {faq.map((entry) => (
                   <div key={entry.question} className="faq-item">
@@ -122,8 +124,8 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
                 ))}
               </div>
               <p>
-                改完档案后，把文本粘贴到<a href="/#tool">免费评分工具</a>逐项打分；方案与额度见
-                <a href="/pricing/">价格页</a>。
+                {zh ? "改完档案后，把文本粘贴到" : "After editing your profile, paste it into the "}<a href="/#tool">{zh ? "免费评分工具" : "free scoring tool"}</a>{zh ? "逐项打分；方案与额度见" : ". For plans and limits, see "}
+                <a href="/pricing/">{zh ? "价格页" : "pricing"}</a>{zh ? "。" : "."}
               </p>
             </section>
           ) : null}

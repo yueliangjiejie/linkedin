@@ -1,9 +1,9 @@
+import { pageLanguage } from "@/lib/i18n";
 import type { Route } from "@/lib/content";
 import { inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
-import siteConfigJson from "@/lib/site-config.json";
 import ContactForm, { type ContactLabels } from "./ContactForm";
 
 type ItemLike = { title: string; body: string };
@@ -21,7 +21,7 @@ type ContactContent = {
  */
 export default function ContactPage({ route, content }: { route: Route; content: unknown }) {
   const c = content as ContactContent;
-  const s = uiStringsFor(siteConfigJson.language);
+  const s = uiStringsFor(pageLanguage(route.path));
   const labels: ContactLabels = {
     name: s.contactName,
     email: s.contactEmail,

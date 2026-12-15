@@ -1,3 +1,4 @@
+import { pageLanguage } from "@/lib/i18n";
 import { HeroTool, Points, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
@@ -31,69 +32,70 @@ type HomeContent = {
 };
 type HomePageProps = { route: Route; content: unknown; config: unknown };
 
-const photoFigure = (
-  <figure className="score-figure">
-    <img
-      src="/images/annotated-scorecard.png"
-      alt="一个人用红笔在纸质评分表上逐项批注"
-      loading="lazy"
-    />
-    <figcaption>纸质评分卡上的红笔批注：逐项打分、标出问题（图片：cottonbro studio / Pexels）</figcaption>
-  </figure>
-);
-
-const freeFlowFigure = (
-  <figure className="score-flow">
-    <div className="score-flow-track" aria-hidden="true">
-      <span className="score-flow-step">粘贴要优化的文本</span>
-      <span className="score-flow-arrow">→</span>
-      <span className="score-flow-step">浏览器内脚本逐项打分</span>
-      <span className="score-flow-arrow">→</span>
-      <span className="score-flow-step">得分卡</span>
-    </div>
-    <figcaption>数据流向：文本从输入框到得分卡全程在你的设备里，不经过任何服务器。</figcaption>
-  </figure>
-);
-
-const extensionCompare = (
-  <div className="ss-scroll">
-    <table className="score-table">
-      <caption>浏览器扩展类工具与本工具的差别</caption>
-      <thead>
-        <tr>
-          <th scope="col">对比项</th>
-          <th scope="col">浏览器扩展</th>
-          <th scope="col">本工具（网页）</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">浏览器权限</th>
-          <td>申请「读取并更改你在网站上的数据」权限</td>
-          <td>不申请任何浏览器权限</td>
-        </tr>
-        <tr>
-          <th scope="row">平台改版</th>
-          <td>依赖页面结构，改版可能失效</td>
-          <td>输入是你粘贴的纯文本，不受影响</td>
-        </tr>
-        <tr>
-          <th scope="row">手机</th>
-          <td>多数手机浏览器装不了扩展</td>
-          <td>网页直接打开，与电脑一致</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-);
-
 export default function HomePage({ route, content, config }: HomePageProps) {
+  const zh = pageLanguage(route.path) === "zh";
   const c = content as HomeContent;
-  const language = (config as { language?: string } | undefined)?.language;
+  const language = pageLanguage(route.path);
   const s = uiStringsFor(language);
   const sections = c.sections ?? [];
   const faq = c.faq ?? [];
   const ctas = c.ctas ?? [];
+
+  const photoFigure = (
+    <figure className="score-figure">
+      <img
+        src="/images/annotated-scorecard.png"
+        alt={zh ? "一个人用红笔在纸质评分表上逐项批注" : "A paper scorecard marked in red"}
+        loading="lazy"
+      />
+      <figcaption>{zh ? "纸质评分卡上的红笔批注：逐项打分、标出问题（图片：cottonbro studio / Pexels）" : "A line-by-line review in red ink. Photo by cottonbro studio on Pexels."}</figcaption>
+    </figure>
+  );
+
+  const freeFlowFigure = (
+    <figure className="score-flow">
+      <div className="score-flow-track" aria-hidden="true">
+        <span className="score-flow-step">{zh ? "粘贴要优化的文本" : "Paste your text"}</span>
+        <span className="score-flow-arrow">→</span>
+        <span className="score-flow-step">{zh ? "浏览器内脚本逐项打分" : "Score it in your browser"}</span>
+        <span className="score-flow-arrow">→</span>
+        <span className="score-flow-step">{zh ? "得分卡" : "Review your scorecard"}</span>
+      </div>
+      <figcaption>{zh ? "数据流向：文本从输入框到得分卡全程在你的设备里，不经过任何服务器。" : "Free scoring runs on your device. Your text stays in the browser."}</figcaption>
+    </figure>
+  );
+
+  const extensionCompare = (
+    <div className="ss-scroll">
+      <table className="score-table">
+        <caption>{zh ? "浏览器扩展类工具与本工具的差别" : "How this tool compares with browser extensions"}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{zh ? "对比项" : "Feature"}</th>
+            <th scope="col">{zh ? "浏览器扩展" : "Browser extension"}</th>
+            <th scope="col">{zh ? "本工具（网页）" : "This web tool"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">{zh ? "浏览器权限" : "Permissions"}</th>
+            <td>{zh ? "申请「读取并更改你在网站上的数据」权限" : "May request access to read and change data on websites"}</td>
+            <td>{zh ? "不申请任何浏览器权限" : "No extension permissions required"}</td>
+          </tr>
+          <tr>
+            <th scope="row">{zh ? "平台改版" : "LinkedIn updates"}</th>
+            <td>{zh ? "依赖页面结构，改版可能失效" : "Layout changes may break an extension"}</td>
+            <td>{zh ? "输入是你粘贴的纯文本，不受影响" : "Works with plain text you paste"}</td>
+          </tr>
+          <tr>
+            <th scope="row">{zh ? "手机" : "Mobile"}</th>
+            <td>{zh ? "多数手机浏览器装不了扩展" : "Many mobile browsers do not support extensions"}</td>
+            <td>{zh ? "网页直接打开，与电脑一致" : "Open in your mobile browser"}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
 
   return (
     <>
@@ -156,9 +158,9 @@ export default function HomePage({ route, content, config }: HomePageProps) {
                       </div>
                       {table.lastCheckedAt ? (
                         <p className="score-table-note">
-                          规则最后核对于{" "}
+                          {zh ? "规则最后核对于" : "Rules last reviewed on"}{" "}
                           <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
-                          ；工具就按这张表在浏览器里计算。
+                          {zh ? "；工具就按这张表在浏览器里计算。" : ". Your browser uses these rules to calculate the score."}
                         </p>
                       ) : null}
                     </>
@@ -215,7 +217,7 @@ export default function HomePage({ route, content, config }: HomePageProps) {
             ))}
           </div>
           <p>
-            不知道从哪改起？先照<a href="/profile/">个人主页优化指南</a>逐项过一遍，再回来评分。
+            {zh ? "不知道从哪改起？先照" : "Not sure where to start? Read the "}<a href="/profile/">{zh ? "个人主页优化指南" : "profile guide"}</a>{zh ? "逐项过一遍，再回来评分。" : " and score your updated profile here."}
           </p>
         </Section>
       </main>

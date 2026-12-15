@@ -18,6 +18,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: node --experimental-test-module-mocks --test scripts/test-members.mjs
       - run: npm run build
+        env:
+          NEXT_PUBLIC_BUILD_ENV: production
+          NEXT_PUBLIC_SITE_URL: https://linkedinoptimizer.org
+          NEXT_PUBLIC_SHIPSITE_VERSION_ID: git-3fb32f6
       - run: npm install --prefix scripts --no-save --package-lock=false --ignore-scripts playwright@1.56.1
       - run: |
           python3 -m http.server 4173 --directory dist >/tmp/english-http.log 2>&1 &

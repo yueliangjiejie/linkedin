@@ -1,60 +1,86 @@
 {
-  "title": "服务条款 — Linkedin 优化",
-  "description": "Linkedin 优化 的服务条款：数据实践、承诺与联系方式。",
-  "h1": "服务条款",
-  "heroText": "本页说明 Linkedin 优化 的服务条款。最后更新见页脚版权年份；实践如有变更会先更新本页。",
-  "ctas": [],
-  "sections": [
-    {
-      "id": "acceptable-use",
-      "title": "可接受使用",
-      "body": "请合法地使用本站：只处理你有权使用的文件和内容，不要上传他人受保护的作品用于侵权用途，不要尝试干扰、过载或绕过本站的正常运行，也不要用自动化方式大量抓取页面。违反这些要求的使用可能被阻止。"
-    },
-    {
-      "id": "warranty-boundary",
-      "title": "免责声明",
-      "body": "本站按“现状”提供，不作任何明示或默示的保证，包括结果的准确性、适用于特定用途或服务不中断。工具结果仅供参考，作出重要决定前请自行核实。"
-    },
-    {
-      "id": "liability",
-      "title": "责任限制",
-      "body": "在法律允许的最大范围内，运营者不对因使用或无法使用本站而产生的任何间接、附带或后果性损失负责，包括数据或文件的丢失。请保留原始文件的备份。"
-    },
-    {
-      "id": "termination",
-      "title": "条款",
-      "body": "你可以随时停止使用本站。对违反本条款的使用，运营者可以暂停或终止其访问；运营者也可以修改或关闭本站或其中某项功能。付费方案剩余期限的处理以退款政策为准。"
-    },
-    {
-      "id": "non-affiliation",
-      "title": "非官方声明",
-      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
-    },
-    {
-      "id": "terms",
-      "title": "接受条款",
-      "body": "使用 Linkedin 优化 即表示你同意本条款。如果你不同意，请停止使用本站。本站的基础功能可免费使用；超出免费额度的使用需要登录账户，付费方案的价格、续费、取消和退款以定价页和退款政策为准。"
-    },
-    {
-      "id": "your-content",
-      "title": "你的内容",
-      "body": "你提供的文件、文字和设置始终属于你。本站只为完成你请求的处理而使用它们；在浏览器内完成的处理不会把内容发送给运营者。你对自己提供的内容及其使用方式负责。"
-    },
-    {
-      "id": "intellectual-property",
-      "title": "知识产权",
-      "body": "本站的文字、设计、代码和图片属于 Linkedin 优化 的运营者或其许可方。你可以为个人或商业用途使用本站工具生成的结果；未经许可，不得整体复制或转售本站本身。"
-    },
-    {
-      "id": "changes-to-these-terms",
-      "title": "条款变更",
-      "body": "本条款可能随站点变化而更新。更新后的条款发布在本页并即时生效；更新后继续使用即表示接受新条款。"
+  "en": {
+    "title": "Terms of Service — LinkedIn Optimizer",
+    "description": "The terms of service for LinkedIn Optimizer: data practices, commitments, and how to reach us.",
+    "h1": "Terms of Service",
+    "heroText": "This page states the terms of service for LinkedIn Optimizer. The last update is reflected in the footer copyright year; if practices change, this page is updated first.",
+    "ctas": [],
+    "sections": [
+      {
+        "id": "acceptable-use",
+        "title": "Acceptable use",
+        "body": "Use the site lawfully: process only files and content you have the right to use, don't upload other people's protected work for infringing purposes, don't try to interfere with, overload, or bypass the site's normal operation, and don't scrape pages at scale with automation. Use that violates these requirements may be blocked."
+      },
+      {
+        "id": "warranty-boundary",
+        "title": "Disclaimer",
+        "body": "The site is provided “as is”, with no express or implied warranties, including accuracy of results, fitness for a particular purpose, or uninterrupted service. Tool results are for reference only; verify anything important before acting on it."
+      },
+      {
+        "id": "liability",
+        "title": "Limitation of liability",
+        "body": "To the maximum extent the law allows, the operator is not liable for any indirect, incidental, or consequential losses arising from use of or inability to use the site, including lost data or files. Keep backups of your original files."
+      },
+      {
+        "id": "termination",
+        "title": "Termination",
+        "body": "You may stop using the site at any time. For use that violates these terms, the operator may suspend or terminate access; the operator may also modify or shut down the site or any feature in it. Handling of the remainder of a paid plan follows the refund policy."
+      },
+      {
+        "id": "non-affiliation",
+        "title": "Non-affiliation statement",
+        "body": "This site is an independent, unofficial resource with no affiliation, sponsorship, or endorsement from the products or trademark holders it describes. All trademarks belong to their respective owners."
+      },
+      {
+        "id": "terms",
+        "title": "Acceptance of terms",
+        "body": "By using LinkedIn Optimizer you agree to these terms. If you don't agree, stop using the site. The site's core features are free to use; use beyond the free quota requires an account, and paid plans follow the pricing page and the refund policy for prices, renewal, cancellation, and refunds."
+      },
+      {
+        "id": "your-content",
+        "title": "Your content",
+        "body": "Files, text, and settings you provide remain yours. The site uses them only to perform the processing you request; processing completed in the browser never sends your content to the operator. You are responsible for what you provide and how it is used."
+      },
+      {
+        "id": "intellectual-property",
+        "title": "Intellectual property",
+        "body": "The site's text, design, code, and images belong to LinkedIn Optimizer's operator or its licensors. You may use the results the site's tools generate for personal or commercial purposes; copying or reselling the site itself, in whole, requires permission."
+      },
+      {
+        "id": "changes-to-these-terms",
+        "title": "Changes to these terms",
+        "body": "These terms may be updated as the site evolves. Updated terms are published on this page and take effect immediately; continuing to use the site after an update means accepting the new terms."
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Terms of Service",
+      "dateModified": "2026-12-11"
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "服务条款",
-    "dateModified": "2026-12-11"
+  },
+  "zh": {
+    "title": "服务条款 — Linkedin 优化",
+    "description": "Linkedin 优化 的服务条款：数据实践、承诺与联系方式。",
+    "h1": "服务条款",
+    "heroText": "本页说明 Linkedin 优化 的服务条款。最后更新见页脚版权年份；实践如有变更会先更新本页。",
+    "ctas": [],
+    "sections": [
+      { "id": "acceptable-use", "title": "可接受使用", "body": "请合法地使用本站：只处理你有权使用的文件和内容，不要上传他人受保护的作品用于侵权用途，不要尝试干扰、过载或绕过本站的正常运行，也不要用自动化方式大量抓取页面。违反这些要求的使用可能被阻止。" },
+      { "id": "warranty-boundary", "title": "免责声明", "body": "本站按“现状”提供，不作任何明示或默示的保证，包括结果的准确性、适用于特定用途或服务不中断。工具结果仅供参考，作出重要决定前请自行核实。" },
+      { "id": "liability", "title": "责任限制", "body": "在法律允许的最大范围内，运营者不对因使用或无法使用本站而产生的任何间接、附带或后果性损失负责，包括数据或文件的丢失。请保留原始文件的备份。" },
+      { "id": "termination", "title": "条款", "body": "你可以随时停止使用本站。对违反本条款的使用，运营者可以暂停或终止其访问；运营者也可以修改或关闭本站或其中某项功能。付费方案剩余期限的处理以退款政策为准。" },
+      { "id": "non-affiliation", "title": "非官方声明", "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。" },
+      { "id": "terms", "title": "接受条款", "body": "使用 Linkedin 优化 即表示你同意本条款。如果你不同意，请停止使用本站。本站的基础功能可免费使用；超出免费额度的使用需要登录账户，付费方案的价格、续费、取消和退款以定价页和退款政策为准。" },
+      { "id": "your-content", "title": "你的内容", "body": "你提供的文件、文字和设置始终属于你。本站只为完成你请求的处理而使用它们；在浏览器内完成的处理不会把内容发送给运营者。你对自己提供的内容及其使用方式负责。" },
+      { "id": "intellectual-property", "title": "知识产权", "body": "本站的文字、设计、代码和图片属于 Linkedin 优化 的运营者或其许可方。你可以为个人或商业用途使用本站工具生成的结果；未经许可，不得整体复制或转售本站本身。" },
+      { "id": "changes-to-these-terms", "title": "条款变更", "body": "本条款可能随站点变化而更新。更新后的条款发布在本页并即时生效；更新后继续使用即表示接受新条款。" }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "服务条款",
+      "dateModified": "2026-12-11"
+    }
   }
 }

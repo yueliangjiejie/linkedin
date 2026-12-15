@@ -13,7 +13,8 @@ import { promises as fs } from "fs";
 import path from "path";
 import type { Route } from "./site-config";
 import { normalizeRoutePath } from "./site-config";
-import { contentFromRoute, sanitizePageContent, type PageContent } from "./content";
+import { contentFromRoute, localizedPageContent, sanitizePageContent, type PageContent } from "./content";
+import { siteLanguage } from "./ui-strings";
 
 export async function loadPageContent(key: string, route?: Route): Promise<PageContent> {
   const candidates = [key, normalizeRoutePath(route?.path ?? "/").slice(1) || "home"];
@@ -22,7 +23,11 @@ export async function loadPageContent(key: string, route?: Route): Promise<PageC
     try {
       const raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
       const parsed = JSON.parse(raw) as PageContent;
-      if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(parsed);
+      // Content files carry both locale blocks ({ en, zh }); the export is
+      // built in the site's default language (English) and the runtime locale
+      // layer (lib/i18n.ts) owns serving zh to visitors who chose it.
+      const localized = localizedPageContent(parsed, siteLanguage);
+      if (localized && typeof localized.h1 === "string") return sanitizePageContent(localized);
     } catch {
       continue;
     }

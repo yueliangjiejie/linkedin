@@ -1,44 +1,65 @@
 {
-  "title": "Cookie 政策｜Linkedin 优化",
-  "description": "Linkedin 优化如何在你的设备与服务器之间存放数据：本地偏好、云端生成与支付环节各自用了什么，以及如何清除。",
-  "h1": "Cookie 政策",
-  "heroText": "",
-  "ctas": [],
-  "sections": [
-    {
-      "id": "what-we-store",
-      "title": "数据存在哪里",
-      "body": "Linkedin 优化把数据分成两类，存放的位置不同。免费评分在你的设备上完成：你粘贴的个人简介、技能与经历等内容用于逐项评分，文件不上传。页面偏好保存在浏览器的本地存储里，只存在于你自己的设备上。"
-    },
-    {
-      "id": "cloud-generation",
-      "title": "付费生成发送什么",
-      "body": "使用云端改写时，你提交的文本会发送到本站服务器处理，返回改写结果。除此之外，这一过程不读取你设备上的其他文件。"
-    },
-    {
-      "id": "payments",
-      "title": "支付环节",
-      "body": "订阅与付款通过第三方支付服务商完成，具体档位见[价格页](/pricing/)。下单和结算过程中，支付服务商会按其自身的隐私与 Cookie 政策处理数据，这部分不由本站控制，详见结账页面链接的服务商条款。"
-    },
-    {
-      "id": "how-to-clear",
-      "title": "如何清除",
-      "body": "想删除本站保存的偏好，清除浏览器针对本站的站点数据即可；具体操作见你所用浏览器的帮助说明。清除后，页面设置会回到默认值，不影响你继续使用免费评分。数据收集与保留的完整说明见[隐私政策](/privacy/)；对本页说明有疑问，可以在[联系页面的表单](/contact/)里留言。"
+  "en": {
+    "title": "Cookie Policy | LinkedIn Optimizer",
+    "description": "How LinkedIn Optimizer stores data between your device and its servers: what local preferences, cloud generation, and payments each use, and how to clear it.",
+    "h1": "Cookie Policy",
+    "heroText": "",
+    "ctas": [],
+    "sections": [
+      {
+        "id": "what-we-store",
+        "title": "Where data lives",
+        "body": "LinkedIn Optimizer splits data into two groups, stored in different places. Free scoring happens on your device: the profile text, skills, and experience you paste are used for item-by-item scoring, and no files are uploaded. Page preferences live in your browser's local storage and exist only on your own device."
+      },
+      {
+        "id": "cloud-generation",
+        "title": "What paid generation sends",
+        "body": "When you use the cloud rewrite, the text you submit is sent to this site's server for processing and the rewritten result is returned. Nothing else on your device is read during that exchange."
+      },
+      {
+        "id": "payments",
+        "title": "Payments",
+        "body": "Subscriptions and payments are handled by a third-party payment provider; the plans are listed on the [pricing page](/pricing/). During checkout the provider processes data under its own privacy and cookie policies, which this site does not control — see the provider's terms linked on the checkout page."
+      },
+      {
+        "id": "how-to-clear",
+        "title": "How to clear it",
+        "body": "To delete the preferences this site has saved, clear the site data for this site in your browser; your browser's help explains the exact steps. Afterwards, page settings return to their defaults, and free scoring keeps working. The full account of data collection and retention is in the [privacy policy](/privacy/); questions about this page can go through the [form on the contact page](/contact/)."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I still use free scoring with cookies disabled?",
+        "answer": "Yes. Free scoring runs on your device and depends on no required cookies; disabling them only loses your saved page preferences."
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Cookie Policy",
+      "publisher": { "@type": "Organization", "name": "LinkedIn Optimizer" }
     }
-  ],
-  "faq": [
-    {
-      "question": "禁用 Cookie 还能用免费评分吗？",
-      "answer": "可以。免费评分在你的设备上运行，不依赖任何必需 Cookie；禁用后损失的只是已保存的页面偏好。"
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie 政策",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Linkedin 优化"
+  },
+  "zh": {
+    "title": "Cookie 政策｜Linkedin 优化",
+    "description": "Linkedin 优化如何在你的设备与服务器之间存放数据：本地偏好、云端生成与支付环节各自用了什么，以及如何清除。",
+    "h1": "Cookie 政策",
+    "heroText": "",
+    "ctas": [],
+    "sections": [
+      { "id": "what-we-store", "title": "数据存在哪里", "body": "Linkedin 优化把数据分成两类，存放的位置不同。免费评分在你的设备上完成：你粘贴的个人简介、技能与经历等内容用于逐项评分，文件不上传。页面偏好保存在浏览器的本地存储里，只存在于你自己的设备上。" },
+      { "id": "cloud-generation", "title": "付费生成发送什么", "body": "使用云端改写时，你提交的文本会发送到本站服务器处理，返回改写结果。除此之外，这一过程不读取你设备上的其他文件。" },
+      { "id": "payments", "title": "支付环节", "body": "订阅与付款通过第三方支付服务商完成，具体档位见[价格页](/pricing/)。下单和结算过程中，支付服务商会按其自身的隐私与 Cookie 政策处理数据，这部分不由本站控制，详见结账页面链接的服务商条款。" },
+      { "id": "how-to-clear", "title": "如何清除", "body": "想删除本站保存的偏好，清除浏览器针对本站的站点数据即可；具体操作见你所用浏览器的帮助说明。清除后，页面设置会回到默认值，不影响你继续使用免费评分。数据收集与保留的完整说明见[隐私政策](/privacy/)；对本页说明有疑问，可以在[联系页面的表单](/contact/)里留言。" }
+    ],
+    "faq": [
+      { "question": "禁用 Cookie 还能用免费评分吗？", "answer": "可以。免费评分在你的设备上运行，不依赖任何必需 Cookie；禁用后损失的只是已保存的页面偏好。" }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Cookie 政策",
+      "publisher": { "@type": "Organization", "name": "Linkedin 优化" }
     }
   }
 }

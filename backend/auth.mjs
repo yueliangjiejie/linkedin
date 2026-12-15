@@ -8,7 +8,22 @@
 import { json, errorJson, hexId, nowIso, rateLimited, requestKey, getSessionUser, parseCookies } from "./util.mjs";
 import { allowanceFor, activeTier, monthlyUsed } from "./billing.mjs";
 
-const RETURN_PATHS = ["/", "/zh/", "/pricing/", "/zh/pricing/"];
+// 登录后的返回路径（审计 W-1）：一个本站相对路径，或者一个以请求源开头的绝对 URL —— 两者都规范化为该源上的路径 + 查询字符串。其他任何内容（另一个主机、协议相对的 “//…” URL、反斜杠或编码斜杠转义）均为 null，登录将回退到 “/”，因此登录永远不会将浏览器弹出到本站之外。规则与 backend/pay.mjs 中结账的 keptPath 匹配，外加绝对同源形式。
+function returnTarget(value, origin) {
+  if (typeof value !== "string" || value.length === 0 || value.length > 512) return null;
+  let path = value;
+  if (/^https?:\/\//i.test(value)) {
+    let parsed;
+    try { parsed = new URL(value); } catch { return null; }
+    if (parsed.origin !== new URL(origin).origin) return null;
+    path = parsed.pathname + parsed.search;
+  }
+  // 一个前导 “/”，绝不使用 “//” 或 “/” 加反斜杠；任何地方都没有反斜杠、空格、控制字符或 %5C。
+  if (!/^\/(?![\/\\])/.test(path) || /[\\\s\x00-\x1f\x7f]|%5c/i.test(path) || /^\/%2f/i.test(path)) return null;
+  let resolved;
+  try { resolved = new URL(path, origin); } catch { return null; }
+  return resolved.origin === new URL(origin).origin ? resolved.pathname + resolved.search : null;
+}
 
 const RATES = {
   config: [60, 60],
@@ -59,9 +74,9 @@ export async function handleAuth(request, env, route) {
       if (wantsHtml(request)) return Response.redirect(new URL("/?sign_in=google_auth_not_configured", url.origin).toString(), 302);
       return errorJson("google_auth_not_configured", 409);
     }
-    const back = url.searchParams.get("return");
-    const page = RETURN_PATHS.indexOf(back);
-    const state = Math.max(0, page) + "." + hexId("st", 16);
+    // 返回路径包含在 state 中（审计 W-1）：从结账页面发送到此处的访客带有 ？returnTo=/pricing/（pay.mjs 旧的登录交接仍然发送 ？return=），回调函数将其返回到该页面，而不是首页。缺失或外部值保持旧的行为：返回 “/”。
+    const back = returnTarget(url.searchParams.get("returnTo") ?? url.searchParams.get("return"), url.origin) ?? "/";
+    const state = `${hexId("st", 16)}.${encodeURIComponent(back)}`;
     await env.DB.prepare("INSERT INTO oauth_states (state, created_at) VALUES (?1, ?2)").bind(state, nowIso()).run();
     const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     redirect.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -117,7 +132,9 @@ export async function handleAuth(request, env, route) {
     const sessionId = hexId("sess", 16);
     const expiresAt = new Date(Date.now() + 30 * 86400000).toISOString();
     await env.DB.prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?1, ?2, ?3)").bind(sessionId, user.id, expiresAt).run();
-    const target = new URL(RETURN_PATHS[Number(state.split(".")[0])] || "/", url.origin);
+    // State 携带了登录的返回路径（“st….<encoded path>”）。这里会对照此源进行重新检查，因此只有本站上的路径才可能成为重定向目标（无开放重定向，审计 W-1）；来自早期格式 state 的剩余内容会安全地降级为 “/”。
+    const back = returnTarget(decodeURIComponent(state.slice(state.indexOf(".") + 1)), url.origin) ?? "/";
+    const target = new URL(back, url.origin);
     target.searchParams.set("signed_in", "1");
     return new Response(null, {
       status: 302,

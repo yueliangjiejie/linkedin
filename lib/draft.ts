@@ -10,10 +10,10 @@ export function editDraft(input: string, task: "profile" | "company" | "post") {
       const value = plain[word.toLowerCase()];
       return /^[A-Z]/.test(word) ? value[0].toUpperCase() + value.slice(1) : value;
     }) || input.trim();
-  const lines = text.split(/\n+|(?<=[.!?]) +(?=[A-Z])/).map(line => line.trim()).filter(Boolean);
-  if (task === "post") return lines.join("\n\n");
-  const [lead, ...body] = lines;
-  const intro = task === "profile" ? lead.replace(/^([A-Z][\w -]{1,55}) helping (.+)$/, (_, role, value) =>
-    role.trim() + " | Helping " + value) : lead;
-  return [intro, body.join(" ")].filter(Boolean).join("\n\n");
+  if (task === "post") return text.replace(/([!?]|[a-z]{3,}\.) +(?=[A-Z])/g, "$1\n\n");
+  const [, lead, rest] = text.match(/^(.+?)(?:\r?\n+|(?<=[a-z]{3}[.!?]) +(?=[A-Z]))([\s\S]+)$/) ?? [];
+  const first = lead || text;
+  const intro = task === "profile" ? first.replace(/^([A-Z][\w -]{1,55}) helping (.+)$/, (_, role, value) =>
+    role.trim() + " | Helping " + value) : first;
+  return rest ? intro + "\n\n" + rest : intro;
 }

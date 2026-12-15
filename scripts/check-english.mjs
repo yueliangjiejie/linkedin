@@ -14,6 +14,8 @@ try {
       const path = slug ? "/" + slug + "/" : "/";
       assert.equal((await page.goto(path)).status(), 200, path);
       assert.equal(await page.locator("html").getAttribute("lang"), "en");
+      assert.equal(await page.locator('link[hreflang="zh"]').getAttribute("href").then(href => new URL(href).pathname), "/zh" + path);
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href").then(href => new URL(href).pathname), path);
       const body = await page.locator("body").innerText();
       assert.doesNotMatch((await page.title()) + body.replace("中文", ""), /[一-龥]/, path + ": " + body.split("\n").filter(line => /[一-龥]/.test(line)).join(", "));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + " overflow at " + width);
@@ -25,6 +27,17 @@ try {
     await page.locator("[data-copy-draft]").click();
     await page.getByText("Copied", { exact: true }).first().waitFor();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "Product designer | Helping teams simplify onboarding.\n\nI used research to reduce abandoned carts by 20% in three months.");
+    for (const [task, input, expected] of [
+      ["company", "We utilize local materials.\n- Wood\n- Glass", "We use local materials.\n\n- Wood\n- Glass"],
+      ["post", "Hi everyone! We launched today. Try the demo!", "We launched today.\n\nTry the demo!"],
+    ]) {
+      await page.locator("#score-task").selectOption(task);
+      await page.locator("#score-text").fill(input);
+      await page.getByRole("button", { name: "Start free scoring" }).click();
+      await page.locator("[data-copy-draft]").click();
+      await page.getByText("Copied", { exact: true }).first().waitFor();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
+    }
     for (const lang of ["zh", "en"]) {
       await page.locator(".language-link").click();
       await page.waitForURL("**/?lang=" + lang);

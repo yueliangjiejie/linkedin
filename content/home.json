@@ -1,9 +1,9 @@
 {
   "en": {
-    "title": "LinkedIn Optimizer | Free Score-by-Score Review & Rewrite Tool",
-    "description": "Score your LinkedIn profile and posts item by item for free, see exactly what's wrong, and get copy-ready rewrite suggestions. No sign-up, no limits. When you want a polished draft, the Pro tier rewrites it in the cloud in seconds.",
-    "h1": "LinkedIn Optimizer: Score Every Item and Edit Until It's Ready to Post",
-    "heroText": "Paste in your profile or post text and the tool scores it item by item right away: from photo and banner, headline, and summary, to post hooks and removing the AI tone, each dimension explains what's off and how to fix it. Scoring and basic rewrites run on your device — no sign-up and no usage counter. When you want a publish-ready draft in seconds, that is what Pro's cloud rewrite is for.",
+    "title": "LinkedIn Optimizer | Free Profile and Post Review",
+    "description": "Score your LinkedIn profile, company page or post. Get specific feedback and copy an edited draft in your browser. No account required.",
+    "h1": "Improve your LinkedIn profile or post",
+    "heroText": "Paste your text to see what works, where you lose points and how to improve it. Review each suggestion or copy the full draft. Free scoring and editing run in your browser.",
     "ctas": [
       { "label": "Paste text, start a free score", "href": "/", "primary": true },
       { "label": "See Pro pricing", "href": "/pricing/", "primary": false }

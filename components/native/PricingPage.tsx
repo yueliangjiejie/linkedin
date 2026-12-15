@@ -116,7 +116,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
     month: s.pricingMonth,
     year: s.pricingYear,
     groupAria: s.pricingToggleAria,
-    comingSoon: s.plansComingSoon,
+    comingSoon: s.plansProTeamPrefix + s.plansComingSoon,
   };
 
 
@@ -143,7 +143,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
                     {zh ? "两种订阅都可以随时取消，没有最短合约。取消在当前计费周期结束时生效；错误扣款的退款按" : "Cancel either plan at any time. Access ends at the end of the billing period. For billing errors, see "}
                     <a href="/refund/">{zh ? "退款与取消" : "Refunds and cancellations"}</a>{zh ? "的说明处理。" : "."}
                   </p>
-                  <RealResultsNote />
+                  <RealResultsNote language={pageLanguage(route.path)} />
                   <p className="table-note">
                     {zh ? "不知道从哪改起？先照" : "Not sure which plan fits? Start with the "}<a href="/profile/">{zh ? "个人主页优化指南" : "profile guide"}</a>{zh ? "逐项过一遍，再选方案。" : " before choosing a plan."}
                   </p>

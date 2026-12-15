@@ -33,9 +33,9 @@ type HomeContent = {
 type HomePageProps = { route: Route; content: unknown; config: unknown };
 
 export default function HomePage({ route, content, config }: HomePageProps) {
-  const zh = pageLanguage(route.path) === "zh";
   const c = content as HomeContent;
   const language = pageLanguage(route.path);
+  const zh = language === "zh";
   const s = uiStringsFor(language);
   const sections = c.sections ?? [];
   const faq = c.faq ?? [];

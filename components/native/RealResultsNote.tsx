@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { fill, siteLanguage, uiStringsFor } from "@/lib/ui-strings";
+import { fill, uiStringsFor } from "@/lib/ui-strings";
 
 /**
  * The real 7-day results count beside the pricing offer (conversion check
@@ -12,8 +12,8 @@ import { fill, siteLanguage, uiStringsFor } from "@/lib/ui-strings";
  * the site's default language, so the note reads in English like the rest
  * of the chrome instead of a hardcoded string.
  */
-export default function RealResultsNote() {
-  const s = uiStringsFor(siteLanguage);
+export default function RealResultsNote({ language }: { language: string }) {
+  const s = uiStringsFor(language);
   const [results7d, setResults7d] = useState<number | null>(null);
 
   useEffect(() => {

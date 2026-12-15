@@ -40,7 +40,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     let preferred = requested;
     try {
       if (requested === "en" || requested === "zh") localStorage.setItem("lio.locale", requested);
-      else if (!zh) preferred = localStorage.getItem("lio.locale");
+      else if (zh) localStorage.setItem("lio.locale", "zh");
+      else preferred = localStorage.getItem("lio.locale");
     } catch { /* Explicit language links also work without storage. */ }
     if ((zh && preferred === "en") || (!zh && preferred === "zh")) {
       url.pathname = opposite;
@@ -63,12 +64,12 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       ))}
       actions={
         <>
-        <a className="language-link" href={opposite + "?lang=" + (zh ? "en" : "zh")} lang={zh ? "en" : "zh"}>
-          {zh ? "English" : "中文"}
-        </a>
-        <a className="ss-cta" href={zh ? "/zh/#tool" : "/#tool"}>
-          {s.headerCta}
-        </a>
+          <a className="language-link" href={opposite + "?lang=" + (zh ? "en" : "zh")} lang={zh ? "en" : "zh"}>
+            {zh ? "English" : "中文"}
+          </a>
+          <a className="ss-cta" href={zh ? "/zh/#tool" : "/#tool"}>
+            {s.headerCta}
+          </a>
         </>
       }
       menuLabel={s.menu}

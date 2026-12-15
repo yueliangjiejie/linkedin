@@ -23,9 +23,6 @@ export async function loadPageContent(key: string, route?: Route): Promise<PageC
     try {
       const raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
       const parsed = JSON.parse(raw) as PageContent;
-      // Content files carry both locale blocks ({ en, zh }); the export is
-      // built in the site's default language (English) and the runtime locale
-      // layer (lib/i18n.ts) owns serving zh to visitors who chose it.
       const localized = localizedPageContent(parsed, pageLanguage(route?.path ?? "/"));
       if (localized && typeof localized.h1 === "string") return sanitizePageContent(localized);
     } catch {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { siteLanguage, uiStringsFor } from "@/lib/ui-strings";
 
 export type PlanTier = {
   id: string;
@@ -40,7 +39,6 @@ export default function PricingPlans({
   month: PlanTier[];
   year: PlanTier[];
 }) {
-  const s = uiStringsFor(siteLanguage);
   const [billing, setBilling] = useState<"month" | "year">("month");
   return (
     <div className="plans">
@@ -72,7 +70,6 @@ export default function PricingPlans({
           names come from the strings table so the line reads in the page's
           language; the period wording stays the page-provided label. */}
       <p className="plan-freenote plan-soon">
-        {s.plansProTeamPrefix}
         {labels.comingSoon}
       </p>
     </div>

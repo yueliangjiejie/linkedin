@@ -1,189 +1,169 @@
 {
-  "title": "LinkedIn 优化收费：免费评分与专业版价格 | Linkedin 优化",
-  "description": "Linkedin 优化提供免费设备端逐项评分，无需注册。需要云端高质量改写可选专业版，首月 $2，之后 $9/月，200 次云端改写，随时可取消。",
-  "h1": "Linkedin 优化收费：先免费评分，再按需付费",
-  "heroText": "免费版在你的设备上完成 LinkedIn 优化评分，不用注册，不限次数。需要几秒拿到可直接发布的改写结果时，再选专业版或团队版。",
-  "ctas": [
-    {
-      "label": "先去免费评分",
-      "href": "/",
-      "primary": true
-    }
-  ],
-  "sections": [
-    {
-      "id": "plans",
-      "title": "选择方案",
-      "body": "三个方案，按用量付费，没有隐藏费用。",
-      "items": [
+  "en": {
+    "title": "LinkedIn Optimizer pricing: free scoring and Pro plan prices | LinkedIn Optimizer",
+    "description": "LinkedIn Optimizer offers free on-device item-by-item scoring with no sign-up. For high-quality cloud rewrites choose Pro: $2 for the first month, then $9/month with 200 cloud rewrites, cancel anytime.",
+    "h1": "LinkedIn Optimizer pricing: score for free, pay only when you need more",
+    "heroText": "The free tier scores your LinkedIn optimization right on your device — no sign-up, no limits. When you want a publish-ready rewrite in seconds, step up to Pro or Team.",
+    "ctas": [
+      { "label": "Start with a free score", "href": "/", "primary": true }
+    ],
+    "sections": [
+      {
+        "id": "plans",
+        "title": "Choose a plan",
+        "body": "Three plans, pay for what you use, no hidden fees.",
+        "items": [
+          { "title": "Free", "body": "$0. Item-by-item scoring on your device: headline, summary, core keywords, skills, and experience. No sign-up, the free tier never leaves your device, unlimited runs." },
+          { "title": "Pro", "body": "$2 for the first month, then the standard monthly price. 200 cloud rewrites a month: a stronger cloud model turns the scoring suggestions into natural, publish-ready copy, back in seconds. Cancel anytime." },
+          { "title": "Team", "body": "$29/month. 600 cloud rewrites a month, built for HR, sales leaders, and operators who optimize LinkedIn for a whole team or several clients. Cancel anytime." },
+          { "title": "Save two months annually", "body": "Pro annually $90 ($7.50 a month, 17% off) and Team annually $290 ($24.17 a month, 17% off). Benefits identical to the matching monthly plans." }
+        ]
+      },
+      {
+        "id": "comparison",
+        "title": "How the plans differ",
+        "body": "The difference is only the cloud rewrite and its quota.",
+        "table": {
+          "caption": "Free vs paid comparison",
+          "columns": ["Capability", "Free", "Pro", "Team"],
+          "rows": [
+            { "cells": ["Item-by-item scoring (headline, summary, core keywords, and more)", "Unlimited", "Unlimited", "Unlimited"], "status": "working", "recordKey": "pricing-score-rows", "observedAt": "2026-12-11" },
+            { "cells": ["Where it runs", "Locally — the free tier never leaves your device", "In the cloud — input is sent to this site's server", "In the cloud — input is sent to this site's server"], "status": "working", "recordKey": "pricing-runs-where", "observedAt": "2026-12-11" },
+            { "cells": ["Cloud rewrites / month", "0", "200", "600"], "status": "working", "recordKey": "pricing-quota", "observedAt": "2026-12-11" },
+            { "cells": ["Sign-up required", "No", "Yes", "Yes"], "status": "working", "recordKey": "pricing-signin", "observedAt": "2026-12-11" }
+          ],
+          "lastCheckedAt": "2026-12-11"
+        }
+      },
+      {
+        "id": "faq",
+        "title": "Billing questions",
+        "body": "Charges, cancellation, and refunds, explained once here."
+      },
+      {
+        "id": "cta",
+        "title": "Get started",
+        "body": "Every plan checks out through secure payment and can be cancelled anytime. Start with the free tier's item-by-item scoring to see where your profile falls short, then decide whether the cloud rewrite is worth it."
+      }
+    ],
+    "faq": [
+      {
+        "question": "How does the $2 first month for Pro work?",
+        "answer": "New customers pay $2 for the first month, then it renews automatically at $9/month. You can cancel when the first month ends; only if you don't cancel does the $9/month continue. Annual plans are a single $90 payment, renewing once a year thereafter."
+      },
+      {
+        "question": "How do I cancel my subscription?",
+        "answer": "Cancel anytime in account settings. Service runs to the end of the current period, then stops without a further charge. Unused cloud rewrites in the current month do not roll over."
+      },
+      {
+        "question": "Can I get a refund?",
+        "answer": "Annual subscriptions can be prorated-refunded within 14 days of purchase. Monthly periods that have started are generally not refunded; for special cases, explain through the contact page form and you'll usually hear back within two business days."
+      },
+      {
+        "question": "How do the free tier and the cloud rewrite relate?",
+        "answer": "Free scoring happens on your device — unlimited, no sign-up. The cloud rewrite is a paid feature in Pro and Team only, with no free trial or complimentary credits: the score is free, and turning the suggestions into finished copy is the part you pay for. Two different things."
+      },
+      {
+        "question": "When is upgrading worth it?",
+        "answer": "When free scoring has already told you your profile views are stuck, your headline lacks core keywords, and your LinkedIn SEO score is low — and you'd rather not rewrite every line yourself — the cloud rewrite returns a paste-ready version targeted at your role in seconds. Once you post on a steady rhythm, 200 a month is plenty for personal use."
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
         {
-          "title": "免费版",
-          "body": "$0。在你的设备上逐项评分：专业标题、个人简介、核心关键词、技能与经历。无需注册，免费档全程不出设备，不限次数。"
+          "@type": "Product",
+          "name": "LinkedIn Optimizer Pro",
+          "description": "The Pro tier of the LinkedIn optimization tool: 200 high-quality cloud rewrites a month, including item-by-item scoring.",
+          "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
         },
         {
-          "title": "专业版",
-          "body": "首月 $2，之后恢复标准月价。每月 200 次云端改写：更强的云端模型把评分建议改写成地道、可直接发布的中文文案，几秒返回。随时可取消。"
+          "@type": "Product",
+          "name": "LinkedIn Optimizer Team",
+          "description": "The Team tier of the LinkedIn optimization tool: 600 high-quality cloud rewrites a month.",
+          "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
         },
         {
-          "title": "团队版",
-          "body": "$29/月。每月 600 次云端改写，适合帮整个团队或多个客户做 LinkedIn 优化的 HR、销售主管和运营。随时可取消。"
-        },
-        {
-          "title": "年付省两个月",
-          "body": "专业版年付 $90（合每月 $7.50，省 17%），团队版年付 $290（合每月 $24.17，省 17%）。权益与对应月付方案相同。"
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "How does the $2 first month for Pro work?", "acceptedAnswer": { "@type": "Answer", "text": "New customers pay $2 for the first month, then it renews automatically at $9/month. You can cancel when the first month ends; only if you don't cancel does the $9/month continue." } },
+            { "@type": "Question", "name": "How do I cancel my subscription?", "acceptedAnswer": { "@type": "Answer", "text": "Cancel anytime in account settings. Service runs to the end of the current period, then stops without a further charge." } },
+            { "@type": "Question", "name": "Can I get a refund?", "acceptedAnswer": { "@type": "Answer", "text": "Annual subscriptions can be prorated-refunded within 14 days of purchase; monthly periods that have started are generally not refunded." } }
+          ]
         }
       ]
-    },
-    {
-      "id": "comparison",
-      "title": "方案差别",
-      "body": "两版的差别只在云端改写和配额。",
-      "table": {
-        "caption": "免费版与付费版对比",
-        "columns": [
-          "能力",
-          "免费版",
-          "专业版",
-          "团队版"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "逐项评分（专业标题、个人简介、核心关键词等）",
-              "不限次数",
-              "不限次数",
-              "不限次数"
-            ],
-            "status": "working",
-            "recordKey": "pricing-score-rows",
-            "observedAt": "2026-12-11"
-          },
-          {
-            "cells": [
-              "运行位置",
-              "本地，免费档全程不出设备",
-              "云端，输入发送到本站服务器",
-              "云端，输入发送到本站服务器"
-            ],
-            "status": "working",
-            "recordKey": "pricing-runs-where",
-            "observedAt": "2026-12-11"
-          },
-          {
-            "cells": [
-              "云端改写条数 / 月",
-              "0",
-              "200",
-              "600"
-            ],
-            "status": "working",
-            "recordKey": "pricing-quota",
-            "observedAt": "2026-12-11"
-          },
-          {
-            "cells": [
-              "是否需要注册",
-              "否",
-              "是",
-              "是"
-            ],
-            "status": "working",
-            "recordKey": "pricing-signin",
-            "observedAt": "2026-12-11"
-          }
-        ],
-        "lastCheckedAt": "2026-12-11"
-      }
-    },
-    {
-      "id": "faq",
-      "title": "常见计费问题",
-      "body": "扣费、取消和退款在这里说明一次。"
-    },
-    {
-      "id": "cta",
-      "title": "开始优化",
-      "body": "所有方案都以安全结账支付，随时可取消。先用免费版逐项评分，看看你的档案差在哪，再决定要不要云端改写。"
     }
-  ],
-  "faq": [
-    {
-      "question": "专业版首月 $2 是怎么扣的？",
-      "answer": "新客户首月 $2，之后按 $9/月自动续费。首月结束时可以取消，不取消才会按 $9/月继续扣。年付则一次性支付 $90，之后每年续费一次。"
-    },
-    {
-      "question": "怎么取消订阅？",
-      "answer": "在账户设置里随时取消，取消后服务保留到本期结束，不再扣下一期。当月未用完的云端改写条数不累计到下月。"
-    },
-    {
-      "question": "可以退款吗？",
-      "answer": "年付订阅在购买后 14 天内可申请按比例退款；月付已开始的周期原则上不退，特殊情况通过联系页表单说明，一般两个工作日内回复。"
-    },
-    {
-      "question": "免费版和云端改写是什么关系？",
-      "answer": "免费评分在你的设备上完成，不限次数，不需要注册。云端改写是付费功能，只在专业版和团队版里，没有免费试用或赠送条数：分数免费，把建议改写成成品再付费，是两件事。"
-    },
-    {
-      "question": "什么时候值得升级？",
-      "answer": "当免费评分已经告诉你档案浏览量上不去、专业标题缺少核心关键词、LinkedIn SEO 得分低，而你不想自己逐条改写时，云端改写按目标职位几秒给出可直接粘贴的版本。发布节奏稳定后，每月 200 条足够个人使用。"
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
+  },
+  "zh": {
+    "title": "LinkedIn 优化收费：免费评分与专业版价格 | Linkedin 优化",
+    "description": "Linkedin 优化提供免费设备端逐项评分，无需注册。需要云端高质量改写可选专业版，首月 $2，之后 $9/月，200 次云端改写，随时可取消。",
+    "h1": "Linkedin 优化收费：先免费评分，再按需付费",
+    "heroText": "免费版在你的设备上完成 LinkedIn 优化评分，不用注册，不限次数。需要几秒拿到可直接发布的改写结果时，再选专业版或团队版。",
+    "ctas": [
+      { "label": "先去免费评分", "href": "/", "primary": true }
+    ],
+    "sections": [
       {
-        "@type": "Product",
-        "name": "Linkedin 优化 专业版",
-        "description": "LinkedIn 优化工具的专业版：每月 200 次云端高质量改写，含逐项评分。",
-        "offers": {
-          "@type": "Offer",
-          "price": "9.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://site.example/pricing/"
-        }
-      },
-      {
-        "@type": "Product",
-        "name": "Linkedin 优化 团队版",
-        "description": "LinkedIn 优化工具的团队版：每月 600 次云端高质量改写。",
-        "offers": {
-          "@type": "Offer",
-          "price": "29.00",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://site.example/pricing/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "专业版首月 $2 是怎么扣的？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "新客户首月 $2，之后按 $9/月自动续费。首月结束时可以取消，不取消才会按 $9/月继续扣。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "怎么取消订阅？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "在账户设置里随时取消，取消后服务保留到本期结束，不再扣下一期。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "可以退款吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "年付订阅在购买后 14 天内可申请按比例退款；月付已开始的周期原则上不退。"
-            }
-          }
+        "id": "plans",
+        "title": "选择方案",
+        "body": "三个方案，按用量付费，没有隐藏费用。",
+        "items": [
+          { "title": "免费版", "body": "$0。在你的设备上逐项评分：专业标题、个人简介、核心关键词、技能与经历。无需注册，免费档全程不出设备，不限次数。" },
+          { "title": "专业版", "body": "首月 $2，之后恢复标准月价。每月 200 次云端改写：更强的云端模型把评分建议改写成地道、可直接发布的中文文案，几秒返回。随时可取消。" },
+          { "title": "团队版", "body": "$29/月。每月 600 次云端改写，适合帮整个团队或多个客户做 LinkedIn 优化的 HR、销售主管和运营。随时可取消。" },
+          { "title": "年付省两个月", "body": "专业版年付 $90（合每月 $7.50，省 17%），团队版年付 $290（合每月 $24.17，省 17%）。权益与对应月付方案相同。" }
         ]
-      }
-    ]
+      },
+      {
+        "id": "comparison",
+        "title": "方案差别",
+        "body": "两版的差别只在云端改写和配额。",
+        "table": {
+          "caption": "免费版与付费版对比",
+          "columns": ["能力", "免费版", "专业版", "团队版"],
+          "rows": [
+            { "cells": ["逐项评分（专业标题、个人简介、核心关键词等）", "不限次数", "不限次数", "不限次数"], "status": "working", "recordKey": "pricing-score-rows", "observedAt": "2026-12-11" },
+            { "cells": ["运行位置", "本地，免费档全程不出设备", "云端，输入发送到本站服务器", "云端，输入发送到本站服务器"], "status": "working", "recordKey": "pricing-runs-where", "observedAt": "2026-12-11" },
+            { "cells": ["云端改写条数 / 月", "0", "200", "600"], "status": "working", "recordKey": "pricing-quota", "observedAt": "2026-12-11" },
+            { "cells": ["是否需要注册", "否", "是", "是"], "status": "working", "recordKey": "pricing-signin", "observedAt": "2026-12-11" }
+          ],
+          "lastCheckedAt": "2026-12-11"
+        }
+      },
+      { "id": "faq", "title": "常见计费问题", "body": "扣费、取消和退款在这里说明一次。" },
+      { "id": "cta", "title": "开始优化", "body": "所有方案都以安全结账支付，随时可取消。先用免费版逐项评分，看看你的档案差在哪，再决定要不要云端改写。" }
+    ],
+    "faq": [
+      { "question": "专业版首月 $2 是怎么扣的？", "answer": "新客户首月 $2，之后按 $9/月自动续费。首月结束时可以取消，不取消才会按 $9/月继续扣。年付则一次性支付 $90，之后每年续费一次。" },
+      { "question": "怎么取消订阅？", "answer": "在账户设置里随时取消，取消后服务保留到本期结束，不再扣下一期。当月未用完的云端改写条数不累计到下月。" },
+      { "question": "可以退款吗？", "answer": "年付订阅在购买后 14 天内可申请按比例退款；月付已开始的周期原则上不退，特殊情况通过联系页表单说明，一般两个工作日内回复。" },
+      { "question": "免费版和云端改写是什么关系？", "answer": "免费评分在你的设备上完成，不限次数，不需要注册。云端改写是付费功能，只在专业版和团队版里，没有免费试用或赠送条数：分数免费，把建议改写成成品再付费，是两件事。" },
+      { "question": "什么时候值得升级？", "answer": "当免费评分已经告诉你档案浏览量上不去、专业标题缺少核心关键词、LinkedIn SEO 得分低，而你不想自己逐条改写时，云端改写按目标职位几秒给出可直接粘贴的版本。发布节奏稳定后，每月 200 条足够个人使用。" }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Product",
+          "name": "Linkedin 优化 专业版",
+          "description": "LinkedIn 优化工具的专业版：每月 200 次云端高质量改写，含逐项评分。",
+          "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
+        },
+        {
+          "@type": "Product",
+          "name": "Linkedin 优化 团队版",
+          "description": "LinkedIn 优化工具的团队版：每月 600 次云端高质量改写。",
+          "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "专业版首月 $2 是怎么扣的？", "acceptedAnswer": { "@type": "Answer", "text": "新客户首月 $2，之后按 $9/月自动续费。首月结束时可以取消，不取消才会按 $9/月继续扣。" } },
+            { "@type": "Question", "name": "怎么取消订阅？", "acceptedAnswer": { "@type": "Answer", "text": "在账户设置里随时取消，取消后服务保留到本期结束，不再扣下一期。" } },
+            { "@type": "Question", "name": "可以退款吗？", "acceptedAnswer": { "@type": "Answer", "text": "年付订阅在购买后 14 天内可申请按比例退款；月付已开始的周期原则上不退。" } }
+          ]
+        }
+      ]
+    }
   }
 }

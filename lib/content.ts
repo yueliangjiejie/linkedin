@@ -78,7 +78,21 @@ export type PageContent = {
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];
+  // Per-locale variants: a content file may carry a complete page per locale
+  // ("en" alongside "zh"); localizedPageContent picks one before rendering.
+  en?: PageContent;
+  zh?: PageContent;
 };
+
+/** Locale resolution for content files carrying both variants ({ en, zh }).
+ *  Falls back to the other block when the requested one is missing, then to
+ *  the document itself (the legacy single-locale shape). */
+export function localizedPageContent(page: PageContent, language?: string | null): PageContent {
+  const en = page.en && typeof page.en.h1 === "string" ? page.en : null;
+  const zh = page.zh && typeof page.zh.h1 === "string" ? page.zh : null;
+  if (language === "zh") return zh ?? en ?? page;
+  return en ?? zh ?? page;
+}
 
 const YOUTUBE_ID = /^[\w-]{11}$/;
 

@@ -1,261 +1,259 @@
 {
-  "title": "Linkedin 优化｜免费逐项评分与改写工具",
-  "description": "免费逐项评分你的 LinkedIn 个人档案与帖子，指出问题、给可复制的改写建议；不用注册、不限次数。需要更地道的成品时，专业版在云端几秒完成。",
-  "h1": "LinkedIn 优化：逐项评分，改到能发布",
-  "heroText": "把你的个人档案或帖子文本粘进来，工具立即逐项打分：从头像与封面、专业标题、个人简介，到帖子钩子和去 AI 味，每项都说明差在哪、怎么改。评分和基础改写在你的设备上完成，不用注册，也没有使用计数；要几秒拿到可直接发布的成品时，再考虑专业版的云端改写。",
-  "ctas": [
-    {
-      "label": "粘贴文本，开始免费评分",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "查看专业版",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
-  "sections": [
-    {
-      "id": "tool",
-      "title": "先评分，再改写",
-      "body": "免费评分在你的浏览器里完成：免费档全程不出设备；付费档把你粘贴的文本送到云端生成。改写建议以对照形式给出，可以直接复制替换原文。",
-      "items": [
-        {
-          "title": "逐项打分",
-          "body": "按八个维度分别给分并指出问题，最后汇总为档案完整度总分，一眼看出最该先改哪里。"
-        },
-        {
-          "title": "对照改写",
-          "body": "每条问题附带改写前后的对照，短句、具体、说人话，复制即可替换原文发布。"
-        },
-        {
-          "title": "云端成品",
-          "body": "需要更地道的成品时，专业版在云端完成整段改写：每月 200 次，几秒返回，中文表达更自然，AI 痕迹更轻。"
-        }
-      ]
-    },
-    {
-      "id": "scoring-dimensions",
-      "title": "评分维度与规则",
-      "body": "评分规则全部公开，改哪里、为什么扣分都有依据。表里是八个维度的检查内容和满分，工具就按这张表在浏览器里计算。",
-      "table": {
-        "caption": "LinkedIn 优化评分维度（共 100 分）",
-        "columns": [
-          "维度",
-          "我们检查什么",
-          "满分"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "头像与封面",
-              "头像清晰露出面部、封面与职业定位一致，给出替换建议",
-              "15"
-            ],
-            "status": "working",
-            "recordKey": "dim-avatar-cover"
-          },
-          {
-            "cells": [
-              "专业标题",
-              "headline 是否说出「你帮谁解决什么」，而不是只写职位名",
-              "12"
-            ],
-            "status": "working",
-            "recordKey": "dim-headline"
-          },
-          {
-            "cells": [
-              "个人简介",
-              "前三行钩住读者、有具体成果数字、有关键词",
-              "15"
-            ],
-            "status": "working",
-            "recordKey": "dim-summary"
-          },
-          {
-            "cells": [
-              "核心关键词",
-              "招募者会搜的词是否出现在标题、简介与经历里",
-              "12"
-            ],
-            "status": "working",
-            "recordKey": "dim-keywords"
-          },
-          {
-            "cells": [
-              "经历与技能",
-              "每段经历有成果而非职责清单，技能与定位一致",
-              "12"
-            ],
-            "status": "working",
-            "recordKey": "dim-experience"
-          },
-          {
-            "cells": [
-              "帖子钩子",
-              "帖子第一行是否让人停下滑屏，有没有断句留悬念",
-              "12"
-            ],
-            "status": "working",
-            "recordKey": "dim-hooks"
-          },
-          {
-            "cells": [
-              "去 AI 味",
-              "检测套话、排比堆砌和模板腔，逐句给出更自然的写法",
-              "12"
-            ],
-            "status": "working",
-            "recordKey": "dim-ai-tone"
-          },
-          {
-            "cells": [
-              "档案完整度",
-              "以上各项加权汇总为总分，标出下一步优先改哪一项",
-              "10"
-            ],
-            "status": "working",
-            "recordKey": "dim-completeness"
-          }
-        ],
-        "lastCheckedAt": "2026-12-11"
-      }
-    },
-    {
-      "id": "free-unlimited",
-      "title": "免费不限次、不出设备：为什么敢这样承诺",
-      "body": "敢这样承诺的依据是架构，不是营销：逐项评分是直接跑在你浏览器里的一段页面脚本，不调用任何服务器，也就没有按次计费的成本——没有按次计的账单，就没有按次设的限额。所以这个领英优化（LinkedIn 优化）工具不需要注册、不设使用计数，也不在结果里插水印或倒计时。承诺的边界与数据流向，逐条写在[隐私政策](/privacy/)里。",
-      "items": [
-        {
-          "title": "没有账号墙",
-          "body": "评分、完整度总分和基础改写全程不需要登录；页面不保存你的文本，关掉即清空。"
-        },
-        {
-          "title": "没有按次限额",
-          "body": "浏览器里的计算没有边际成本，也就没有「今日免费 3 次」这类门槛；一个下午改十版、评十次，照常打分。"
-        },
-        {
-          "title": "没有隐藏扣分项",
-          "body": "评分维度、检查内容和满分全部公开在上一节的表格里，工具按同一张表计算，规则最后核对日期就标在表下。"
-        }
-      ]
-    },
-    {
-      "id": "no-extension",
-      "title": "不用装浏览器插件：和扩展类工具的区别",
-      "body": "不少同类工具是浏览器扩展：要装进浏览器、申请「读取并更改你在网站上的数据」权限，平台一改版就可能失效，手机上也没法用。这个工具只是一个普通网页，区别逐条如下：",
-      "items": [
-        {
-          "title": "不申请任何浏览器权限",
-          "body": "扩展为了读取页面要申请权限；这里你只把要优化的文本粘进输入框，工具读不到你的登录态，也碰不到你的账号。"
-        },
-        {
-          "title": "不怕平台改版",
-          "body": "扩展依赖页面结构，LinkedIn 一改版就可能失效；这里的输入是你粘贴的纯文本，页面怎么改版都不影响评分。"
-        },
-        {
-          "title": "手机和电脑都一样",
-          "body": "网页在哪都能打开；出差路上用手机改标题行、评一次分，和电脑上完全一致。"
-        }
-      ]
-    },
-    {
-      "id": "faq",
-      "title": "常见问题",
-      "body": "用工具前，访客最常问的是这几件事：免费和付费的边界、文本去了哪里、规则是否公开。每条答案都按本站实际的处理方式回答；付费后的取消与退款，逐条写在[退款政策](/refund/)里。"
-    }
-  ],
-  "faq": [
-    {
-      "question": "免费版和专业版的区别是什么？",
-      "answer": "差别只在最后一步：免费版覆盖逐项评分、档案完整度总分和基础改写对照，复制即可替换原文；专业版在此基础上增加云端整段重写，几秒返回可直接发布的成品。档位和价格都在[定价页](/pricing/)，付费前免费功能一直可用。"
-    },
-    {
-      "question": "我的文本会被上传吗？",
-      "answer": "分两条通道。逐项评分、完整度总分和基础改写是浏览器里的页面脚本算出来的，文本不经过任何服务器；只有选择云端整段改写时，文本才会发送到服务器，且只用于生成那一次结果。两类通道的处理方式在[隐私政策](/privacy/)里逐条写明。"
-    },
-    {
-      "question": "评分规则是公开的吗？",
-      "answer": "公开。页面上列出八个维度、各自检查什么、满分多少，工具就按这张表算分，没有隐藏项。每一条扣分都写明理由和对应维度。规则的依据也不是编辑拍脑袋：字段类规则对齐 [LinkedIn 官方帮助中心](https://www.linkedin.com/help/)对标题行、个人简介等字段的说明与字数限制，行为类规则对齐站内搜索逻辑；表格下方的「规则最后核对于」日期就是最近一次逐条核对的日期，官方规则变动时先改表、再改工具。"
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
+  "en": {
+    "title": "LinkedIn Optimizer | Free Score-by-Score Review & Rewrite Tool",
+    "description": "Score your LinkedIn profile and posts item by item for free, see exactly what's wrong, and get copy-ready rewrite suggestions. No sign-up, no limits. When you want a polished draft, the Pro tier rewrites it in the cloud in seconds.",
+    "h1": "LinkedIn Optimizer: Score Every Item and Edit Until It's Ready to Post",
+    "heroText": "Paste in your profile or post text and the tool scores it item by item right away: from photo and banner, headline, and summary, to post hooks and removing the AI tone, each dimension explains what's off and how to fix it. Scoring and basic rewrites run on your device — no sign-up and no usage counter. When you want a publish-ready draft in seconds, that is what Pro's cloud rewrite is for.",
+    "ctas": [
+      { "label": "Paste text, start a free score", "href": "/", "primary": true },
+      { "label": "See Pro pricing", "href": "/pricing/", "primary": false }
+    ],
+    "sections": [
       {
-        "@type": "SoftwareApplication",
-        "name": "Linkedin 优化",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "description": "免费逐项评分 LinkedIn 个人档案与帖子，指出问题并给可复制的改写建议；专业版提供云端整段改写。",
-        "offers": [
+        "id": "tool",
+        "title": "Score first, then rewrite",
+        "body": "Free scoring runs entirely in your browser: the free tier never leaves your device, while the paid tiers send the text you paste to the cloud for generation. Rewrite suggestions come as before/after pairs you can copy straight over the original.",
+        "items": [
           {
-            "@type": "Offer",
-            "name": "免费版",
-            "price": "0",
-            "priceCurrency": "USD"
+            "title": "Score every dimension",
+            "body": "Eight dimensions are scored individually, each with its specific issues called out, then rolled up into one profile completeness total so you can see at a glance what to fix first."
           },
           {
-            "@type": "Offer",
-            "name": "专业版",
-            "price": "9.00",
-            "priceCurrency": "USD"
+            "title": "Side-by-side rewrites",
+            "body": "Every issue ships with a before/after rewrite — short, concrete, plain-spoken — ready to copy over the original and post."
           },
           {
-            "@type": "Offer",
-            "name": "专业版（年付）",
-            "price": "90.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "团队版",
-            "price": "29.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "团队版（年付）",
-            "price": "290.00",
-            "priceCurrency": "USD"
+            "title": "Finished drafts in the cloud",
+            "body": "When you want a more polished draft, Pro rewrites the whole passage in the cloud: 200 rewrites a month, back in seconds, with more natural phrasing and less of an AI footprint."
           }
-        ],
-        "publisher": {
-          "@type": "Organization",
-          "name": "Linkedin 优化"
+        ]
+      },
+      {
+        "id": "scoring-dimensions",
+        "title": "Scoring dimensions and rules",
+        "body": "Every scoring rule is public, so there is always a basis for what to change and why points came off. The table lists what each of the eight dimensions checks and its maximum score — it is exactly the table the tool computes against in your browser.",
+        "table": {
+          "caption": "LinkedIn optimization scoring dimensions (100 points total)",
+          "columns": ["Dimension", "What we check", "Max"],
+          "rows": [
+            { "cells": ["Photo & banner", "A sharp headshot with the face clearly visible and a banner that matches your professional positioning, plus replacement suggestions", "15"], "status": "working", "recordKey": "dim-avatar-cover" },
+            { "cells": ["Headline", "Whether the headline says who you help and what you solve, instead of just a job title", "12"], "status": "working", "recordKey": "dim-headline" },
+            { "cells": ["Summary", "The first three lines hook the reader, concrete result numbers appear, and keywords are present", "15"], "status": "working", "recordKey": "dim-summary" },
+            { "cells": ["Core keywords", "Whether the terms recruiters search for appear in the headline, summary, and experience", "12"], "status": "working", "recordKey": "dim-keywords" },
+            { "cells": ["Experience & skills", "Each role shows results rather than a list of duties, and skills line up with your positioning", "12"], "status": "working", "recordKey": "dim-experience" },
+            { "cells": ["Post hooks", "Whether the first line of a post stops the scroll and uses line breaks to hold suspense", "12"], "status": "working", "recordKey": "dim-hooks" },
+            { "cells": ["AI tone", "Detects clichés, stacked parallel phrases, and template voice, with a more natural rewrite for each sentence", "12"], "status": "working", "recordKey": "dim-ai-tone" },
+            { "cells": ["Profile completeness", "Everything above rolls up into one weighted total, flagging what to fix next", "10"], "status": "working", "recordKey": "dim-completeness" }
+          ],
+          "lastCheckedAt": "2026-12-11"
         }
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
+        "id": "free-unlimited",
+        "title": "Free, unlimited, and never leaving your device: why we can promise it",
+        "body": "The reason we can promise this is architecture, not marketing: item-by-item scoring is a page script running directly in your browser. It calls no server, so there is no per-use cost to bill — and with no per-use bill, there is no per-use limit. That is why this LinkedIn optimization tool needs no sign-up, keeps no usage counter, and never plants a watermark or a countdown in your results. The exact boundaries of the promise, and where data flows, are spelled out item by item in the [privacy policy](/privacy/).",
+        "items": [
           {
-            "@type": "Question",
-            "name": "免费版和专业版的区别是什么？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "差别只在最后一步：免费版覆盖逐项评分、档案完整度总分和基础改写对照；专业版在此基础上增加云端整段重写，几秒返回可直接发布的成品。档位和价格都在定价页，付费前免费功能一直可用。"
-            }
+            "title": "No account wall",
+            "body": "Scoring, the completeness total, and basic rewrites never require signing in; the page does not store your text — close it and it's gone."
           },
           {
-            "@type": "Question",
-            "name": "我的文本会被上传吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "分两条通道。逐项评分、完整度总分和基础改写是浏览器里的页面脚本算出来的，文本不经过任何服务器；只有选择云端整段改写时，文本才会发送到服务器，且只用于生成那一次结果。"
-            }
+            "title": "No per-use limits",
+            "body": "Computation in the browser has no marginal cost, so there is no “3 free today” gate; revise ten versions in an afternoon and every one gets scored."
           },
           {
-            "@type": "Question",
-            "name": "评分规则是公开的吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "公开。页面上列出八个维度、各自检查什么、满分多少，工具就按这张表算分，没有隐藏项，每条扣分理由写在结果里。"
-            }
+            "title": "No hidden deductions",
+            "body": "Every dimension, what it checks, and its maximum are published in the table above; the tool computes against that same table, and the date it was last reviewed sits right under it."
           }
         ]
+      },
+      {
+        "id": "no-extension",
+        "title": "No browser extension needed: how this differs from extension tools",
+        "body": "Many tools in this space are browser extensions: they install into your browser and request the “read and change your data on websites” permission, break when the platform redesigns, and don't work on phones at all. This tool is just a normal web page. The differences, one by one:",
+        "items": [
+          {
+            "title": "No browser permissions requested",
+            "body": "Extensions need permissions to read the page; here you paste only the text you want optimized. The tool cannot see your login state or touch your account."
+          },
+          {
+            "title": "Immune to platform redesigns",
+            "body": "Extensions depend on page structure and can break whenever LinkedIn changes; the input here is plain text you paste, so no redesign affects your score."
+          },
+          {
+            "title": "Identical on phone and desktop",
+            "body": "A web page opens anywhere; tightening a headline and running a score from your phone on the road works exactly like on your computer."
+          }
+        ]
+      },
+      {
+        "id": "faq",
+        "title": "Frequently asked questions",
+        "body": "Before using the tool, visitors most often ask about these: where the free tier ends and the paid tier begins, where their text goes, and whether the rules are public. Each answer below reflects how this site actually handles things; cancellation and refunds after paying are covered item by item in the [refund policy](/refund/)."
       }
-    ]
+    ],
+    "faq": [
+      {
+        "question": "What is the difference between the free tier and Pro?",
+        "answer": "The difference is only the last step. The free tier covers item-by-item scoring, the profile completeness total, and basic rewrite comparisons you can copy straight over the original. Pro adds a full-passage cloud rewrite on top, returning a publish-ready draft in seconds. Tiers and prices are on the [pricing page](/pricing/), and the free features stay free whether or not you pay."
+      },
+      {
+        "question": "Is my text uploaded?",
+        "answer": "There are two separate paths. Item-by-item scoring, the completeness total, and basic rewrites are computed by a page script in your browser — the text never touches a server. Only when you choose the cloud full rewrite is the text sent to a server, and then only to produce that one result. Both paths are documented item by item in the [privacy policy](/privacy/)."
+      },
+      {
+        "question": "Are the scoring rules public?",
+        "answer": "Yes. The page lists all eight dimensions, what each checks, and its maximum score, and the tool computes against exactly that table — no hidden items. Every deduction names its reason and its dimension. The rules aren't guesswork either: the field rules follow [LinkedIn's official Help Center](https://www.linkedin.com/help/) guidance on headlines, summaries, and character limits, and the behavior rules follow LinkedIn's own search logic. The “rules last reviewed” date under the table is the most recent line-by-line check; when the official rules change, the table is updated first, then the tool."
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "LinkedIn Optimizer",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "Score LinkedIn profiles and posts item by item for free, see what's wrong, and get copy-ready rewrite suggestions; Pro adds full-passage cloud rewrites.",
+          "offers": [
+            { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Pro", "price": "9.00", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Pro (annual)", "price": "90.00", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Team", "price": "29.00", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Team (annual)", "price": "290.00", "priceCurrency": "USD" }
+          ],
+          "publisher": { "@type": "Organization", "name": "LinkedIn Optimizer" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the difference between the free tier and Pro?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The difference is only the last step. The free tier covers item-by-item scoring, the completeness total, and basic rewrite comparisons; Pro adds a full-passage cloud rewrite on top, returning a publish-ready draft in seconds. Tiers and prices are on the pricing page, and the free features stay free whether or not you pay." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my text uploaded?",
+              "acceptedAnswer": { "@type": "Answer", "text": "There are two separate paths. Item-by-item scoring, the completeness total, and basic rewrites are computed by a page script in your browser — the text never touches a server; only the cloud full rewrite sends text to a server, and only to produce that one result." }
+            },
+            {
+              "@type": "Question",
+              "name": "Are the scoring rules public?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. The page lists all eight dimensions, what each checks, and its maximum score, and the tool computes against exactly that table — no hidden items, and every deduction names its reason." }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "zh": {
+    "title": "Linkedin 优化｜免费逐项评分与改写工具",
+    "description": "免费逐项评分你的 LinkedIn 个人档案与帖子，指出问题、给可复制的改写建议；不用注册、不限次数。需要更地道的成品时，专业版在云端几秒完成。",
+    "h1": "LinkedIn 优化：逐项评分，改到能发布",
+    "heroText": "把你的个人档案或帖子文本粘进来，工具立即逐项打分：从头像与封面、专业标题、个人简介，到帖子钩子和去 AI 味，每项都说明差在哪、怎么改。评分和基础改写在你的设备上完成，不用注册，也没有使用计数；要几秒拿到可直接发布的成品时，再考虑专业版的云端改写。",
+    "ctas": [
+      { "label": "粘贴文本，开始免费评分", "href": "/", "primary": true },
+      { "label": "查看专业版", "href": "/pricing/", "primary": false }
+    ],
+    "sections": [
+      {
+        "id": "tool",
+        "title": "先评分，再改写",
+        "body": "免费评分在你的浏览器里完成：免费档全程不出设备；付费档把你粘贴的文本送到云端生成。改写建议以对照形式给出，可以直接复制替换原文。",
+        "items": [
+          { "title": "逐项打分", "body": "按八个维度分别给分并指出问题，最后汇总为档案完整度总分，一眼看出最该先改哪里。" },
+          { "title": "对照改写", "body": "每条问题附带改写前后的对照，短句、具体、说人话，复制即可替换原文发布。" },
+          { "title": "云端成品", "body": "需要更地道的成品时，专业版在云端完成整段改写：每月 200 次，几秒返回，中文表达更自然，AI 痕迹更轻。" }
+        ]
+      },
+      {
+        "id": "scoring-dimensions",
+        "title": "评分维度与规则",
+        "body": "评分规则全部公开，改哪里、为什么扣分都有依据。表里是八个维度的检查内容和满分，工具就按这张表在浏览器里计算。",
+        "table": {
+          "caption": "LinkedIn 优化评分维度（共 100 分）",
+          "columns": ["维度", "我们检查什么", "满分"],
+          "rows": [
+            { "cells": ["头像与封面", "头像清晰露出面部、封面与职业定位一致，给出替换建议", "15"], "status": "working", "recordKey": "dim-avatar-cover" },
+            { "cells": ["专业标题", "headline 是否说出「你帮谁解决什么」，而不是只写职位名", "12"], "status": "working", "recordKey": "dim-headline" },
+            { "cells": ["个人简介", "前三行钩住读者、有具体成果数字、有关键词", "15"], "status": "working", "recordKey": "dim-summary" },
+            { "cells": ["核心关键词", "招募者会搜的词是否出现在标题、简介与经历里", "12"], "status": "working", "recordKey": "dim-keywords" },
+            { "cells": ["经历与技能", "每段经历有成果而非职责清单，技能与定位一致", "12"], "status": "working", "recordKey": "dim-experience" },
+            { "cells": ["帖子钩子", "帖子第一行是否让人停下滑屏，有没有断句留悬念", "12"], "status": "working", "recordKey": "dim-hooks" },
+            { "cells": ["去 AI 味", "检测套话、排比堆砌和模板腔，逐句给出更自然的写法", "12"], "status": "working", "recordKey": "dim-ai-tone" },
+            { "cells": ["档案完整度", "以上各项加权汇总为总分，标出下一步优先改哪一项", "10"], "status": "working", "recordKey": "dim-completeness" }
+          ],
+          "lastCheckedAt": "2026-12-11"
+        }
+      },
+      {
+        "id": "free-unlimited",
+        "title": "免费不限次、不出设备：为什么敢这样承诺",
+        "body": "敢这样承诺的依据是架构，不是营销：逐项评分是直接跑在你浏览器里的一段页面脚本，不调用任何服务器，也就没有按次计费的成本——没有按次计的账单，就没有按次设的限额。所以这个领英优化（LinkedIn 优化）工具不需要注册、不设使用计数，也不在结果里插水印或倒计时。承诺的边界与数据流向，逐条写在[隐私政策](/privacy/)里。",
+        "items": [
+          { "title": "没有账号墙", "body": "评分、完整度总分和基础改写全程不需要登录；页面不保存你的文本，关掉即清空。" },
+          { "title": "没有按次限额", "body": "浏览器里的计算没有边际成本，也就没有「今日免费 3 次」这类门槛；一个下午改十版、评十次，照常打分。" },
+          { "title": "没有隐藏扣分项", "body": "评分维度、检查内容和满分全部公开在上一节的表格里，工具按同一张表计算，规则最后核对日期就标在表下。" }
+        ]
+      },
+      {
+        "id": "no-extension",
+        "title": "不用装浏览器插件：和扩展类工具的区别",
+        "body": "不少同类工具是浏览器扩展：要装进浏览器、申请「读取并更改你在网站上的数据」权限，平台一改版就可能失效，手机上也没法用。这个工具只是一个普通网页，区别逐条如下：",
+        "items": [
+          { "title": "不申请任何浏览器权限", "body": "扩展为了读取页面要申请权限；这里你只把要优化的文本粘进输入框，工具读不到你的登录态，也碰不到你的账号。" },
+          { "title": "不怕平台改版", "body": "扩展依赖页面结构，LinkedIn 一改版就可能失效；这里的输入是你粘贴的纯文本，页面怎么改版都不影响评分。" },
+          { "title": "手机和电脑都一样", "body": "网页在哪都能打开；出差路上用手机改标题行、评一次分，和电脑上完全一致。" }
+        ]
+      },
+      {
+        "id": "faq",
+        "title": "常见问题",
+        "body": "用工具前，访客最常问的是这几件事：免费和付费的边界、文本去了哪里、规则是否公开。每条答案都按本站实际的处理方式回答；付费后的取消与退款，逐条写在[退款政策](/refund/)里。"
+      }
+    ],
+    "faq": [
+      {
+        "question": "免费版和专业版的区别是什么？",
+        "answer": "差别只在最后一步：免费版覆盖逐项评分、档案完整度总分和基础改写对照，复制即可替换原文；专业版在此基础上增加云端整段重写，几秒返回可直接发布的成品。档位和价格都在[定价页](/pricing/)，付费前免费功能一直可用。"
+      },
+      {
+        "question": "我的文本会被上传吗？",
+        "answer": "分两条通道。逐项评分、完整度总分和基础改写是浏览器里的页面脚本算出来的，文本不经过任何服务器；只有选择云端整段改写时，文本才会发送到服务器，且只用于生成那一次结果。两类通道的处理方式在[隐私政策](/privacy/)里逐条写明。"
+      },
+      {
+        "question": "评分规则是公开的吗？",
+        "answer": "公开。页面上列出八个维度、各自检查什么、满分多少，工具就按这张表算分，没有隐藏项。每一条扣分都写明理由和对应维度。规则的依据也不是编辑拍脑袋：字段类规则对齐 [LinkedIn 官方帮助中心](https://www.linkedin.com/help/)对标题行、个人简介等字段的说明与字数限制，行为类规则对齐站内搜索逻辑；表格下方的「规则最后核对于」日期就是最近一次逐条核对的日期，官方规则变动时先改表、再改工具。"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Linkedin 优化",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "description": "免费逐项评分 LinkedIn 个人档案与帖子，指出问题并给可复制的改写建议；专业版提供云端整段改写。",
+          "offers": [
+            { "@type": "Offer", "name": "免费版", "price": "0", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "专业版", "price": "9.00", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "专业版（年付）", "price": "90.00", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "团队版", "price": "29.00", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "团队版（年付）", "price": "290.00", "priceCurrency": "USD" }
+          ],
+          "publisher": { "@type": "Organization", "name": "Linkedin 优化" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "免费版和专业版的区别是什么？", "acceptedAnswer": { "@type": "Answer", "text": "差别只在最后一步：免费版覆盖逐项评分、档案完整度总分和基础改写对照；专业版在此基础上增加云端整段重写，几秒返回可直接发布的成品。档位和价格都在定价页，付费前免费功能一直可用。" } },
+            { "@type": "Question", "name": "我的文本会被上传吗？", "acceptedAnswer": { "@type": "Answer", "text": "分两条通道。逐项评分、完整度总分和基础改写是浏览器里的页面脚本算出来的，文本不经过任何服务器；只有选择云端整段改写时，文本才会发送到服务器，且只用于生成那一次结果。" } },
+            { "@type": "Question", "name": "评分规则是公开的吗？", "acceptedAnswer": { "@type": "Answer", "text": "公开。页面上列出八个维度、各自检查什么、满分多少，工具就按这张表算分，没有隐藏项，每条扣分理由写在结果里。" } }
+          ]
+        }
+      ]
+    }
   }
 }

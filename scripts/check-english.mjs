@@ -1,6 +1,8 @@
 import { chromium } from "playwright";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
+const { routes } = JSON.parse(readFileSync(new URL("../lib/site-config.json", import.meta.url), "utf8"));
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const width of [390, 1280]) {
@@ -14,7 +16,13 @@ try {
       const path = slug ? "/" + slug + "/" : "/";
       assert.equal((await page.goto(path)).status(), 200, path);
       assert.equal(await page.locator("html").getAttribute("lang"), "en");
-      assert.equal(await page.locator('link[hreflang="zh"]').getAttribute("href").then(href => new URL(href).pathname), "/zh" + path);
+      const alternate = page.locator('link[hreflang="zh"]');
+      if (routes.find(route => route.path === path)?.index) {
+        assert.equal(new URL(await alternate.getAttribute("href")).pathname, "/zh" + path);
+      } else {
+        assert.equal(await alternate.count(), 0);
+        assert.match(await page.locator('meta[name="robots"]').first().getAttribute("content"), /noindex/);
+      }
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href").then(href => new URL(href).pathname), path);
       const body = await page.locator("body").innerText();
       assert.doesNotMatch((await page.title()) + body.replace("中文", ""), /[一-龥]/, path + ": " + body.split("\n").filter(line => /[一-龥]/.test(line)).join(", "));

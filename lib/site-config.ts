@@ -1,4 +1,5 @@
 import rawSiteConfig from "./site-config.json";
+import { DEFAULT_LOCALE } from "./i18n";
 
 export type Route = {
   path: string;
@@ -214,6 +215,16 @@ export type SiteConfig = {
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
+
+// English is the site's default language; the locale layer lives in
+// lib/i18n.ts. The stored contract JSON still names the previous primary
+// language, so the English default is applied once here — the single point
+// every consumer reads (PageRenderer's <html lang>, og:locale, the 404
+// document, uiStringsFor) — without editing the generated contract file.
+siteConfig.language = DEFAULT_LOCALE;
+// The English wordmark for the default chrome; the contract's brand string
+// stays untouched in lib/site-config.json.
+siteConfig.brandName = "LinkedIn Optimizer";
 
 // Route paths are compared after normalization. The catch-all segment array
 // never carries a trailing slash, while route contracts frequently do

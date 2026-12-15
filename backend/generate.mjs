@@ -58,8 +58,9 @@ export async function handleGenerate(request, env) {
   if (!user) return errorJson("unauthorized", 401);
   if (await rateLimited(env, "genacct", user.userId, 30, 60)) return errorJson("rate_limited", 429);
   const { tier } = await activeTier(env, user);
+  if (tier !== "pro" && tier !== "team") return errorJson("upgrade_required", 402);
   const allowance = await allowanceFor(env, tier);
-  if (!allowance) return errorJson("upgrade_required", 402);
+  if (!Number.isSafeInteger(allowance) || allowance <= 0) return errorJson("upgrade_required", 402);
   const config = modelConfig(env);
   if (!config) return errorJson("llm_api_not_connected", 503);
 

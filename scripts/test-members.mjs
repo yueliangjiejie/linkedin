@@ -63,6 +63,9 @@ test("checkout → verified payment → membership → AI → quota → refund",
   });
   assert.equal((await generate(undefined, "")).status, 401);
   assert.equal((await generate()).status, 402);
+  // A nonzero free allowance must never authorize a billable provider call.
+  db.exec("UPDATE plans SET generation_allowance=5 WHERE tier='free'");
+  assert.equal((await generate()).status, 402);
   assert.equal(calls, 0);
   const checkout = await pay("checkout?plan=pro");
   assert.equal(checkout.headers.get("location"), "https://example.org/hosted#token=fixture");

@@ -8,6 +8,8 @@
 import { json, errorJson, hexId, nowIso, rateLimited, requestKey, getSessionUser, parseCookies } from "./util.mjs";
 import { allowanceFor, activeTier, monthlyUsed } from "./billing.mjs";
 
+const RETURN_PATHS = ["/", "/zh/", "/pricing/", "/zh/pricing/"];
+
 const RATES = {
   config: [60, 60],
   start: [10, 60],
@@ -57,7 +59,9 @@ export async function handleAuth(request, env, route) {
       if (wantsHtml(request)) return Response.redirect(new URL("/?sign_in=google_auth_not_configured", url.origin).toString(), 302);
       return errorJson("google_auth_not_configured", 409);
     }
-    const state = hexId("st", 16);
+    const back = url.searchParams.get("return");
+    const page = RETURN_PATHS.indexOf(back);
+    const state = Math.max(0, page) + "." + hexId("st", 16);
     await env.DB.prepare("INSERT INTO oauth_states (state, created_at) VALUES (?1, ?2)").bind(state, nowIso()).run();
     const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     redirect.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -113,7 +117,7 @@ export async function handleAuth(request, env, route) {
     const sessionId = hexId("sess", 16);
     const expiresAt = new Date(Date.now() + 30 * 86400000).toISOString();
     await env.DB.prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?1, ?2, ?3)").bind(sessionId, user.id, expiresAt).run();
-    const target = new URL("/", url.origin);
+    const target = new URL(RETURN_PATHS[Number(state.split(".")[0])] || "/", url.origin);
     target.searchParams.set("signed_in", "1");
     return new Response(null, {
       status: 302,

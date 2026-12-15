@@ -106,7 +106,7 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
                   ) : null}
                 </>
               ) : null}
-              {section.id === "post-scorer" ? <ScoreRewriteTool labels={toolStrings} initialTask="post" /> : null}
+              {section.id === "post-scorer" ? <ScoreRewriteTool language={pageLanguage(route.path)} labels={toolStrings} initialTask="post" /> : null}
               {section.items ? (
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
               ) : null}

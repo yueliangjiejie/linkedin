@@ -28,7 +28,14 @@ const lines = (text: string): string[] =>
   text.split(/\r?\n/).map((line) => line.trim()).filter((line) => line.length > 0);
 
 const sentences = (text: string): string[] =>
-  text.split(/(?<=[。！？!?；;])|\r?\n/).map((part) => part.trim()).filter((part) => part.length > 1);
+  text.split(/(?<=[。！？!?；;.])|\r?\n/).map((part) => part.trim()).filter((part) => part.length > 1);
+
+/** Script-aware sizing: heuristics tuned to CJK character counts measure
+ * mostly-Latin text in words instead, so an English first line is not read
+ * as a wall of text after a handful of short words. */
+const cjkChars = (text: string): number => (text.match(/[\u4e00-\u9fff]/g) ?? []).length;
+const latinWords = (text: string): number => (text.match(/[A-Za-z0-9][A-Za-z0-9'’+#.-]*/g) ?? []).length;
+const mostlyLatin = (text: string): boolean => cjkChars(text) === 0 || latinWords(text) > cjkChars(text) * 2;
 
 const firstSentence = (text: string): string => sentences(text)[0] ?? text.slice(0, 60);
 
@@ -117,14 +124,16 @@ function dimHeadline(task: TaskId, text: string, s: UiStrings): DimResult {
   const fl = hookLine(text);
   const findings: Finding[] = [];
   if (fl) {
-    const hasValue = /(帮|帮助|协助|让|为.{0,8}(企业|公司|团队|客户|人|品牌|商家|用户)|解决|提供|专注|擅长|服务|打造|实现|做出|增长)/.test(fl);
+    const hasValue = /(帮|帮助|协助|让|为.{0,8}(企业|公司|团队|客户|人|品牌|商家|用户)|解决|提供|专注|擅长|服务|打造|实现|做出|增长|help(?:s|ing|ed)?|solve(?:s|ing|d)?|provid(?:e|es|ing)|serv(?:e|es|ing)|enabl(?:e|es|ing)|grow(?:s|ing|th)|boost(?:s|ing|ed)?|increas(?:e|es|ing)|improv(?:e|es|ing)|optimiz(?:e|es|ing)|deliver(?:s|ing|ed)?|build(?:s|ing)?|creat(?:e|es|ing)|driv(?:e|es|ing)|turn(?:s|ing)?|mak(?:e|es|ing)|achiev(?:e|es|ing))/i.test(fl);
     const len = visibleLen(fl);
-    if (len <= 6 && !hasValue) {
+    const words = latinWords(fl);
+    const thin = mostlyLatin(fl) ? words <= 3 : len <= 6;
+    if (thin && !hasValue) {
       findings.push({ code: "headline-thin", deduct: 8, from: excerpt(fl, 40), to: fill(s.rewrites["headline-thin"], { from: fl }) });
     } else if (!hasValue) {
       findings.push({ code: "headline-novalue", deduct: 4, from: excerpt(fl, 40), to: fill(s.rewrites["headline-novalue"], { from: fl }) });
     }
-    if (!/[|｜·／/]/.test(fl) && len >= 22) {
+    if (!/[|｜·／/]/.test(fl) && (mostlyLatin(fl) ? words >= 14 : len >= 22)) {
       findings.push({ code: "headline-long", deduct: 2, from: excerpt(fl, 40), to: fill(s.rewrites["headline-long"]) });
     }
   }
@@ -152,7 +161,7 @@ function dimSummary(task: TaskId, text: string, s: UiStrings): DimResult {
     const from = excerpt(firstSentence(text), 30);
     findings.push({ code: "summary-nonumbers", deduct: 4, from, to: fill(s.rewrites["summary-nonumbers"], { from }) });
   }
-  if (/^(大家好|你好|哈喽|hi|hello|本人|我是)/i.test(text.trim())) {
+  if (/^(大家好|你好|哈喽|hi|hello|本人|我是|i am|i'm|i’m|my name is)/i.test(text.trim())) {
     findings.push({ code: "summary-greeting", deduct: 2, from: excerpt(text, 24), to: fill(s.rewrites["summary-greeting"]) });
   }
   const deducted = findings.reduce((sum, f) => sum + f.deduct, 0);
@@ -172,16 +181,16 @@ function dimKeywords(task: TaskId, text: string, s: UiStrings): DimResult {
     findings.push({ code: "keywords-few", deduct: 4, from, to: fill(s.rewrites["keywords-few"], { from }) });
   }
   const deducted = findings.reduce((sum, f) => sum + f.deduct, 0);
-  const info = found.length > 0 ? [fill(s.keywordsFound, { list: found.slice(0, 6).join("、") })] : [];
+  const info = found.length > 0 ? [fill(s.keywordsFound, { list: found.slice(0, 6).join(s.listSeparator) })] : [];
   return { id: "keywords", score: clampScore(max, deducted), max, findings, info };
 }
 
 function dimExperience(task: TaskId, text: string, s: UiStrings): DimResult {
   void task;
   const max = s.dims.experience.max;
-  const hasResults = /\d\s*[%％]|\d+\s*(万|亿|k|K|倍)|从\s*\d|提升|增长|翻倍|提高到|翻了一番/.test(text);
-  const hasActions = /带领|主导|搭建|完成|落地|推动|优化|实现|达成|负责|参与|协助|管理|配合|跟进|led|built|grew|managed|delivered/i.test(text);
-  const dutyWord = /负责|参与|协助|配合|管理|跟进/;
+  const hasResults = /\d\s*[%％]|\d+\s*(万|亿|k|K|倍)|从\s*\d|提升|增长|翻倍|提高到|翻了一番|\bfrom\s+\d|\bto\s+\d|\bdoubled?\b|\btripled?\b|\bgrew\b|\bincreased?\b|\bimproved?\b|\bboosted?\b|\breached\b/i.test(text);
+  const hasActions = /带领|主导|搭建|完成|落地|推动|优化|实现|达成|负责|参与|协助|管理|配合|跟进|led|built|grew|managed|delivered|\bfounded\b|\blaunched\b|\bscaled\b|\bspecialized\b|\bhelped\b|\bdrove\b|\bran\b/i.test(text);
+  const dutyWord = /负责|参与|协助|配合|管理|跟进|\bresponsible for\b|\bin charge of\b|\btasked with\b|\bcoordinated\b/i;
   const findings: Finding[] = [];
   if (!hasResults && !hasActions) {
     findings.push({ code: "experience-none", deduct: 3, to: fill(s.rewrites["experience-none"]) });
@@ -203,11 +212,11 @@ function dimHooks(task: TaskId, text: string, s: UiStrings): DimResult {
   const fl = hookLine(text);
   const findings: Finding[] = [];
   if (fl) {
-    if (/^(大家好|哈喽|hi|hello|各位|亲)/i.test(fl)) {
+    if (/^(大家好|哈喽|hi|hello|各位|亲|hey)/i.test(fl)) {
       findings.push({ code: "hooks-greeting", deduct: 5, from: excerpt(fl, 24), to: fill(s.rewrites["hooks-greeting"]) });
-    } else if (/^(分享一个|今天聊聊|今天想聊|我来说说|最近很多|浅谈|说一下)/.test(fl)) {
+    } else if (/^(分享一个|今天聊聊|今天想聊|我来说说|最近很多|浅谈|说一下|let me share|i want to (?:talk|share)|i['’]d like to (?:talk|share)|today i want to talk about|in this (?:post|article),? i)/i.test(fl)) {
       findings.push({ code: "hooks-announce", deduct: 4, from: excerpt(fl, 24), to: fill(s.rewrites["hooks-announce"]) });
-    } else if (visibleLen(fl) > 42) {
+    } else if (mostlyLatin(fl) ? latinWords(fl) > 14 : visibleLen(fl) > 42) {
       findings.push({ code: "hooks-wall", deduct: 3, from: excerpt(fl, 30), to: fill(s.rewrites["hooks-wall"], { from: fl.slice(0, 12) }) });
     }
   }
@@ -226,12 +235,12 @@ function dimAiTone(task: TaskId, text: string, s: UiStrings): DimResult {
     to: fill(s.rewrites["ai-buzz"], { w: word }),
   }));
   let deducted = Math.min(8, hits.length * 2);
-  const parallel = text.match(/(?:[^，。；\n]{1,8}、){3,}[^，。；\n]{1,8}/);
+  const parallel = text.match(/(?:[^，。；\n]{1,8}、){3,}[^，。；\n]{1,8}/) ?? (mostlyLatin(text) ? text.match(/(?:[^,.;:!?\n]{1,24},\s){2,}(?:and|or)\s/i) : null);
   if (parallel) {
     findings.push({ code: "ai-parallel", deduct: 0, from: excerpt(parallel[0] ?? "", 36), to: fill(s.rewrites["ai-parallel"]) });
     deducted += 2;
   }
-  const templated = text.match(/不仅[^。！？\n]{1,24}(更|还)|随着.{1,20}的发展/);
+  const templated = text.match(/不仅[^。！？\n]{1,24}(更|还)|随着.{1,20}的发展/) ?? (mostlyLatin(text) ? text.match(/\bnot only\b[^.!?\n]{1,60}\bbut\b/i) : null);
   if (templated) {
     findings.push({ code: "ai-template", deduct: 0, from: excerpt(templated[0] ?? "", 36), to: fill(s.rewrites["ai-template"]) });
     deducted += 2;

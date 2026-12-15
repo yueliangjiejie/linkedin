@@ -2,9 +2,13 @@
   "title": "Linkedin 优化｜免费逐项评分与改写工具",
   "description": "免费在线 LinkedIn 优化工具：粘贴个人主页、公司主页或帖子文本，立即逐项评分并拿到可直接替换发布的改写文案。无需注册，评分全免费。",
   "brandName": "Linkedin 优化",
+  "brandNameEn": "LinkedIn Optimizer",
   "domain": "linkedin.shipsite-preview.dev",
   "language": "zh",
-  "locales": [],
+  "locales": [
+    "zh",
+    "en"
+  ],
   "routes": [
     {
       "path": "/",
@@ -14,6 +18,7 @@
       "index": true,
       "canonical": "/",
       "navLabel": "LinkedIn 优化",
+      "navLabelEn": "LinkedIn Optimizer",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -52,6 +57,7 @@
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "价格",
+      "navLabelEn": "Pricing",
       "role": "pricing",
       "routeArchetype": "pricing",
       "indexPolicy": "index",
@@ -81,6 +87,7 @@
       "index": false,
       "canonical": "/contact/",
       "navLabel": "联系",
+      "navLabelEn": "Contact",
       "role": "contact",
       "routeArchetype": "article_guide",
       "indexPolicy": "noindex",
@@ -109,6 +116,7 @@
       "index": false,
       "canonical": "/privacy/",
       "navLabel": "隐私政策",
+      "navLabelEn": "Privacy Policy",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -137,6 +145,7 @@
       "index": false,
       "canonical": "/terms/",
       "navLabel": "服务条款",
+      "navLabelEn": "Terms of Service",
       "role": "legal",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
@@ -165,6 +174,7 @@
       "index": false,
       "canonical": "/cookies/",
       "navLabel": "Cookie 政策｜Linkedin 优化",
+      "navLabelEn": "Cookie Policy",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
       "routeCompositionRequired": true,
@@ -192,6 +202,7 @@
       "index": false,
       "canonical": "/refund/",
       "navLabel": "退款与取消｜Linkedin 优化",
+      "navLabelEn": "Refunds & Cancellation",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
       "routeCompositionRequired": true,
@@ -219,6 +230,7 @@
       "description": "LinkedIn 个人主页优化完整指南：逐项讲清头像与横幅、专业标题、About 个人简介、经历与技能怎么写，让招聘方按职位关键词、技能词和所在地搜得到你；改完用站内免费评分工具逐项打分自查档案完整度，求职季照清单翻新即可。",
       "index": true,
       "navLabel": "个人主页优化",
+      "navLabelEn": "Profile Optimization",
       "lastModified": "2026-12-12",
       "canonical": "/profile/"
     }
@@ -226,14 +238,17 @@
   "nav": [
     {
       "label": "LinkedIn 优化",
+      "labelEn": "LinkedIn Optimizer",
       "href": "/"
     },
     {
       "label": "个人主页优化",
+      "labelEn": "Profile Optimization",
       "href": "/profile/"
     },
     {
       "label": "价格",
+      "labelEn": "Pricing",
       "href": "/pricing/"
     }
   ],
@@ -1137,48 +1152,59 @@
   "footerGroups": [
     {
       "title": "产品",
+      "titleEn": "Product",
       "links": [
         {
           "label": "免费评分工具",
+          "labelEn": "Free Scoring Tool",
           "href": "/"
         },
         {
           "label": "个人主页优化指南",
+          "labelEn": "Profile Optimization Guide",
           "href": "/profile/"
         },
         {
           "label": "价格",
+          "labelEn": "Pricing",
           "href": "/pricing/"
         },
         {
           "label": "联系站长",
+          "labelEn": "Contact the Owner",
           "href": "/contact/"
         }
       ]
     },
     {
       "title": "规则",
+      "titleEn": "Policies",
       "links": [
         {
           "label": "隐私政策",
+          "labelEn": "Privacy Policy",
           "href": "/privacy/"
         },
         {
           "label": "服务条款",
+          "labelEn": "Terms of Service",
           "href": "/terms/"
         },
         {
           "label": "Cookie 政策",
+          "labelEn": "Cookie Policy",
           "href": "/cookies/"
         },
         {
           "label": "退款与取消",
+          "labelEn": "Refunds & Cancellation",
           "href": "/refund/"
         }
       ]
     }
   ],
   "footerNote": "本站为独立工具，与 LinkedIn 官方无关联；评分与改写为优化建议，不承诺具体排名或流量。有疑问请通过联系表单留言，一般两个工作日内回复。",
+  "footerNoteEn": "This site is an independent tool, not affiliated with LinkedIn. Scores and rewrites are optimization suggestions and promise no particular ranking or traffic results. Questions? Leave a message through the contact form — the owner usually replies within two business days.",
   "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",

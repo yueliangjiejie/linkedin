@@ -66,7 +66,9 @@ const zh = {
   pricingMonth: "月付",
   pricingYear: "年付",
   plansComingSoon: "即将上线，暂不可购买",
+  plansProTeamPrefix: "专业版与团队版",
   paymentMarks: "支持的付款方式：信用卡（Visa / Mastercard）、支付宝、微信支付",
+  realResultsNote: "近 7 天有 {n} 次真实评分结果。",
 
   tasks: {
     profile: "个人主页",
@@ -109,6 +111,8 @@ const zh = {
   copyFailed: "复制失败，请手动选择文本复制。",
   fromLabel: "原文",
   toLabel: "改后",
+  fromLine: "原文：{value}",
+  toLine: "改后：{value}",
   rewriteTitle: "改写对照",
 
   downloadLabel: "下载评分报告（.md）",
@@ -118,6 +122,8 @@ const zh = {
   reportTotal: "总分：{total} / 100",
   reportPriority: "下一步先改：{label}",
   reportTimeLabel: "生成时间",
+  reportDimLine: "## {label}：{score} / {max}",
+  reportTimeLine: "{label}：{time}",
   reportNote: "评分按本站公开规则在浏览器内完成，文本未上传。",
 
   dims: {
@@ -134,6 +140,7 @@ const zh = {
   avatarNote: "需在 LinkedIn 上人工核对，不计入本次扣分。",
   avatarChecklist: "自查三点：封面不是默认模板；头像清晰、只放一个人；封面与头像色调统一。",
   keywordsFound: "检测到的领域词：{list}。",
+  listSeparator: "、",
 
   reasons: {
     "headline-thin": "标题只有职位名，看不出你帮谁、解决什么问题。",
@@ -236,7 +243,9 @@ const en: UiStrings = {
   pricingMonth: "Monthly",
   pricingYear: "Yearly",
   plansComingSoon: "Coming soon — not available for purchase yet",
+  plansProTeamPrefix: "Pro and Team: ",
   paymentMarks: "Payment methods accepted: credit card (Visa / Mastercard), Alipay, WeChat Pay",
+  realResultsNote: "{n} real scoring results in the past 7 days.",
 
   tasks: {
     profile: "Profile",
@@ -279,6 +288,8 @@ const en: UiStrings = {
   copyFailed: "Could not copy — select the text and copy it manually.",
   fromLabel: "Before",
   toLabel: "After",
+  fromLine: "Before: {value}",
+  toLine: "After: {value}",
   rewriteTitle: "Before → After",
 
   downloadLabel: "Download the score report (.md)",
@@ -288,6 +299,8 @@ const en: UiStrings = {
   reportTotal: "Total score: {total} / 100",
   reportPriority: "Fix first: {label}",
   reportTimeLabel: "Generated at",
+  reportDimLine: "## {label}: {score} / {max}",
+  reportTimeLine: "{label}: {time}",
   reportNote: "Scored in your browser under this site's published rules. Your text was not uploaded.",
 
   dims: {
@@ -304,6 +317,7 @@ const en: UiStrings = {
   avatarNote: "Verified manually on LinkedIn; not counted in this run's deductions.",
   avatarChecklist: "Three things to check yourself: the banner is not a default template; the photo is sharp and shows one person; the banner and photo share one palette.",
   keywordsFound: "Field keywords detected: {list}.",
+  listSeparator: ", ",
 
   reasons: {
     "headline-thin": "The headline is only a job title — it does not say who you help or what problem you solve.",

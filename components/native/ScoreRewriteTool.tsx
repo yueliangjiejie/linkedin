@@ -46,16 +46,16 @@ function buildReport(result: ScoreResult, s: UiStrings): string {
   out.push(`- ${fill(s.reportTask, { label: s.tasks[result.task] })}`);
   out.push(`- ${fill(s.reportTotal, { total: result.total })}`);
   if (result.priority) out.push(`- ${fill(s.reportPriority, { label: s.dims[result.priority].label })}`);
-  out.push(`- ${s.reportTimeLabel}：${new Date().toLocaleString("zh-CN")}`);
+  out.push(`- ${fill(s.reportTimeLine, { label: s.reportTimeLabel, time: new Date().toLocaleString() })}`);
   out.push("");
   for (const dim of result.dims) {
     const meta = s.dims[dim.id];
-    out.push(`## ${meta.label}：${dim.score} / ${meta.max}`);
+    out.push(fill(s.reportDimLine, { label: meta.label, score: dim.score, max: meta.max }));
     for (const info of dim.info) out.push(`- ${info}`);
     for (const finding of dim.findings) {
       out.push(`- ${fill(s.reasons[finding.code], { w: finding.from })}`);
-      if (finding.from) out.push(`  - ${s.fromLabel}：${finding.from}`);
-      if (finding.to) out.push(`  - ${s.toLabel}：${finding.to}`);
+      if (finding.from) out.push(`  - ${fill(s.fromLine, { value: finding.from })}`);
+      if (finding.to) out.push(`  - ${fill(s.toLine, { value: finding.to })}`);
     }
     out.push("");
   }
@@ -165,12 +165,12 @@ function ScoreCard({
                             <p className="score-rewrite-title">{s.rewriteTitle}</p>
                             {finding.from ? (
                               <p className="score-rewrite-from">
-                                {s.fromLabel}：{finding.from}
+                                {fill(s.fromLine, { value: finding.from })}
                               </p>
                             ) : null}
                             {finding.to ? (
                               <p className="score-rewrite-to">
-                                {s.toLabel}：{finding.to}
+                                {fill(s.toLine, { value: finding.to })}
                               </p>
                             ) : null}
                             {finding.from && finding.to ? (
@@ -292,7 +292,7 @@ export default function ScoreRewriteTool({
 
   const onCopy = useCallback(
     (key: string, dimLabel: string, from: string, to: string) => {
-      void copyText(`${s.fromLabel}：${from}\n${s.toLabel}：${to}`).then((ok) => {
+      void copyText(`${fill(s.fromLine, { value: from })}\n${fill(s.toLine, { value: to })}`).then((ok) => {
         setCopied(ok ? key : null);
       });
     },

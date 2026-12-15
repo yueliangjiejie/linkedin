@@ -9,17 +9,17 @@
       {
         "id": "data-categories",
         "title": "What data we collect",
-        "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) — source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request, not kept after it unless the visitor saves it; processor: the visitor's own browser, or Gemini (with the site owner's LLM API key) for the paid tools that run on a server; legal basis: contract. Account email — source: the visitor, at sign-in; purpose: sign-in, purchases, and the receipts and notices that go with them; retention: while the account is open, then deleted on request; processor: the site's sign-in provider; legal basis: contract. Payment details — source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract. No personal data beyond what is described here is collected. To learn which pages are useful to visitors, the production site counts page views and clicks in aggregate. The analytics use no cookies, use no visitor or session identifiers, and do not read or write any storage on your device; the records cannot be linked to one another or to you; and when your browser sends a “Do Not Track” or Global Privacy Control signal, you are not counted."
+        "body": "Free scoring and basic editing run in your browser. If you select Rewrite with AI, the site sends your text, task and chosen language to the configured AI provider. Google sign-in supplies your email for account access. Waffo processes checkout and payment details. We store order identifiers and subscription status. To learn which pages are useful to visitors, the production site counts page views and clicks in aggregate. The analytics use no cookies, use no visitor or session identifiers, and do not read or write any storage on your device; the records cannot be linked to one another or to you; and when your browser sends a “Do Not Track” or Global Privacy Control signal, you are not counted."
       },
       {
         "id": "processors",
         "title": "Data processors",
-        "body": "The parties that process this data: the visitor's own browser, or Gemini (with the site owner's LLM API key) for the paid tools that run on a server — what a visitor gives the tool (files, text, settings); the site's sign-in provider — account email; the hosted payment provider — payment details. Data is shared with no one else."
+        "body": "Your browser handles local edits. The configured AI provider (DeepSeek, Google Gemini or an OpenAI-compatible service) processes cloud rewrites. Google handles sign-in and Waffo handles billing."
       },
       {
         "id": "retention",
         "title": "Data retention",
-        "body": "How long each category is kept: what a visitor gives the tool (files, text, settings) — only for the request; not kept after it unless the visitor saves it. Account email — while the account is open, then deleted on request. Payment details — held by the payment provider, never by this site. When the period ends, the data is deleted."
+        "body": "The site stores successful cloud inputs and outputs for seven days, then removes them at the next daily cleanup. Monthly usage counts are separate. Providers may apply their own retention policies. Account email is kept while the account is open. The site does not store card numbers."
       },
       {
         "id": "rights-contact",
@@ -33,8 +33,8 @@
       },
       {
         "id": "your-files",
-        "title": "Your files",
-        "body": "Files processed through the cloud are uploaded to the site operator's own storage. The upload toggle defaults to on: when it is on, files are kept for at most 7 days, only to test and improve the tool's quality, are never shared with anyone else, and are deleted — and verified deleted — automatically at expiry; when it is off, files are deleted as soon as processing finishes. Processing that runs on your device uploads no files at all. The site records only an anonymous summary of each run (duration, format, whether it succeeded) — never file contents or file names."
+        "title": "Before you submit",
+        "body": "Remove sensitive or confidential information before requesting a cloud rewrite. You can use the free local editor without sending your draft to an AI provider."
       }
     ],
     "schema": {
@@ -51,12 +51,12 @@
     "heroText": "本页说明 Linkedin 优化 的隐私政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
     "ctas": [],
     "sections": [
-      { "id": "data-categories", "title": "我们收集哪些数据", "body": "本站处理以下类别的数据：What a visitor gives the tool (files, text, settings)（来源：the visitor；用途：to do the job the visitor asked for；保留：only for the request; not kept after it unless the visitor saves it；处理方：the visitor's own browser, or Gemini（站长 LLM_API_KEY） for the paid tools that run on a server；法律依据：contract）；Account email（来源：the visitor, at sign-in；用途：sign-in, purchases and the receipts and notices that go with them；保留：while the account is open, then deleted on request；处理方：the site's sign-in provider；法律依据：contract）；Payment details（来源：the visitor, at checkout；用途：to take payment；保留：held by the payment provider, never by this site；处理方：the hosted payment provider；法律依据：contract）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。" },
-      { "id": "processors", "title": "数据处理方", "body": "处理这些数据的一方：the visitor's own browser, or Gemini（站长 LLM_API_KEY） for the paid tools that run on a server：What a visitor gives the tool (files, text, settings)；the site's sign-in provider：Account email；the hosted payment provider：Payment details。除此之外，数据不会提供给其他任何一方。" },
-      { "id": "retention", "title": "数据保留", "body": "各类数据的保留期限：What a visitor gives the tool (files, text, settings)：only for the request; not kept after it unless the visitor saves it；Account email：while the account is open, then deleted on request；Payment details：held by the payment provider, never by this site。期限届满后数据会被删除。" },
+      { "id": "data-categories", "title": "我们收集哪些数据", "body": "免费评分和基础编辑在浏览器内进行。只有点击 AI 改写时，网站才会向模型服务发送原文、任务类型和所选语言。Google 登录提供账户邮箱，Waffo 处理付款。本站记录订单标识和订阅状态。为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。" },
+      { "id": "processors", "title": "数据处理方", "body": "本地编辑由浏览器处理。云端改写由已配置的 DeepSeek、Google Gemini 或兼容 OpenAI 接口的服务处理。Google 提供登录服务，Waffo 处理账单。" },
+      { "id": "retention", "title": "数据保留", "body": "成功改写的输入与输出在本站保存七天，之后在下一次每日清理时删除。月度次数单独统计。第三方服务有各自的数据保留政策。账户邮箱在账户有效期间保留，本站不保存银行卡号。" },
       { "id": "rights-contact", "title": "你的权利", "body": "你有权了解、更正或要求删除与你相关的数据。通过本站页面提供的联系渠道提出请求，运营者会在合理时限内回应。" },
       { "id": "non-affiliation", "title": "非官方声明", "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。" },
-      { "id": "your-files", "title": "你的文件", "body": "通过云端处理的文件会上传到本站运营者自己的存储中。上传时开关默认打开：打开时，文件最多保留 7 天，仅用于测试和改进本工具的质量，不会提供给任何其他方，到期后自动删除并核实已删除；关闭时，文件在处理完成后立即删除。在你设备上运行的处理不会上传任何文件。本站只匿名记录每次处理的概况（如时长、格式、是否成功），不记录文件内容或文件名。" }
+      { "id": "your-files", "title": "提交前请注意", "body": "使用云端改写前请移除敏感和保密信息。免费本地编辑不会把草稿发送给模型服务。" }
     ],
     "schema": {
       "@context": "https://schema.org",

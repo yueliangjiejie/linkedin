@@ -36,9 +36,6 @@ type PricingContent = {
  * rendered verbatim: the entry offer (first month $2) leads the professional
  * tier, the real price sits beside it struck through, and the annual tiers
  * show the per-month equivalent with the yearly total and the saving.
- * The site launches free-first (publicSalesAllowed=false, sign-in deferred):
- * paid tiers show the coming-soon note instead of a checkout control — no
- * link into /api/pay anywhere — until payments are turned on.
  */
 export default function PricingPage({ route, content }: { route: Route; content: unknown }) {
   const zh = pageLanguage(route.path) === "zh";
@@ -136,7 +133,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
               {section.body ? <p>{inline(section.body)}</p> : null}
               {section.id === "plans" ? (
                 <>
-                  <PricingPlans labels={labels} month={month} year={year} />
+                  <PricingPlans zh={zh} labels={labels} month={month} year={year} />
                   {/* Refund and cancellation beside the offer (P44 wording
                       matches content/refund.json). */}
                   <p className="table-note">

@@ -103,7 +103,7 @@ export default function HomePage({ route, content, config }: HomePageProps) {
       <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool id="tool" title={c.h1} intro={c.heroText}>
-          <ScoreRewriteTool labels={s} />
+          <ScoreRewriteTool language={language} labels={s} />
         </HeroTool>
 
         {sections.map((section) => {

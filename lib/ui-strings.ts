@@ -207,10 +207,169 @@ export function fill(
 
 export type UiStrings = typeof zh;
 
-const dictionaries: Record<string, UiStrings> = { zh };
+/**
+ * The English dictionary — the site's default language (lib/i18n.ts owns the
+ * locale layer). Every key of zh is present (the type above enforces it), so
+ * uiStringsFor serves either locale from the same shape.
+ */
+const en: UiStrings = {
+  skipLink: "Skip to main content",
+  menu: "Menu",
+  headerCta: "Paste text, start a free score",
+
+  docBackToTool: "Back to the scorecard for another free check",
+
+  contactFormAria: "Leave the site owner a message",
+  contactName: "Your name",
+  contactEmail: "Your email for replies",
+  contactMessage: "What would you like to say",
+  contactEmailInvalid: "That email address does not look right",
+  contactSubmit: "Send message",
+  contactPending: "Sending…",
+  contactMissing: "Please fill in or fix these first:",
+  contactWorking: "Sending your message…",
+  contactSent: "Message sent. The site owner usually replies within two business days.",
+  contactError: "Sending failed. Check the email address and try again.",
+  contactNetwork: "The network is unreachable right now. Please try again later.",
+
+  pricingToggleAria: "Billing period",
+  pricingMonth: "Monthly",
+  pricingYear: "Yearly",
+  plansComingSoon: "Coming soon — not available for purchase yet",
+  paymentMarks: "Payment methods accepted: credit card (Visa / Mastercard), Alipay, WeChat Pay",
+
+  tasks: {
+    profile: "Profile",
+    company: "Company page",
+    post: "Post",
+  } as Record<TaskId, string>,
+
+  toolLabel: "LinkedIn Optimization Scorecard",
+  taskLabel: "What to optimize",
+  textLabel: "Paste the text to optimize",
+  textPlaceholder: "Paste a profile summary, a headline, or the full text of a post here — English or Chinese both work",
+  charCount: "{n} characters",
+
+  notReadyLabel: "Paste some text to optimize first",
+  notReadyHint: "Paste the text you want to optimize before starting the score-by-score review.",
+  startLabel: "Start free scoring",
+  workingLabel: "Scoring each dimension…",
+  againLabel: "Score again",
+  retryLabel: "Retry",
+
+  exampleLabel: "Insert sample text",
+  exampleCredit: "The sample text is written by this site — use it as-is.",
+  exampleText:
+    "8 years in B2B marketing helping companies go global. Led a 3-person team that grew organic website traffic from zero to 80,000 visits a month, with a 92% client renewal rate. Specialized in SEO, LinkedIn content systems, and brand positioning for 20 SaaS companies. Committed to data-driven growth, so every post ships with numbers behind it.",
+
+  progressLabel: "Scoring progress",
+  workingStatus: "Checking {label} ({n}/{total})",
+  doneStatus: "Scoring complete — total score {total}.",
+
+  errorLead: "Something went wrong while scoring",
+  errorBody: "This run did not finish. Your text is still on the page — press “Retry” to run it again.",
+  resultAria: "Scorecard and rewrite comparison",
+  scoreLabel: "Total score",
+  priorityLine: "Fix “{label}” first — it raises your score fastest.",
+  perfectNote: "Nothing was deducted here; this section already meets every rewrite suggestion. Download the report or keep polishing.",
+
+  copyLabel: "Copy",
+  copiedLabel: "Copied",
+  copyAria: "Copy the before/after rewrite for “{label}”",
+  copyFailed: "Could not copy — select the text and copy it manually.",
+  fromLabel: "Before",
+  toLabel: "After",
+  rewriteTitle: "Before → After",
+
+  downloadLabel: "Download the score report (.md)",
+  metaNote: "Scoring runs in your browser under the rules published on this page. Your text is not uploaded.",
+  reportHeading: "LinkedIn Optimization Scorecard",
+  reportTask: "Optimizing: {label}",
+  reportTotal: "Total score: {total} / 100",
+  reportPriority: "Fix first: {label}",
+  reportTimeLabel: "Generated at",
+  reportNote: "Scored in your browser under this site's published rules. Your text was not uploaded.",
+
+  dims: {
+    avatar: { label: "Photo & banner", max: 15 },
+    headline: { label: "Headline", max: 12 },
+    summary: { label: "Summary", max: 15 },
+    keywords: { label: "Core keywords", max: 12 },
+    experience: { label: "Experience & skills", max: 12 },
+    hooks: { label: "Post hooks", max: 12 },
+    ai: { label: "AI tone", max: 12 },
+    complete: { label: "Profile completeness", max: 10 },
+  } as Record<DimId, { label: string; max: number }>,
+
+  avatarNote: "Verified manually on LinkedIn; not counted in this run's deductions.",
+  avatarChecklist: "Three things to check yourself: the banner is not a default template; the photo is sharp and shows one person; the banner and photo share one palette.",
+  keywordsFound: "Field keywords detected: {list}.",
+
+  reasons: {
+    "headline-thin": "The headline is only a job title — it does not say who you help or what problem you solve.",
+    "headline-novalue": "The headline is missing a one-line value proposition (who you help, what you do for them), so recruiters cannot grasp your focus at a glance.",
+    "headline-long": "The headline runs long and will be truncated in search results; separate the role from the value proposition with a “|”.",
+    "summary-short": "The body is too short — no concrete result numbers or keywords have appeared yet.",
+    "summary-long": "The body runs long and buries the point; move your two or three strongest sentences to the front.",
+    "summary-nonumbers": "There is not a single concrete number in the text, which weakens the case; add one “took A from X to Y” result.",
+    "summary-greeting": "The opening is small talk or boilerplate self-introduction, and readers will skip straight past it.",
+    "keywords-missing": "No industry search terms were detected; recruiters and clients find you through keywords.",
+    "keywords-few": "Only a few field keywords — add one or two more search terms from your industry.",
+    "experience-none": "No experience or result sentences were found; optimize each role item by item in LinkedIn's Experience section.",
+    "experience-duties": "This is a list of duties with no outcomes; turn “responsible for” into “changed what”.",
+    "experience-noresults": "There is action but no quantified result — add a magnitude, a timeframe, or a before/after.",
+    "hooks-greeting": "The post opens with a greeting; the first line has no hook, so people who scroll past will not expand it.",
+    "hooks-announce": "The opening announces (“let me share…”, “today let's talk about…”); give the conclusion or a curiosity gap before the story.",
+    "hooks-wall": "The first line is too long and will be folded in the feed; compress it to a single sentence and hold back the payoff.",
+    "ai-buzz": "Readers skip filler like “{w}” outright; swap it for a specific fact, number, or example.",
+    "ai-parallel": "A long run of parallel phrases is classic AI writing; break it into short sentences, each with a number or an example.",
+    "ai-template": "The “not only… but also…” template voice; state the conclusion directly, then back it with one proof point.",
+    "complete-numbers": "Still missing: concrete result numbers.",
+    "complete-keywords": "Still missing: two or more industry search terms.",
+    "complete-headline": "Still missing: a headline value proposition — who you help and what you do.",
+    "complete-hook": "Still missing: a first-line hook worth stopping for.",
+    "complete-ai": "Still missing: cleaning out the filler phrases.",
+    "complete-length": "Still missing: bringing the length into a reasonable range.",
+  } as Record<ReasonCode, string>,
+
+  rewrites: {
+    "headline-thin": "{from} | Helping [your audience] achieve [a specific result], e.g. 40 new clients in 3 months",
+    "headline-novalue": "{from} | Helping [your audience] achieve [a specific result]",
+    "headline-long": "Split it into “role | value”, each half short, e.g. B2B growth advisor | I help SaaS teams double their demo conversion rate",
+    "summary-short": "{from} (add a paragraph below: using [your method], took [the metric] from [A] to [B], plus 2 keywords)",
+    "summary-long": "Keep the two strongest opening sentences and compress the rest into bullets — e.g. turn “{from}” into one line that carries a number",
+    "summary-nonumbers": "{from} (add a concrete number: using [your method], took [the metric] from [A] to [B])",
+    "summary-greeting": "Cut the greeting and open with who you help and how, e.g. LinkedIn lead generation for B2B teams going global — about 30 leads a month",
+    "keywords-missing": "{from} (work 1–2 industry search terms into the first paragraph, e.g. [your field] + [who you help and how])",
+    "keywords-few": "{from} (add one more industry search term to the headline or the first paragraph)",
+    "experience-none": "Add a result sentence to the body, e.g. Led [project], lifting [the metric] from [A] to [B] (within [timeframe])",
+    "experience-duties": "Turn “{from}” into a result sentence: using [your method], lifted [the metric] from [A] to [B] (within [timeframe])",
+    "experience-noresults": "{from} — add the magnitude, timeframe, or a comparison, e.g. (up 35% in 6 months)",
+    "hooks-greeting": "Keep one concrete fact or number in the first line, e.g. “6 months, $0 budget, 40 client leads —” so people want to click “see more”",
+    "hooks-announce": "Drop the “sharing / let's talk” opening; give the conclusion or a counterintuitive fact first, e.g. “Three years from accountant to data analyst — the 3 traps I hit:”",
+    "hooks-wall": "Compress the first line and hold the suspense: “{from}…” then continue on the next line",
+    "ai-buzz": "Delete “{w}” and state the specific facts: for whom, doing what, with what result",
+    "ai-parallel": "Break the parallel phrases into short sentences, each with a number or an example",
+    "ai-template": "Delete the template sentence; give the conclusion plus one supporting proof",
+    "complete-numbers": "{from} (add a “from A to B” result number)",
+    "complete-keywords": "Put one industry search term in the headline and one in the first paragraph",
+    "complete-headline": "Add a “who I help and what I do” line to the headline",
+    "complete-hook": "Replace the first line with one sentence carrying a number or a curiosity gap",
+    "complete-ai": "Replace the filler phrases one by one with specific facts",
+    "complete-length": "Bring the length to 100–800 words and front-load the first two lines",
+  } as Record<ReasonCode, string>,
+
+  closingTitle: "Try it now",
+  closingLine: "Paste your summary, headline, or a post and get a score-by-score review with ready-to-use rewrites.",
+  closingAction: "Back to the scorecard — paste something and try it",
+};
+
+const dictionaries: Record<string, UiStrings> = { en, zh };
 
 export function uiStringsFor(language: string | undefined | null): UiStrings {
-  return (language && dictionaries[language]) || zh;
+  return (language && dictionaries[language]) || en;
 }
 
-export const siteLanguage = "zh";
+/** The site's default (primary) language: English. lib/i18n.ts owns the
+ * runtime locale layer; this only names the build-time default. */
+export const siteLanguage = "en";

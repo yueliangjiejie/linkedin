@@ -16,6 +16,7 @@ import "@fontsource/zcool-qingke-huangyou/400.css";
 import "./frame.css";
 import "./globals.css";
 import { AnalyticsTags } from "../components/AnalyticsTags";
+import { localeBootstrapScript } from "@/lib/i18n";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -25,6 +26,13 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      {/* The locale layer (lib/i18n.ts): resolves the visitor's language —
+          English by default, then the stored choice, then ?lang= — applies
+          <html lang> before first paint, swaps the root document's
+          locale-owned copy for Chinese, and mounts the header toggle. Same
+          injection point as AnalyticsTags; the script is idempotent and
+          fail-soft, so it can never block the page. */}
+      <script dangerouslySetInnerHTML={{ __html: localeBootstrapScript() }} />
       <AnalyticsTags />
       {children}
     </>

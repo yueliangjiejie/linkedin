@@ -1,5 +1,6 @@
 "use client";
 
+import { usePlan } from "./usePlan";
 import { useState } from "react";
 
 export type PlanTier = {
@@ -24,21 +25,20 @@ export type PricingLabels = {
   comingSoon: string;
 };
 
-/**
- * The pricing surface: a billing-period toggle over three tiers. Only the
- * active billing set is rendered, so each fact appears once in the HTML. The site launches free-first
- * (publicSalesAllowed=false): paid plans carry a coming-soon note instead of
- * a checkout control; the CTA markup goes in when payments are turned on.
- */
 export default function PricingPlans({
   labels,
+  zh,
   month,
   year,
 }: {
+  zh: boolean;
   labels: PricingLabels;
   month: PlanTier[];
   year: PlanTier[];
 }) {
+  const { plan, pending } = usePlan();
+  const home = zh ? "/zh/" : "/";
+  const back = home + "pricing/";
   const [billing, setBilling] = useState<"month" | "year">("month");
   return (
     <div className="plans">
@@ -62,21 +62,30 @@ export default function PricingPlans({
       </div>
       <ul className="plans-grid" data-billing={billing}>
         {(billing === "month" ? month : year).map((tier, index) => (
-          <PlanCard key={`${billing === "month" ? "m" : "y"}${index}-${tier.id}`} tier={tier} labels={labels} />
+          <PlanCard key={`${billing === "month" ? "m" : "y"}${index}-${tier.id}`} tier={tier}
+            checkout={plan?.checkoutReady && !plan.paid && !pending && tier.id !== "free" ? (
+              <a className="ss-secondary plan-cta" href={plan.signedIn
+                ? "/api/pay/checkout?plan=" + tier.id + "&from=" + encodeURIComponent(back)
+                : "/api/auth/google/start?return=" + encodeURIComponent(back)}>
+                {plan.signedIn ? (zh ? "订阅" : "Subscribe to") : (zh ? "登录后订阅" : "Sign in for")} {tier.name}
+              </a>
+            ) : null} />
         ))}
       </ul>
-      {/* The paid tiers' coming-soon line, once for the grid — the site
-          launches free-first, so no checkout control anywhere. The tiers'
-          names come from the strings table so the line reads in the page's
-          language; the period wording stays the page-provided label. */}
-      <p className="plan-freenote plan-soon">
-        {labels.comingSoon}
-      </p>
+      <div className="plan-freenote plan-soon" role="status">
+        {plan?.paid ? (
+          <>
+            <a className="ss-secondary" href={home + "#tool"}>{zh ? "使用 AI 改写" : "Use AI rewrite"}</a>{" "}
+            <a href="/api/pay/portal">{zh ? "管理订阅" : "Manage subscription"}</a>
+          </>
+        ) : pending ? (zh ? "正在确认支付，请勿重复付款。稍后刷新查看。" : "Confirming payment. Please refresh later and do not pay again.")
+          : !plan?.checkoutReady ? labels.comingSoon : null}
+      </div>
     </div>
   );
 }
 
-function PlanCard({ tier, labels }: { tier: PlanTier; labels: PricingLabels }) {
+function PlanCard({ tier, checkout }: { tier: PlanTier; checkout: React.ReactNode }) {
   return (
     <li className="plan-card" data-tier={tier.id}>
       <div className="plan-head">
@@ -100,6 +109,7 @@ function PlanCard({ tier, labels }: { tier: PlanTier; labels: PricingLabels }) {
       </ul>
       {tier.freeNote ? <p className="plan-freenote">{tier.freeNote}</p> : null}
       {tier.marks ? <p className="plan-marks">{tier.marks}</p> : null}
+      {checkout}
     </li>
   );
 }

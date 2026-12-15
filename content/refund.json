@@ -1,52 +1,75 @@
 {
-  "title": "退款与取消｜Linkedin 优化",
-  "description": "Linkedin 优化订阅随时可取消，取消在当期结束后生效；错误扣款可通过联系表单申请退款。价格与额度以价格页为准。",
-  "h1": "退款与取消",
-  "heroText": "",
-  "ctas": [],
-  "sections": [
-    {
-      "id": "cancel-anytime",
-      "title": "随时取消",
-      "body": "两种订阅都可以随时取消，没有最短合约。取消在当前计费周期结束时生效，到期前你仍可使用当期剩余的生成额度。各档位与额度的当前数字见[价格页](/pricing/)。"
-    },
-    {
-      "id": "yearly-plans",
-      "title": "年付计划",
-      "body": "年付计划按年一次扣款：专业版 $90/年，团队版 $290/年，同样按月给到 200 或 600 次云端生成额度。年付取消后不续扣下一年度，已支付的年度内额度保留到到期日。"
-    },
-    {
-      "id": "intro-offer",
-      "title": "首月优惠价",
-      "body": "新客户首月 $2，之后恢复 $9/月，随时可取消。优惠只作用于首个计费月；如果你在首月内取消，不会再被扣第二个月的费用。各档位与额度的当前数字见[价格页](/pricing/)，订阅条款见[服务条款](/terms/)。"
-    },
-    {
-      "id": "refund-requests",
-      "title": "错误扣款如何退款",
-      "body": "重复扣款、金额不符或取消后仍被扣费，属于应当纠正的错误。通过[联系页面的表单](/contact/)告诉我们订单时间和扣款金额，我们核实后按原路退回错误部分。工具给出的是优化建议，比如个人简介怎么写、公司主页怎么定位、帖子如何提升互动率与曝光量，建议的成效取决于你的执行和平台环境，这类情形不属于错误扣款，不予退款。"
+  "en": {
+    "title": "Refunds & Cancellation | LinkedIn Optimizer",
+    "description": "LinkedIn Optimizer subscriptions can be cancelled anytime; cancellation takes effect at the end of the current period, and mistaken charges can be refunded through the contact form. Prices and quotas follow the pricing page.",
+    "h1": "Refunds & Cancellation",
+    "heroText": "",
+    "ctas": [],
+    "sections": [
+      {
+        "id": "cancel-anytime",
+        "title": "Cancel anytime",
+        "body": "Both subscriptions can be cancelled at any time, with no minimum term. Cancellation takes effect at the end of the current billing cycle, and you keep any generation quota left in the period until it expires. Current plans and quotas are on the [pricing page](/pricing/)."
+      },
+      {
+        "id": "yearly-plans",
+        "title": "Annual plans",
+        "body": "Annual plans bill once a year: Pro $90/year and Team $290/year, still granting 200 or 600 cloud rewrites per month. Cancelling an annual plan stops next year's renewal; the quota already paid for stays available until the expiry date."
+      },
+      {
+        "id": "intro-offer",
+        "title": "First-month intro price",
+        "body": "New customers pay $2 for the first month, then the standard $9/month, cancellable anytime. The offer applies only to the first billing month; if you cancel within it, you are never charged for a second month. Current plans and quotas are on the [pricing page](/pricing/), and subscription terms are in the [terms of service](/terms/)."
+      },
+      {
+        "id": "refund-requests",
+        "title": "How mistaken charges get refunded",
+        "body": "Duplicate charges, wrong amounts, or a charge after cancellation are errors that should be corrected. Use the [form on the contact page](/contact/) to tell us roughly when you ordered and how much was charged; once verified, the mistaken portion is refunded to the original payment method. The tool provides optimization advice — how to write a profile, how to position a company page, how to lift a post's engagement and reach — and the results of that advice depend on your execution and the platform. Those situations are not billing errors and are not refunded."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I still use this month's quota after cancelling?",
+        "answer": "Yes. Cancellation only takes effect at the end of the period; remaining rewrites stay usable until then, and nothing further is charged afterwards."
+      },
+      {
+        "question": "If I cancel an annual plan midway, do I get the remaining months back?",
+        "answer": "No. The paid year is served through to the expiry date as agreed; remaining months are not refunded in cash, and renewal simply stops at expiry."
+      },
+      {
+        "question": "How do I submit a refund request?",
+        "answer": "Open the form on the contact page, state roughly when you ordered, how much was charged, and what went wrong; once verified, the mistaken portion is refunded to the original payment method."
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Refunds & Cancellation",
+      "publisher": { "@type": "Organization", "name": "LinkedIn Optimizer" }
     }
-  ],
-  "faq": [
-    {
-      "question": "取消后这个月的额度还能用吗？",
-      "answer": "能。取消在当期结束才生效，到期前剩余的生成次数照常可用，之后不再扣费。"
-    },
-    {
-      "question": "年付中途取消能退剩余月份的钱吗？",
-      "answer": "已支付的年度按约定服务到到期日，剩余月份不作现金退款；到期后自动停止续扣。"
-    },
-    {
-      "question": "怎么提交退款申请？",
-      "answer": "打开联系页面的表单，写明订单大致时间、扣款金额和问题所在，我们核实后按原支付路径退回错误扣款部分。"
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "退款与取消",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Linkedin 优化"
+  },
+  "zh": {
+    "title": "退款与取消｜Linkedin 优化",
+    "description": "Linkedin 优化订阅随时可取消，取消在当期结束后生效；错误扣款可通过联系表单申请退款。价格与额度以价格页为准。",
+    "h1": "退款与取消",
+    "heroText": "",
+    "ctas": [],
+    "sections": [
+      { "id": "cancel-anytime", "title": "随时取消", "body": "两种订阅都可以随时取消，没有最短合约。取消在当前计费周期结束时生效，到期前你仍可使用当期剩余的生成额度。各档位与额度的当前数字见[价格页](/pricing/)。" },
+      { "id": "yearly-plans", "title": "年付计划", "body": "年付计划按年一次扣款：专业版 $90/年，团队版 $290/年，同样按月给到 200 或 600 次云端生成额度。年付取消后不续扣下一年度，已支付的年度内额度保留到到期日。" },
+      { "id": "intro-offer", "title": "首月优惠价", "body": "新客户首月 $2，之后恢复 $9/月，随时可取消。优惠只作用于首个计费月；如果你在首月内取消，不会再被扣第二个月的费用。各档位与额度的当前数字见[价格页](/pricing/)，订阅条款见[服务条款](/terms/)。" },
+      { "id": "refund-requests", "title": "错误扣款如何退款", "body": "重复扣款、金额不符或取消后仍被扣费，属于应当纠正的错误。通过[联系页面的表单](/contact/)告诉我们订单时间和扣款金额，我们核实后按原路退回错误部分。工具给出的是优化建议，比如个人简介怎么写、公司主页怎么定位、帖子如何提升互动率与曝光量，建议的成效取决于你的执行和平台环境，这类情形不属于错误扣款，不予退款。" }
+    ],
+    "faq": [
+      { "question": "取消后这个月的额度还能用吗？", "answer": "能。取消在当期结束才生效，到期前剩余的生成次数照常可用，之后不再扣费。" },
+      { "question": "年付中途取消能退剩余月份的钱吗？", "answer": "已支付的年度按约定服务到到期日，剩余月份不作现金退款；到期后自动停止续扣。" },
+      { "question": "怎么提交退款申请？", "answer": "打开联系页面的表单，写明订单大致时间、扣款金额和问题所在，我们核实后按原支付路径退回错误扣款部分。" }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "退款与取消",
+      "publisher": { "@type": "Organization", "name": "Linkedin 优化" }
     }
   }
 }

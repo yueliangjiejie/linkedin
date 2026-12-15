@@ -1189,6 +1189,7 @@
   },
   "analyticsTags": {
     "ga4": "G-3LL8F553BX",
+    "clarity": "ztbml94mjs",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "linkedinoptimizer.org"

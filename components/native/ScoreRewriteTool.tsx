@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import { editDraft } from "@/lib/draft";
 import { PrimaryAction, ToolFrame } from "@/components/Layout";
 import {
   DIM_ORDER,
@@ -46,16 +47,16 @@ function buildReport(result: ScoreResult, s: UiStrings): string {
   out.push(`- ${fill(s.reportTask, { label: s.tasks[result.task] })}`);
   out.push(`- ${fill(s.reportTotal, { total: result.total })}`);
   if (result.priority) out.push(`- ${fill(s.reportPriority, { label: s.dims[result.priority].label })}`);
-  out.push(`- ${s.reportTimeLabel}：${new Date().toLocaleString("zh-CN")}`);
+  out.push(`- ${fill(s.reportTimeLine, { label: s.reportTimeLabel, time: new Date().toLocaleString() })}`);
   out.push("");
   for (const dim of result.dims) {
     const meta = s.dims[dim.id];
-    out.push(`## ${meta.label}：${dim.score} / ${meta.max}`);
+    out.push(fill(s.reportDimLine, { label: meta.label, score: dim.score, max: meta.max }));
     for (const info of dim.info) out.push(`- ${info}`);
     for (const finding of dim.findings) {
       out.push(`- ${fill(s.reasons[finding.code], { w: finding.from })}`);
-      if (finding.from) out.push(`  - ${s.fromLabel}：${finding.from}`);
-      if (finding.to) out.push(`  - ${s.toLabel}：${finding.to}`);
+      if (finding.from) out.push(`  - ${fill(s.fromLine, { value: finding.from })}`);
+      if (finding.to) out.push(`  - ${fill(s.toLine, { value: finding.to })}`);
     }
     out.push("");
   }
@@ -165,12 +166,12 @@ function ScoreCard({
                             <p className="score-rewrite-title">{s.rewriteTitle}</p>
                             {finding.from ? (
                               <p className="score-rewrite-from">
-                                {s.fromLabel}：{finding.from}
+                                {fill(s.fromLine, { value: finding.from })}
                               </p>
                             ) : null}
                             {finding.to ? (
                               <p className="score-rewrite-to">
-                                {s.toLabel}：{finding.to}
+                                {fill(s.toLine, { value: finding.to })}
                               </p>
                             ) : null}
                             {finding.from && finding.to ? (
@@ -292,7 +293,7 @@ export default function ScoreRewriteTool({
 
   const onCopy = useCallback(
     (key: string, dimLabel: string, from: string, to: string) => {
-      void copyText(`${s.fromLabel}：${from}\n${s.toLabel}：${to}`).then((ok) => {
+      void copyText(`${fill(s.fromLine, { value: from })}\n${fill(s.toLine, { value: to })}`).then((ok) => {
         setCopied(ok ? key : null);
       });
     },
@@ -331,7 +332,8 @@ export default function ScoreRewriteTool({
           data-tool-input="task"
           className="score-select"
           value={task}
-          onChange={(event) => setTask(event.target.value as TaskId)}
+          disabled={working}
+          onChange={(event) => { setPhase("idle"); setCopied(null); setTask(event.target.value as TaskId); }}
         >
           {(Object.keys(s.tasks) as TaskId[]).map((id) => (
             <option key={id} value={id}>
@@ -352,7 +354,8 @@ export default function ScoreRewriteTool({
           placeholder={s.textPlaceholder}
           value={text}
           rows={5}
-          onChange={(event) => setText(event.target.value)}
+          disabled={working}
+          onChange={(event) => { setPhase("idle"); setCopied(null); setText(event.target.value); }}
         />
         <div className="score-tool-note">
           <span>{ready ? s.charCount.replace("{n}", String(text.replace(/\s+/g, "").length)) : null}</span>
@@ -411,8 +414,18 @@ export default function ScoreRewriteTool({
       </div>
     );
   } else if (phase === "done" && result) {
+    const draft = editDraft(text, task);
     resultPart = (
       <div data-tool-output="result">
+        <section className="score-card">
+          <h2>{draft === text.trim() ? s.originalTitle : s.draftTitle}</h2>
+          <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }} data-draft="">{draft}</p>
+          <button type="button" className="ss-secondary" data-copy-draft=""
+            onClick={async () => setCopied(await copyText(draft) ? "draft" : "failed")}>
+            {copied === "draft" ? s.copiedLabel : s.copyDraft}
+          </button>
+          {copied === "failed" && <p role="alert">{s.copyFailed}</p>}
+        </section>
         <ScoreCard result={result} labels={s} copied={copied} onCopy={onCopy} />
       </div>
     );

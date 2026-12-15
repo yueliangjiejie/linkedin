@@ -1,46 +1,64 @@
 {
-  "title": "联系 Linkedin 优化 | Linkedin 优化",
-  "description": "给 Linkedin 优化留言：评分结果有疑问、缺功能、付费或退款问题、隐私请求，都通过页面表单发送。",
-  "h1": "联系 Linkedin 优化",
-  "heroText": "下面是本站的留言表单，写给站长，直接在页面上提交即可。",
-  "ctas": [],
-  "sections": [
-    {
-      "id": "write-about",
-      "title": "可以写什么",
-      "body": "常见来信有四类，写清对应信息能更快得到答复。",
-      "items": [
-        {
-          "title": "结果看起来不对",
-          "body": "把你的原始输入和你期望的结果一起发来，我们会对照复核。"
-        },
-        {
-          "title": "缺一个功能",
-          "body": "说明你想完成的任务和现在的做法，被采纳的功能会写进更新。"
-        },
-        {
-          "title": "付费或退款",
-          "body": "带上购买日期和订阅方案（专业版或团队版），按服务条款里的退款规则处理。"
-        },
-        {
-          "title": "隐私或删除请求",
-          "body": "说明涉及哪次使用，按隐私政策处理你的数据。"
-        }
-      ]
-    },
-    {
-      "id": "cannot-help",
-      "title": "我们帮不了什么",
-      "body": "本站是一个优化工具，不代写简历、不提供求职辅导，也不与 LinkedIn 官方有任何关联，账号或平台本身的问题请直接找 LinkedIn 客服。"
-    },
-    {
-      "id": "what-to-expect",
-      "title": "什么时候回复",
-      "body": "站长一个人维护本站，一般两个工作日内回复。"
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage"
+  "en": {
+    "title": "Contact LinkedIn Optimizer | LinkedIn Optimizer",
+    "description": "Send LinkedIn Optimizer a message: questions about a score, a missing feature, billing or refunds, and privacy requests all go through the form on this page.",
+    "h1": "Contact LinkedIn Optimizer",
+    "heroText": "Below is this site's message form, addressed to the site owner — fill it in and submit right on the page.",
+    "ctas": [],
+    "sections": [
+      {
+        "id": "write-about",
+        "title": "What to write about",
+        "body": "Messages tend to fall into four groups; including the right details gets you an answer faster.",
+        "items": [
+          { "title": "The results look wrong", "body": "Send your original input together with the result you expected, and we will re-check it against both." },
+          { "title": "A feature is missing", "body": "Describe the task you are trying to finish and how you do it today; adopted features make it into an update." },
+          { "title": "Billing or refunds", "body": "Include the purchase date and your plan (Pro or Team); refunds follow the rules in the terms of service." },
+          { "title": "Privacy or deletion requests", "body": "Say which session the request involves, and we will handle your data per the privacy policy." }
+        ]
+      },
+      {
+        "id": "cannot-help",
+        "title": "What we can't help with",
+        "body": "This site is an optimization tool. We don't write résumés for you, we don't offer career coaching, and we have no affiliation with LinkedIn itself — for account or platform problems, contact LinkedIn support directly."
+      },
+      {
+        "id": "what-to-expect",
+        "title": "When you'll hear back",
+        "body": "The site is maintained by one person; replies usually go out within two business days."
+      }
+    ],
+    "schema": { "@context": "https://schema.org", "@type": "WebPage" }
+  },
+  "zh": {
+    "title": "联系 Linkedin 优化 | Linkedin 优化",
+    "description": "给 Linkedin 优化留言：评分结果有疑问、缺功能、付费或退款问题、隐私请求，都通过页面表单发送。",
+    "h1": "联系 Linkedin 优化",
+    "heroText": "下面是本站的留言表单，写给站长，直接在页面上提交即可。",
+    "ctas": [],
+    "sections": [
+      {
+        "id": "write-about",
+        "title": "可以写什么",
+        "body": "常见来信有四类，写清对应信息能更快得到答复。",
+        "items": [
+          { "title": "结果看起来不对", "body": "把你的原始输入和你期望的结果一起发来，我们会对照复核。" },
+          { "title": "缺一个功能", "body": "说明你想完成的任务和现在的做法，被采纳的功能会写进更新。" },
+          { "title": "付费或退款", "body": "带上购买日期和订阅方案（专业版或团队版），按服务条款里的退款规则处理。" },
+          { "title": "隐私或删除请求", "body": "说明涉及哪次使用，按隐私政策处理你的数据。" }
+        ]
+      },
+      {
+        "id": "cannot-help",
+        "title": "我们帮不了什么",
+        "body": "本站是一个优化工具，不代写简历、不提供求职辅导，也不与 LinkedIn 官方有任何关联，账号或平台本身的问题请直接找 LinkedIn 客服。"
+      },
+      {
+        "id": "what-to-expect",
+        "title": "什么时候回复",
+        "body": "站长一个人维护本站，一般两个工作日内回复。"
+      }
+    ],
+    "schema": { "@context": "https://schema.org", "@type": "WebPage" }
   }
 }

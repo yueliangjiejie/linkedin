@@ -725,7 +725,7 @@ details.score-row:not([open]) .score-findings { display: none; }
 }
 
 /* ===== 内页共用：法务文档、联系页、定价页 ===== */
-.doc { max-width: 46rem; margin: 0 auto; }
+.doc { width: 100%; min-width: 0; overflow-wrap: anywhere; max-width: 46rem; margin: 0 auto; }
 .doc-head { margin: 2.5rem 0 0.5rem; }
 .doc-head h1 { font-size: var(--text-display); line-height: 1.15; margin: 0 0 0.75rem; }
 .doc-lede { color: var(--text-muted); margin: 0; }
@@ -865,3 +865,8 @@ details.score-row:not([open]) .score-findings { display: none; }
   }
 }
 
+
+.language-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+@media (max-width: 760px) {
+  .ss-header-actions .ss-cta { display: none; }
+}

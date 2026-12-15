@@ -8,7 +8,8 @@ const homeRoute = findRoute("/") ?? siteConfig.routes[0];
 export async function generateMetadata(): Promise<Metadata> {
   const content = await loadPageContent(homeRoute.contentKey, homeRoute);
   return {
-    // The same chain PageRenderer uses for pageTitle/pageDescription.
+    // The same chain PageRenderer uses for pageTitle/pageDescription, led by
+    // the default locale's copy: the exported root document is English.
     title: content.title || homeRoute.title || content.h1,
     description: (content.description || homeRoute.description || content.heroText || content.h1).slice(0, 300),
     robots: isPreviewDeployment()

@@ -1,290 +1,287 @@
 {
-  "title": "LinkedIn 个人主页优化指南：头像、标题行、About、经历逐项怎么写 | Linkedin 优化",
-  "description": "LinkedIn 个人主页优化完整指南：逐项讲清头像与横幅、专业标题、About 个人简介、经历与技能怎么写，让招聘方按职位关键词、技能词和所在地搜得到你；改完用站内免费评分工具逐项打分自查档案完整度，求职季照清单翻新即可。",
-  "h1": "LinkedIn 个人主页优化指南：头像、标题行、About 与经历逐项怎么写",
-  "lastUpdated": "2026-12-13",
-  "heroText": "把个人主页翻新当作一张可照做的清单：头像与横幅、标题行、About 个人简介、经历与技能，按顺序逐项过一遍。改完回到首页，用免费评分工具逐项打分，先补低分项。",
-  "ctas": [
-    {
-      "label": "粘贴档案，免费逐项评分",
-      "href": "/",
-      "primary": true
-    }
-  ],
-  "sections": [
-    {
-      "id": "checklist",
-      "title": "完整清单：按这个顺序逐项过",
-      "body": "个人主页优化不需要灵感，需要的是一张按检查顺序排好的清单。下面每一项在后文都有对应的写法说明，照着从上往下走即可：",
-      "items": [
-        {
-          "title": "1. 头像与横幅",
-          "body": "头像清晰、正脸、背景干净；横幅用一张能说明你职业方向或所在行业的图。这两项决定别人点开档案后的第一印象，也是完整度的基本分。"
-        },
-        {
-          "title": "2. 标题行（专业标题）",
-          "body": "不要只写职位名。把「做什么 + 给谁 + 核心专长」放进这一行，让搜索职位关键词的人能命中你。写法见下文示例。"
-        },
-        {
-          "title": "3. About 个人简介",
-          "body": "开头两三行讲清你是谁、能解决什么问题；中段展开关键技能与代表经历；结尾给一个联系或行动指引。核心关键词在这里自然出现，不是堆砌。"
-        },
-        {
-          "title": "4. 经历与技能",
-          "body": "每段经历按「职责 + 结果」写，动词开头、结果带具体内容；技能按与目标岗位的相关度排序，精选而非罗列。"
-        },
-        {
-          "title": "5. 回站自查",
-          "body": "全部改完后，把档案文本粘贴到首页的免费评分工具，逐项打分，按得分卡优先改低分项。"
+  "en": {
+    "title": "LinkedIn profile optimization guide: how to write your photo, headline, About, and experience, item by item | LinkedIn Optimizer",
+    "description": "The complete LinkedIn profile optimization guide: item by item, how to write your photo and banner, headline, About summary, and experience and skills so recruiters can find you by job keywords, skill terms, and location; then re-score your profile with the site's free scoring tool and work through the checklist during hiring season.",
+    "h1": "LinkedIn profile optimization guide: how to write your photo, headline, About, and experience, item by item",
+    "lastUpdated": "2026-12-13",
+    "heroText": "Treat your profile revamp as a checklist you can follow: photo and banner, headline, About summary, experience and skills — work through them in order. When you're done, come back to the home page and score your profile item by item with the free tool, fixing the low scorers first.",
+    "ctas": [
+      { "label": "Paste your profile for a free item-by-item score", "href": "/", "primary": true }
+    ],
+    "sections": [
+      {
+        "id": "checklist",
+        "title": "The full checklist: work through it in this order",
+        "body": "Profile optimization doesn't take inspiration — it takes a checklist ordered the way you should check it. Each item below has its how-to later in the guide; just work top to bottom:",
+        "items": [
+          { "title": "1. Photo and banner", "body": "A sharp, front-facing photo with a clean background; a banner that signals your profession or industry. These two set the first impression when someone opens your profile and are the baseline completeness points." },
+          { "title": "2. Headline", "body": "Don't write only a job title. Put “what you do + for whom + your core expertise” into this line so people searching job keywords can hit you. See the rewrite examples below." },
+          { "title": "3. About (summary)", "body": "Open with two or three lines on who you are and what problem you solve; expand your key skills and signature experience in the middle; close with a contact or call to action. Core keywords appear naturally here — not stacked." },
+          { "title": "4. Experience and skills", "body": "Write each role as “responsibility + result”, starting with a verb and ending with a concrete outcome; order skills by relevance to the target role and curate rather than list." },
+          { "title": "5. Re-score on the site", "body": "After all edits, paste your profile text into the free scoring tool on the home page, review the item-by-item scores, and prioritize the low ones." }
+        ]
+      },
+      {
+        "id": "why-seo",
+        "title": "The principle: LinkedIn itself is a search engine",
+        "body": "LinkedIn SEO means this: whether your profile turns up in on-platform search depends on whether your text contains the words other people search for. When recruiters search, they type job titles and skills — if those words live only in your head and never made it into your profile fields, the search engine has no reason to rank you. So the core move of optimization is a single one: put the target role's core keywords into your headline and About, and build the remaining fields around them. It also explains why swapping a photo or tweaking the layout moves the needle so little: search matches text."
+      },
+      {
+        "id": "search-behavior",
+        "title": "How recruiters search: three query types, three fields",
+        "body": "Broken down, recruiter search behavior is mostly three query types, each mapped to a specific profile field. Here is the alignment:",
+        "items": [
+          { "title": "Job keyword queries", "body": "Like searching “product manager” or “supply chain manager”. Field: the job titles in your headline and experience. How to write it: put the market's common name for the target role in your headline rather than your company's internal title — people searching for you don't know your internal leveling." },
+          { "title": "Skill keyword queries", "body": "Like searching “SaaS marketing” or “SQL”. Fields: the skills list and About. The skills list is a structured field and carries direct weight; repeat the core skill terms naturally in About sentences as a complementary signal." },
+          { "title": "Location queries", "body": "Like searching “Shanghai + operations”. Field: your profile's location setting. This is pure settings, not copy: set the location to the city where you are actually job-hunting or taking clients — don't leave it blank or write only “Remote”." }
+        ]
+      },
+      {
+        "id": "self-check",
+        "title": "Profile completeness self-check: find the gaps and fill them",
+        "body": "Beyond keywords, completeness itself shapes the judgment people make once they open your profile. Check for these gaps:",
+        "items": [
+          { "title": "Photo and banner", "body": "Missing or blurry photo, or an empty banner: fix these first. Use a clear, front-facing photo and pick a banner related to your professional direction — it doesn't need to be a design masterpiece." },
+          { "title": "Headline", "body": "If your headline is only a job title or a placeholder like “open to work”, rewrite it with the example below: job keywords + area of expertise." },
+          { "title": "Skills field", "body": "If your skills cover less than the target role needs, add the directly relevant terms one by one and push the most relevant to the top." },
+          { "title": "Experience field", "body": "If experience entries have only a company and dates with no description, add two or three sentences of “responsibility + result” each, with that role's skill terms appearing in the description." },
+          { "title": "Location and industry settings", "body": "If location or industry is blank, fill in real values. Both participate in location and industry filters — fields that simply can't be found if left empty." }
+        ]
+      },
+      {
+        "id": "free-score",
+        "title": "Free self-check: the scorecard tells you what to fix first",
+        "body": "After editing item by item, how do you know it's enough? Go back to the home page, paste your headline, About, and other profile text into the free scoring tool, and it scores each item — no sign-up, computed on your device. When you get the scorecard, don't start over from the top: prioritize the lowest-scoring items, because those are what's dragging you down now. Revise, re-score, and repeat until the key items are no longer low.",
+        "items": [
+          { "title": "Go to the home page and start scoring", "body": "Paste your profile text for a free item-by-item score, then fix the low scorers first off the scorecard." }
+        ]
+      },
+      {
+        "id": "before-after",
+        "title": "Before/after: how headline and About writing actually work",
+        "body": "The two comparisons below demonstrate only the writing mechanics — what information moves from where to where. They involve no in-platform reach or view results. Swap the industry and words for your own.",
+        "items": [
+          { "title": "Headline: before", "body": "“Manager @ ABC Company” — just an internal title and a company name; someone searching “supply chain” or “procurement” will never match this line." },
+          { "title": "Headline: after", "body": "“Supply Chain Manager | Procurement & Supplier Management | Helping manufacturers shorten delivery cycles” — the mechanics are three parts: the common job title (searchable) + two core expertise terms (skill match) + who you serve and the value (makes people click)." },
+          { "title": "About: before", "body": "“Passionate about my work, responsible, hoping to find a better opportunity.” — all adjectives, not a single searchable word, and no statement of what you can do." },
+          { "title": "About: after", "body": "“Eight years in supply chain management, specializing in procurement negotiation and building supplier systems (keywords appear naturally inside the sentences). At my last company I took delivery cycles from X to Y (experience with results). If you're looking for someone who can run a supply chain end to end, message me (call to action).” — the mechanics are opening positioning + mid-section evidence + closing action, with keywords embedded in statements rather than piled into a list." }
+        ]
+      },
+      {
+        "id": "post-scorer",
+        "title": "Post mode scorer (pre-set — just paste)",
+        "body": "LinkedIn post optimization and profile optimization share one scorer, but they check different things — which is why the tool embedded below is pre-set to post mode: of the eight dimensions, post hooks and AI tone carry the most weight. Paste the full post into the input, press “Start free scoring”, and the scorecard lists each issue with a before → after comparison you can copy straight over; the computation happens in your browser, no sign-up, no usage limit."
+      },
+      {
+        "id": "hook-writing",
+        "title": "The first-line hook: how to stop the scroll",
+        "body": "In the feed, the first line decides the expand rate. The tool checks the first line against three hard rules: no greeting openers, no “sharing / let's talk” announcements, and the first line stays within one sentence. Write to these three and the hook passes the bar:",
+        "items": [
+          { "title": "Lead with a concrete fact or number", "body": "“6 months, $0 budget, 40 client leads —” gives people a reason to pause that “today I want to share a few thoughts” doesn't; keep exactly one hook in the first line and don't stuff the conclusion in too." },
+          { "title": "Break the line to hold suspense", "body": "Write half the first line, then break; the rest goes in the second paragraph. When the feed folds your post, the visible half-sentence has to make someone click “see more”." },
+          { "title": "Conclusion first, counterintuitive preferred", "body": "“Three years from accountant to data analyst — the 3 traps I hit:” gives the conclusion before the story; the more counterintuitive, the more people stop. For posting format and editor behavior, defer to [LinkedIn Help's publishing notes](https://www.linkedin.com/help/linkedin/topic/a150004)." }
+        ]
+      },
+      {
+        "id": "de-ai",
+        "title": "Removing the AI tone: clichés, parallels, and template voice, one by one",
+        "body": "The most overlooked part of LinkedIn post optimization is the machine smell: readers instinctively skip clichés. The tool checks three categories — word lists, parallelism, and sentence patterns:",
+        "items": [
+          { "title": "Swap every cliché for something specific", "body": "Words like “empower”, “leverage”, and “deep dive” deduct straight off the word list; replace each with a fact, a number, or an example." },
+          { "title": "Split parallel stacks into short sentences", "body": "Four or more stacked “X, Y, Z” phrases is classic AI parallelism; break it into short sentences, each carrying a number or an example." },
+          { "title": "Cut the template voice and state the conclusion", "body": "Delete openers like “not only… but also…” and “as X continues to develop”; state the conclusion first, then give one verifiable proof." }
+        ]
+      },
+      {
+        "id": "post-before-after",
+        "title": "Before/after rewrite examples",
+        "body": "The comparison below only demonstrates the method: which sentence's information moves to which sentence. Swap in your own industry and numbers.",
+        "items": [
+          { "title": "Post opening: before", "body": "“Hi everyone, today I'd like to share some reflections and thoughts from my recent work…” — greeting plus announcement, and the first line gives no reason to expand." },
+          { "title": "Post opening: after", "body": "“Rejected 11 times, I rewrote my résumé into these 3 lines —” — a concrete number first and the conclusion up front; the story starts on line two." },
+          { "title": "Middle section: before", "body": "“We not only improved efficiency, but also strengthened collaboration and drove business growth.” — template voice plus parallelism, without a single verifiable fact." },
+          { "title": "Middle section: after", "body": "“Weekly report time went from 3 hours to 40 minutes, and all it took was one table: who, which day, delivering what.” — a conclusion plus one piece of proof, with a verifiable number." }
+        ]
+      },
+      {
+        "id": "hook-ai-rules",
+        "title": "Hooks and AI tone, 12 points each: the item-by-item rules",
+        "body": "In LinkedIn post optimization, the hook and AI-tone dimensions are worth 12 points each, and their deductions match the home page scoring table exactly. Here are the rules item by item — check your draft against them as you revise:",
+        "table": {
+          "caption": "Post hook and AI-tone deduction rules (12 points each)",
+          "columns": ["Check", "How it's judged", "Deduction"],
+          "rows": [
+            { "cells": ["Greeting opener", "The first line opens with “hi everyone / hey / hi there / folks” and the like", "-5"] },
+            { "cells": ["Announcement opener", "The first line opens with “let me share / today let's talk / a lot of people lately” and the like", "-4"] },
+            { "cells": ["First line too long", "The first line exceeds roughly 42 visible characters and will be folded in the feed", "-3"] },
+            { "cells": ["Cliché words", "A cliché on the word list (“empower”, “leverage”, etc.) — one deduction per word", "-2 / word"] },
+            { "cells": ["AI parallelism", "Four or more consecutive stacked “X, Y, Z” phrases", "-2"] },
+            { "cells": ["Template sentence patterns", "Template sentences like “not only… but also…” or “as X continues to develop”", "-2"] }
+          ],
+          "lastCheckedAt": "2026-12-13"
         }
-      ]
-    },
-    {
-      "id": "why-seo",
-      "title": "原理：LinkedIn 站内就是一个搜索引擎",
-      "body": "LinkedIn SEO 指的是：档案能否被站内搜索找到，取决于你的文本里有没有别人会搜的词。招聘方找人时输入的是职位词和技能词，如果这些词只出现在你的脑子里、没写进档案字段，搜索引擎就没有理由把你排在结果里。所以优化的核心动作只有一个——把目标岗位的核心关键词放进标题行与 About，其余字段围绕它们展开。这也解释了为什么只换头像、只调排版效果有限：搜索匹配的是文字。"
-    },
-    {
-      "id": "search-behavior",
-      "title": "招聘方怎么搜：三类查询对应三个字段",
-      "body": "拆开看，招聘方的搜索行为主要是三类查询，每一类都对应档案里的具体字段。对齐方式如下：",
-      "items": [
-        {
-          "title": "职位关键词查询",
-          "body": "比如搜「产品经理」「Supply Chain Manager」。对应字段：标题行和经历里的职位名称。写法是把目标岗位的通用叫法写进标题行，不要只用公司内部的职级叫法——外部搜你的人不知道你公司内部的头衔体系。"
-        },
-        {
-          "title": "技能词查询",
-          "body": "比如搜「SaaS 营销」「SQL」。对应字段：技能列表和 About。技能列表是结构化字段，权重直接；About 里再以自然语句重复核心技能词，形成补充信号。"
-        },
-        {
-          "title": "所在地查询",
-          "body": "比如搜「上海 + 运营」。对应字段：档案的所在地设置。这是纯设置项，不是文案：把所在地字段改成你真实求职或接单的城市，不要空着或只写「远程」。"
-        }
-      ]
-    },
-    {
-      "id": "self-check",
-      "title": "档案完整度逐项自查：缺什么补什么",
-      "body": "关键词之外，档案完整度本身也影响别人点进来之后的判断。对照下面几项检查缺项：",
-      "items": [
-        {
-          "title": "头像与封面",
-          "body": "缺头像或头像模糊、横幅空着的，先补这两项。头像用清晰的正面照，横幅选一张与职业方向相关的图即可，不必设计感很强。"
-        },
-        {
-          "title": "标题行",
-          "body": "如果标题行只有职位名或「求职中」这类占位词，按后文的改写示例重写：职位关键词 + 专长方向。"
-        },
-        {
-          "title": "技能字段",
-          "body": "技能少于目标岗位所需覆盖面的，逐条补齐与岗位直接相关的技能词，并把最相关的排到前面。"
-        },
-        {
-          "title": "经历字段",
-          "body": "经历只有公司名和起止时间、没有描述的，每段补上「职责 + 结果」两三句；描述里出现该段经历对应的技能词。"
-        },
-        {
-          "title": "所在地与行业设置",
-          "body": "所在地、行业这两个设置字段空着的，补成真实值。它们参与所在地和行业筛选，属于不写就搜不到的部分。"
-        }
-      ]
-    },
-    {
-      "id": "free-score",
-      "title": "免费自查：评分卡告诉你先改哪",
-      "body": "逐项改完之后，怎么知道改得够不够？回到首页，把你的标题行、About 等档案文本粘贴进免费评分工具，它会逐项打分，无需注册，分数在你的设备上算完。拿到得分卡后不要从头再改一遍——优先处理得分最低的项，那是当前最拖后腿的部分。改一版、评一次，直到关键项都不再是低分。",
-      "items": [
-        {
-          "title": "去首页开始评分",
-          "body": "粘贴档案文本，免费逐项打分，按得分卡优先改低分项。"
-        }
-      ]
-    },
-    {
-      "id": "before-after",
-      "title": "改写前后对照：标题行与 About 的写法机制",
-      "body": "下面两组对照只说明写法机制——什么信息从哪里挪到哪里，不涉及任何平台内的曝光或浏览结果。示例中的行业与词替换成你自己的即可。",
-      "items": [
-        {
-          "title": "标题行：改前",
-          "body": "「经理 @ ABC 公司」——只有内部头衔和公司名，搜「供应链」「采购」的人命中不了这一行。"
-        },
-        {
-          "title": "标题行：改后",
-          "body": "「供应链经理 | 采购与供应商管理 | 帮制造企业优化交付周期」——机制是三段式：通用职位叫法（搜索能命中）+ 两个核心专长词（技能匹配）+ 服务对象与价值（让人愿意点）。"
-        },
-        {
-          "title": "About：改前",
-          "body": "「热爱工作，认真负责，希望找到更好的机会。」——全是形容词，没有一个可被搜索的词，也没有说明你能做什么。"
-        },
-        {
-          "title": "About：改后",
-          "body": "「八年供应链管理经验，擅长采购谈判与供应商体系搭建（关键词自然出现在句子里）。曾在××负责××，把交付周期从×缩短到×（经历带结果）。如果你在找能独立管住一条供应链的人，欢迎私信我（行动指引）。」——机制是开头定位 + 中段证据 + 结尾行动，关键词嵌在陈述里而不是列表里堆砌。"
-        }
-      ]
-    },
-    {
-      "id": "post-scorer",
-      "title": "帖子模式评分器（已预设，直接粘帖）",
-      "body": "LinkedIn 帖子优化和档案优化共用一套评分器，但检查重点不同——所以下面嵌入的本站工具已预设为帖子模式：八维评分里，帖子钩子和去 AI 味两项权重最高。把帖子全文粘进输入框，点「开始免费评分」，得分卡逐条给出问题与「改前 → 改后」对照，对照可以直接复制替换；计算在你的浏览器里完成，不用注册，也没有次数限制。"
-    },
-    {
-      "id": "hook-writing",
-      "title": "第一行钩子：让人停下滑屏的写法",
-      "body": "信息流里决定展开率的是第一行。工具按三条硬规则检查首行：不以寒暄开头、不以「分享 / 聊聊」式宣告开头、首行压在一句话以内。照这三条写，钩子就过了及格线：",
-      "items": [
-        {
-          "title": "具体事实或数字打头",
-          "body": "「6 个月，0 预算，40 条客户线索——」比「今天想分享一点心得」多一个停顿的理由；第一行只留一个钩子，别把结论也塞进去。"
-        },
-        {
-          "title": "断句留悬念",
-          "body": "首行写一半就换行，剩下的放第二段；被信息流折叠时，露出的那半句要能让人点「展开」。"
-        },
-        {
-          "title": "结论前置，反常识优先",
-          "body": "「三年从会计转行数据分析师，我踩过的 3 个坑：」先给结论再讲经过；越反直觉，停下滑屏的人越多。帖子的发布格式与编辑器行为，以[领英帮助中心的发布说明](https://www.linkedin.com/help/linkedin/topic/a150004)为准。"
-        }
-      ]
-    },
-    {
-      "id": "de-ai",
-      "title": "去 AI 味：套话、排比与模板腔逐条改",
-      "body": "LinkedIn 帖子优化里最容易被忽略的是机器味：读者对套话的跳读是本能的，工具按词表、排比、句式三类逐条查：",
-      "items": [
-        {
-          "title": "套话逐个换具体",
-          "body": "「赋能」「助力」「深耕」这类词命中词表就直接扣分；换成事实、数字或例子，一句一个。"
-        },
-        {
-          "title": "排比拆成短句",
-          "body": "四段以上「××、××、××」式并列是典型 AI 排比；拆成短句，每句带一个数字或例子。"
-        },
-        {
-          "title": "模板腔直接说结论",
-          "body": "「不仅…更…」「随着…的发展」这类开头删掉，先给结论，再给一个可验证的佐证。"
-        }
-      ]
-    },
-    {
-      "id": "post-before-after",
-      "title": "改写前后对照示例",
-      "body": "下面一组对照只演示改法：什么信息从哪一句挪到哪一句。行业和数字换成你自己的即可。",
-      "items": [
-        {
-          "title": "帖子开头：改前",
-          "body": "「大家好，今天想和大家分享一下我最近在工作里的一些感悟和思考……」——寒暄加宣告，第一行没有让人展开的理由。"
-        },
-        {
-          "title": "帖子开头：改后",
-          "body": "「被拒 11 次之后，我把简历改成了这 3 行——」——具体数字打头、结论前置，第二行才开始讲经过。"
-        },
-        {
-          "title": "中段：改前",
-          "body": "「我们不仅提升了效率，更增强了团队协作，还推动了业务增长。」——模板腔加排比，没有一个可验证的事实。"
-        },
-        {
-          "title": "中段：改后",
-          "body": "「周报时间从 3 小时压到 40 分钟，用的就是一张表：谁、哪天、交付什么。」——结论加一个佐证，数字可验证。"
-        }
-      ]
-    },
-    {
-      "id": "hook-ai-rules",
-      "title": "钩子与去 AI 味各 12 分：逐项规则",
-      "body": "LinkedIn 帖子优化里，钩子与去 AI 味两个维度各占 12 分，扣分项与首页评分表完全一致。逐项规则如下，改的时候可以对着表自检：",
-      "table": {
-        "caption": "帖子钩子与去 AI 味扣分规则（各 12 分）",
-        "columns": [
-          "检查项",
-          "怎么判",
-          "扣分"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "寒暄开头",
-              "首行以「大家好 / 哈喽 / Hi / 各位」等开头",
-              "-5"
-            ]
-          },
-          {
-            "cells": [
-              "宣告式开头",
-              "首行以「分享一个 / 今天聊聊 / 最近很多」等开头",
-              "-4"
-            ]
-          },
-          {
-            "cells": [
-              "首行过长",
-              "首行超过约 42 个可见字符，信息流里会被折叠",
-              "-3"
-            ]
-          },
-          {
-            "cells": [
-              "套话词",
-              "命中词表里的套话（「赋能」「助力」等），每词一扣",
-              "-2 / 词"
-            ]
-          },
-          {
-            "cells": [
-              "AI 排比",
-              "连续四段以上「××、××、××」式并列",
-              "-2"
-            ]
-          },
-          {
-            "cells": [
-              "模板腔句式",
-              "「不仅…更…」「随着…的发展」等模板句",
-              "-2"
-            ]
-          }
-        ],
-        "lastCheckedAt": "2026-12-13"
+      },
+      {
+        "id": "three-questions",
+        "title": "Three questions to ask before posting",
+        "body": "Before you finalize, ask yourself three questions; post only when all three have answers:",
+        "items": [
+          { "title": "Is the first line worth stopping for?", "body": "Read the first line on its own: if it has no number, fact, or suspense, go back to the scorer above and rewrite it." },
+          { "title": "Which sentence smells most like a machine?", "body": "Read the whole post; the first sentence that breaks the spell gets replaced using the comparison above, then keep reading." },
+          { "title": "Did the keywords make it in?", "body": "Industry and skill terms in a post also participate in LinkedIn SEO's on-platform matching; write the words your target readers search for naturally into the body once — don't stack them." }
+        ]
+      },
+      {
+        "id": "recheck-or-profile",
+        "title": "Re-score the post, or move on to profile optimization",
+        "body": "Don't judge a revision by feel: paste the new draft back into the post-mode scorer above and run it again; once hooks and AI tone stop losing points, it's ready to post. If the target is a company account, switch the optimization target to “Company page” — that's the same eight-dimension scoring LinkedIn company page optimization uses (how company pages attach posts is covered in [LinkedIn Help's notes](https://www.linkedin.com/help/linkedin/answer/a579072)); for a personal profile, return to the [full checklist](#checklist) at the top of this page and work through it in order, then score profile completeness with the home page tool. Posts and profiles feed each other: the profile is where people land after opening a post, and a post is the amplifier after a profile is found — optimize both and LinkedIn SEO's on-platform matching is complete."
       }
-    },
-    {
-      "id": "three-questions",
-      "title": "发帖前常问的三件事",
-      "body": "定稿前问自己三句，都答得上来再发：",
-      "items": [
-        {
-          "title": "第一行值不值得停？",
-          "body": "把首行单独读一遍：没有数字、事实或悬念，就回到上面的评分器重写第一行。"
-        },
-        {
-          "title": "哪一句机器味最重？",
-          "body": "通读一遍，最先让你出戏的那句，按对照里的改法换掉，再往下读。"
-        },
-        {
-          "title": "关键词进了吗？",
-          "body": "帖子里的行业词和技能词也参与 LinkedIn SEO 的站内匹配；目标读者会搜的词，自然写进正文一次即可，不要堆。"
+    ],
+    "faq": [
+      {
+        "question": "Is there a character limit on the headline? How do I write right up to it?",
+        "answer": "Yes — the headline editor shows the remaining characters as you type; treat that as the limit. The priority for writing it: the common job title must occupy the very front, expertise terms come next, and the who-you-serve-and-what-value sentence goes last, in the truncatable position — even if display folds it, the searchable part stays intact."
+      },
+      {
+        "question": "How do I place keywords in About without sounding forced?",
+        "answer": "Treat keywords as sentence ingredients, not tags: for each sentence, first decide what fact it states, then see whether the target keyword can naturally be its subject, object, or modifier. “I specialize in SaaS marketing” is a natural statement; “SaaS marketing SaaS growth digital marketing expert” is a pile. A term appearing two or three times in different sentence shapes is enough — more repetition adds no extra matching and just reads like it was written for a machine."
+      },
+      {
+        "question": "After I edit, how long until my profile is re-indexed?",
+        "answer": "Mechanically, once you save your changes, the on-platform index updates your profile in a subsequent crawl cycle controlled by the platform — there is no fixed timeframe anyone can promise. What you can do is confirm the change is genuinely saved and publicly visible, then wait for the index — which is why it pays to get the text right with the scoring tool first, instead of making many small edits and waiting many times."
+      }
+    ]
+  },
+  "zh": {
+    "title": "LinkedIn 个人主页优化指南：头像、标题行、About、经历逐项怎么写 | Linkedin 优化",
+    "description": "LinkedIn 个人主页优化完整指南：逐项讲清头像与横幅、专业标题、About 个人简介、经历与技能怎么写，让招聘方按职位关键词、技能词和所在地搜得到你；改完用站内免费评分工具逐项打分自查档案完整度，求职季照清单翻新即可。",
+    "h1": "LinkedIn 个人主页优化指南：头像、标题行、About 与经历逐项怎么写",
+    "lastUpdated": "2026-12-13",
+    "heroText": "把个人主页翻新当作一张可照做的清单：头像与横幅、标题行、About 个人简介、经历与技能，按顺序逐项过一遍。改完回到首页，用免费评分工具逐项打分，先补低分项。",
+    "ctas": [
+      { "label": "粘贴档案，免费逐项评分", "href": "/", "primary": true }
+    ],
+    "sections": [
+      {
+        "id": "checklist",
+        "title": "完整清单：按这个顺序逐项过",
+        "body": "个人主页优化不需要灵感，需要的是一张按检查顺序排好的清单。下面每一项在后文都有对应的写法说明，照着从上往下走即可：",
+        "items": [
+          { "title": "1. 头像与横幅", "body": "头像清晰、正脸、背景干净；横幅用一张能说明你职业方向或所在行业的图。这两项决定别人点开档案后的第一印象，也是完整度的基本分。" },
+          { "title": "2. 标题行（专业标题）", "body": "不要只写职位名。把「做什么 + 给谁 + 核心专长」放进这一行，让搜索职位关键词的人能命中你。写法见下文示例。" },
+          { "title": "3. About 个人简介", "body": "开头两三行讲清你是谁、能解决什么问题；中段展开关键技能与代表经历；结尾给一个联系或行动指引。核心关键词在这里自然出现，不是堆砌。" },
+          { "title": "4. 经历与技能", "body": "每段经历按「职责 + 结果」写，动词开头、结果带具体内容；技能按与目标岗位的相关度排序，精选而非罗列。" },
+          { "title": "5. 回站自查", "body": "全部改完后，把档案文本粘贴到首页的免费评分工具，逐项打分，按得分卡优先改低分项。" }
+        ]
+      },
+      { "id": "why-seo", "title": "原理：LinkedIn 站内就是一个搜索引擎", "body": "LinkedIn SEO 指的是：档案能否被站内搜索找到，取决于你的文本里有没有别人会搜的词。招聘方找人时输入的是职位词和技能词，如果这些词只出现在你的脑子里、没写进档案字段，搜索引擎就没有理由把你排在结果里。所以优化的核心动作只有一个——把目标岗位的核心关键词放进标题行与 About，其余字段围绕它们展开。这也解释了为什么只换头像、只调排版效果有限：搜索匹配的是文字。" },
+      {
+        "id": "search-behavior",
+        "title": "招聘方怎么搜：三类查询对应三个字段",
+        "body": "拆开看，招聘方的搜索行为主要是三类查询，每一类都对应档案里的具体字段。对齐方式如下：",
+        "items": [
+          { "title": "职位关键词查询", "body": "比如搜「产品经理」「Supply Chain Manager」。对应字段：标题行和经历里的职位名称。写法是把目标岗位的通用叫法写进标题行，不要只用公司内部的职级叫法——外部搜你的人不知道你公司内部的头衔体系。" },
+          { "title": "技能词查询", "body": "比如搜「SaaS 营销」「SQL」。对应字段：技能列表和 About。技能列表是结构化字段，权重直接；About 里再以自然语句重复核心技能词，形成补充信号。" },
+          { "title": "所在地查询", "body": "比如搜「上海 + 运营」。对应字段：档案的所在地设置。这是纯设置项，不是文案：把所在地字段改成你真实求职或接单的城市，不要空着或只写「远程」。" }
+        ]
+      },
+      {
+        "id": "self-check",
+        "title": "档案完整度逐项自查：缺什么补什么",
+        "body": "关键词之外，档案完整度本身也影响别人点进来之后的判断。对照下面几项检查缺项：",
+        "items": [
+          { "title": "头像与封面", "body": "缺头像或头像模糊、横幅空着的，先补这两项。头像用清晰的正面照，横幅选一张与职业方向相关的图即可，不必设计感很强。" },
+          { "title": "标题行", "body": "如果标题行只有职位名或「求职中」这类占位词，按后文的改写示例重写：职位关键词 + 专长方向。" },
+          { "title": "技能字段", "body": "技能少于目标岗位所需覆盖面的，逐条补齐与岗位直接相关的技能词，并把最相关的排到前面。" },
+          { "title": "经历字段", "body": "经历只有公司名和起止时间、没有描述的，每段补上「职责 + 结果」两三句；描述里出现该段经历对应的技能词。" },
+          { "title": "所在地与行业设置", "body": "所在地、行业这两个设置字段空着的，补成真实值。它们参与所在地和行业筛选，属于不写就搜不到的部分。" }
+        ]
+      },
+      {
+        "id": "free-score",
+        "title": "免费自查：评分卡告诉你先改哪",
+        "body": "逐项改完之后，怎么知道改得够不够？回到首页，把你的标题行、About 等档案文本粘贴进免费评分工具，它会逐项打分，无需注册，分数在你的设备上算完。拿到得分卡后不要从头再改一遍——优先处理得分最低的项，那是当前最拖后腿的部分。改一版、评一次，直到关键项都不再是低分。",
+        "items": [
+          { "title": "去首页开始评分", "body": "粘贴档案文本，免费逐项打分，按得分卡优先改低分项。" }
+        ]
+      },
+      {
+        "id": "before-after",
+        "title": "改写前后对照：标题行与 About 的写法机制",
+        "body": "下面两组对照只说明写法机制——什么信息从哪里挪到哪里，不涉及任何平台内的曝光或浏览结果。示例中的行业与词替换成你自己的即可。",
+        "items": [
+          { "title": "标题行：改前", "body": "「经理 @ ABC 公司」——只有内部头衔和公司名，搜「供应链」「采购」的人命中不了这一行。" },
+          { "title": "标题行：改后", "body": "「供应链经理 | 采购与供应商管理 | 帮制造企业优化交付周期」——机制是三段式：通用职位叫法（搜索能命中）+ 两个核心专长词（技能匹配）+ 服务对象与价值（让人愿意点）。" },
+          { "title": "About：改前", "body": "「热爱工作，认真负责，希望找到更好的机会。」——全是形容词，没有一个可被搜索的词，也没有说明你能做什么。" },
+          { "title": "About：改后", "body": "「八年供应链管理经验，擅长采购谈判与供应商体系搭建（关键词自然出现在句子里）。曾在××负责××，把交付周期从×缩短到×（经历带结果）。如果你在找能独立管住一条供应链的人，欢迎私信我（行动指引）。」——机制是开头定位 + 中段证据 + 结尾行动，关键词嵌在陈述里而不是列表里堆砌。" }
+        ]
+      },
+      { "id": "post-scorer", "title": "帖子模式评分器（已预设，直接粘帖）", "body": "LinkedIn 帖子优化和档案优化共用一套评分器，但检查重点不同——所以下面嵌入的本站工具已预设为帖子模式：八维评分里，帖子钩子和去 AI 味两项权重最高。把帖子全文粘进输入框，点「开始免费评分」，得分卡逐条给出问题与「改前 → 改后」对照，对照可以直接复制替换；计算在你的浏览器里完成，不用注册，也没有次数限制。" },
+      {
+        "id": "hook-writing",
+        "title": "第一行钩子：让人停下滑屏的写法",
+        "body": "信息流里决定展开率的是第一行。工具按三条硬规则检查首行：不以寒暄开头、不以「分享 / 聊聊」式宣告开头、首行压在一句话以内。照这三条写，钩子就过了及格线：",
+        "items": [
+          { "title": "具体事实或数字打头", "body": "「6 个月，0 预算，40 条客户线索——」比「今天想分享一点心得」多一个停顿的理由；第一行只留一个钩子，别把结论也塞进去。" },
+          { "title": "断句留悬念", "body": "首行写一半就换行，剩下的放第二段；被信息流折叠时，露出的那半句要能让人点「展开」。" },
+          { "title": "结论前置，反常识优先", "body": "「三年从会计转行数据分析师，我踩过的 3 个坑：」先给结论再讲经过；越反直觉，停下滑屏的人越多。帖子的发布格式与编辑器行为，以[领英帮助中心的发布说明](https://www.linkedin.com/help/linkedin/topic/a150004)为准。" }
+        ]
+      },
+      {
+        "id": "de-ai",
+        "title": "去 AI 味：套话、排比与模板腔逐条改",
+        "body": "LinkedIn 帖子优化里最容易被忽略的是机器味：读者对套话的跳读是本能的，工具按词表、排比、句式三类逐条查：",
+        "items": [
+          { "title": "套话逐个换具体", "body": "「赋能」「助力」「深耕」这类词命中词表就直接扣分；换成事实、数字或例子，一句一个。" },
+          { "title": "排比拆成短句", "body": "四段以上「××、××、××」式并列是典型 AI 排比；拆成短句，每句带一个数字或例子。" },
+          { "title": "模板腔直接说结论", "body": "「不仅…更…」「随着…的发展」这类开头删掉，先给结论，再给一个可验证的佐证。" }
+        ]
+      },
+      {
+        "id": "post-before-after",
+        "title": "改写前后对照示例",
+        "body": "下面一组对照只演示改法：什么信息从哪一句挪到哪一句。行业和数字换成你自己的即可。",
+        "items": [
+          { "title": "帖子开头：改前", "body": "「大家好，今天想和大家分享一下我最近在工作里的一些感悟和思考……」——寒暄加宣告，第一行没有让人展开的理由。" },
+          { "title": "帖子开头：改后", "body": "「被拒 11 次之后，我把简历改成了这 3 行——」——具体数字打头、结论前置，第二行才开始讲经过。" },
+          { "title": "中段：改前", "body": "「我们不仅提升了效率，更增强了团队协作，还推动了业务增长。」——模板腔加排比，没有一个可验证的事实。" },
+          { "title": "中段：改后", "body": "「周报时间从 3 小时压到 40 分钟，用的就是一张表：谁、哪天、交付什么。」——结论加一个佐证，数字可验证。" }
+        ]
+      },
+      {
+        "id": "hook-ai-rules",
+        "title": "钩子与去 AI 味各 12 分：逐项规则",
+        "body": "LinkedIn 帖子优化里，钩子与去 AI 味两个维度各占 12 分，扣分项与首页评分表完全一致。逐项规则如下，改的时候可以对着表自检：",
+        "table": {
+          "caption": "帖子钩子与去 AI 味扣分规则（各 12 分）",
+          "columns": ["检查项", "怎么判", "扣分"],
+          "rows": [
+            { "cells": ["寒暄开头", "首行以「大家好 / 哈喽 / Hi / 各位」等开头", "-5"] },
+            { "cells": ["宣告式开头", "首行以「分享一个 / 今天聊聊 / 最近很多」等开头", "-4"] },
+            { "cells": ["首行过长", "首行超过约 42 个可见字符，信息流里会被折叠", "-3"] },
+            { "cells": ["套话词", "命中词表里的套话（「赋能」「助力」等），每词一扣", "-2 / 词"] },
+            { "cells": ["AI 排比", "连续四段以上「××、××、××」式并列", "-2"] },
+            { "cells": ["模板腔句式", "「不仅…更…」「随着…的发展」等模板句", "-2"] }
+          ],
+          "lastCheckedAt": "2026-12-13"
         }
-      ]
-    },
-    {
-      "id": "recheck-or-profile",
-      "title": "改完回工具复评，或转去个人主页优化",
-      "body": "改完不必凭感觉判断：把新稿粘回上面的帖子模式评分器再评一次，钩子和去 AI 味不再被扣分就可以发。要处理的是公司账号时，把优化对象切到「公司主页」，那正是 LinkedIn 公司主页优化用的同一套八维评分（公司主页的发帖与关联方式见[领英帮助中心的说明](https://www.linkedin.com/help/linkedin/answer/a579072)）；做的是个人档案，则回到本页开头的[完整清单](#checklist)按顺序翻新，改完用首页工具评档案完整度。帖子与档案互相引流：档案是别人点进帖子后的落点，帖子是档案被搜到后的放大器——两者一起改，LinkedIn SEO 的站内匹配才算完整。"
-    }
-  ],
-  "faq": [
-    {
-      "question": "标题行有字数上限吗？怎么写到刚好？",
-      "answer": "有上限，编辑标题行时输入框会显示剩余可用字数，以它为准即可。写法的优先级是：通用职位叫法必须占住最前面的位置，专长词其次，服务对象与价值这句话放在最后、可被截断的位置——就算展示时被折行，搜索命中的部分也完整保留。"
-    },
-    {
-      "question": "About 里的关键词怎么放才不生硬？",
-      "answer": "把关键词当成句子的成分而不是标签：每写一句，先想这句话本来要陈述什么事实，再看目标关键词能不能自然成为其中的主语、宾语或定语。例如「擅长 SaaS 营销」是自然陈述，「SaaS 营销 SaaS 增长 数字营销 专家」是堆砌。一个词在 About 里以不同句式出现两三次就够了，重复更多不会带来额外匹配，只会让读者觉得是写给机器看的。"
-    },
-    {
-      "question": "改完之后，档案多久会被重新检索到？",
-      "answer": "机制上，你保存修改后，站内索引会在其后的抓取周期里更新你的档案，这个周期由平台控制，没有一个可以承诺的固定时长。你能做的是确认改动确实已保存并公开可见，然后耐心等待索引更新——这也是为什么建议改完后先用评分工具把文本改到位，避免反复小改、反复等待。"
-    }
-  ]
+      },
+      {
+        "id": "three-questions",
+        "title": "发帖前常问的三件事",
+        "body": "定稿前问自己三句，都答得上来再发：",
+        "items": [
+          { "title": "第一行值不值得停？", "body": "把首行单独读一遍：没有数字、事实或悬念，就回到上面的评分器重写第一行。" },
+          { "title": "哪一句机器味最重？", "body": "通读一遍，最先让你出戏的那句，按对照里的改法换掉，再往下读。" },
+          { "title": "关键词进了吗？", "body": "帖子里的行业词和技能词也参与 LinkedIn SEO 的站内匹配；目标读者会搜的词，自然写进正文一次即可，不要堆。" }
+        ]
+      },
+      { "id": "recheck-or-profile", "title": "改完回工具复评，或转去个人主页优化", "body": "改完不必凭感觉判断：把新稿粘回上面的帖子模式评分器再评一次，钩子和去 AI 味不再被扣分就可以发。要处理的是公司账号时，把优化对象切到「公司主页」，那正是 LinkedIn 公司主页优化用的同一套八维评分（公司主页的发帖与关联方式见[领英帮助中心的说明](https://www.linkedin.com/help/linkedin/answer/a579072)）；做的是个人档案，则回到本页开头的[完整清单](#checklist)按顺序翻新，改完用首页工具评档案完整度。帖子与档案互相引流：档案是别人点进帖子后的落点，帖子是档案被搜到后的放大器——两者一起改，LinkedIn SEO 的站内匹配才算完整。" }
+    ],
+    "faq": [
+      { "question": "标题行有字数上限吗？怎么写到刚好？", "answer": "有上限，编辑标题行时输入框会显示剩余可用字数，以它为准即可。写法的优先级是：通用职位叫法必须占住最前面的位置，专长词其次，服务对象与价值这句话放在最后、可被截断的位置——就算展示时被折行，搜索命中的部分也完整保留。" },
+      { "question": "About 里的关键词怎么放才不生硬？", "answer": "把关键词当成句子的成分而不是标签：每写一句，先想这句话本来要陈述什么事实，再看目标关键词能不能自然成为其中的主语、宾语或定语。例如「擅长 SaaS 营销」是自然陈述，「SaaS 营销 SaaS 增长 数字营销 专家」是堆砌。一个词在 About 里以不同句式出现两三次就够了，重复更多不会带来额外匹配，只会让读者觉得是写给机器看的。" },
+      { "question": "改完之后，档案多久会被重新检索到？", "answer": "机制上，你保存修改后，站内索引会在其后的抓取周期里更新你的档案，这个周期由平台控制，没有一个可以承诺的固定时长。你能做的是确认改动确实已保存并公开可见，然后耐心等待索引更新——这也是为什么建议改完后先用评分工具把文本改到位，避免反复小改、反复等待。" }
+    ]
+  }
 }

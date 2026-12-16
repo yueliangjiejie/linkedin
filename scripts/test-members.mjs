@@ -53,6 +53,7 @@ test("checkout → verified payment → membership → AI → quota → refund",
     if (String(url).startsWith("https://api.waffo.ai/")) {
       if (String(url).endsWith("/issue-session-token")) return Response.json({ data: { token: "fixture" } });
       if (String(url).endsWith("/v1/actions/verification/scan-prompt")) {
+        assert.equal(options.redirect, "manual");
         scans++;
         assert.equal(body.prompt, "I design gardens.");
         if (action === "offline") throw new Error("offline");
@@ -62,6 +63,7 @@ test("checkout → verified payment → membership → AI → quota → refund",
       assert.equal(body.couponId, env.WAFFO_COUPON_PRO_INTRO);
       return Response.json({ data: { sessionId: "session1", checkoutUrl: "https://example.org/hosted" } });
     }
+    assert.equal(options.redirect, "manual");
     calls++;
     last = { url: String(url), body, headers: options.headers };
     if (fail) return new Response("", { status: 503 });

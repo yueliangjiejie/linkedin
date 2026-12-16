@@ -30,7 +30,7 @@ async function rewrite(config, key, task, text, language) {
   const gemini = provider === "gemini";
   const url = gemini ? base + "/v1beta/models/" + encodeURIComponent(model) + ":generateContent" : base + "/chat/completions";
   const response = await fetch(url, {
-    method: "POST", redirect: "error", signal: AbortSignal.timeout(45000),
+    method: "POST", redirect: "manual", signal: AbortSignal.timeout(45000),
     headers: { "Content-Type": "application/json", ...(gemini ? { "x-goog-api-key": key } : { Authorization: "Bearer " + key }) },
     body: JSON.stringify(gemini ? {
       systemInstruction: { parts: [{ text: instruction }] },
@@ -77,7 +77,7 @@ export async function handleGenerate(request, env) {
   try {
     const prompt = text.trim();
     const scanner = waffo(env, (url, options) => fetch(url, {
-      ...options, redirect: "error", signal: AbortSignal.timeout(10000),
+      ...options, redirect: "manual", signal: AbortSignal.timeout(10000),
     }));
     const verdict = await scanner?.contentSafety.scanPrompt({ prompt, locale: language });
     if (verdict?.action !== "allow") {

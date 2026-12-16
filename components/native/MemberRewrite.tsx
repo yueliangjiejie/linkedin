@@ -37,6 +37,10 @@ export default function MemberRewrite({ text, task, language, copyText }: {
       if (res.ok && data.text) {
         setAnswer(data.text);
         setBalance(data.remaining);
+      } else if (data.error === "prompt_blocked") {
+        setMessage(zh ? "内容未通过安全检查，请修改后重试。未扣额度。" : "This draft did not pass the safety check. Please revise it. No credit was used.");
+      } else if (data.error === "prompt_review" || data.error === "scan_unavailable") {
+        setMessage(zh ? "安全检查暂未通过，请稍后重试。未扣额度。" : "The safety check is pending or unavailable. Try again later. No credit was used.");
       } else if (data.error === "quota_exceeded") {
         setBalance(0);
       } else if (res.status === 401 || res.status === 402) {
@@ -61,7 +65,7 @@ export default function MemberRewrite({ text, task, language, copyText }: {
           <option value="en">English</option>
           <option value="zh">中文</option>
         </select>
-        <p>{zh ? "点击后会将原文发送到模型服务，成功后使用一次额度。" : "Send your original text to the AI provider. Each successful rewrite uses one credit."}{" "}
+        <p>{zh ? "原文先由 Waffo 安全检查，通过后才发给模型，成功后使用一次额度。" : "Waffo checks your draft for safety before it goes to the AI provider. Each successful rewrite uses one credit."}{" "}
           <a href={home + "privacy/"} target="_blank" rel="noopener">{zh ? "隐私政策" : "Privacy policy"}</a>
         </p>
         {text.length > 5000 && <p>{zh ? "请缩短到 5000 字符以内。" : "Shorten your text to 5,000 characters or fewer."}</p>}

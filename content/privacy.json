@@ -9,7 +9,7 @@
       {
         "id": "data-categories",
         "title": "What data we collect",
-        "body": "Free scoring and basic editing run in your browser. If you select Rewrite with AI, the site sends your text, task and chosen language to the configured AI provider. Google sign-in supplies your email for account access. Waffo processes checkout and payment details. We store order identifiers and subscription status. To learn which pages are useful to visitors, the production site counts page views and clicks in aggregate. The analytics use no cookies, use no visitor or session identifiers, and do not read or write any storage on your device; the records cannot be linked to one another or to you; and when your browser sends a “Do Not Track” or Global Privacy Control signal, you are not counted."
+        "body": "Free scoring and basic editing run in your browser. If you select Rewrite with AI, Waffo checks your draft for safety. Only approved drafts go to the AI provider with the task and language. Google sign-in supplies your email for account access. Waffo processes checkout and payment details. We store order identifiers and subscription status. To learn which pages are useful to visitors, the production site counts page views and clicks in aggregate. The analytics use no cookies, use no visitor or session identifiers, and do not read or write any storage on your device; the records cannot be linked to one another or to you; and when your browser sends a “Do Not Track” or Global Privacy Control signal, you are not counted."
       },
       {
         "id": "processors",
@@ -51,7 +51,7 @@
     "heroText": "本页说明 Linkedin 优化 的隐私政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
     "ctas": [],
     "sections": [
-      { "id": "data-categories", "title": "我们收集哪些数据", "body": "免费评分和基础编辑在浏览器内进行。只有点击 AI 改写时，网站才会向模型服务发送原文、任务类型和所选语言。Google 登录提供账户邮箱，Waffo 处理付款。本站记录订单标识和订阅状态。为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。" },
+      { "id": "data-categories", "title": "我们收集哪些数据", "body": "免费评分和基础编辑在浏览器内进行。只有点击 AI 改写时，Waffo 才会检查原文安全性。通过后，网站向模型服务发送原文、任务类型和所选语言。Google 登录提供账户邮箱，Waffo 处理付款。本站记录订单标识和订阅状态。为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。" },
       { "id": "processors", "title": "数据处理方", "body": "本地编辑由浏览器处理。云端改写由已配置的 DeepSeek、Google Gemini 或兼容 OpenAI 接口的服务处理。Google 提供登录服务，Waffo 处理账单。" },
       { "id": "retention", "title": "数据保留", "body": "成功改写的输入与输出在本站保存七天，之后在下一次每日清理时删除。月度次数单独统计。第三方服务有各自的数据保留政策。账户邮箱在账户有效期间保留，本站不保存银行卡号。" },
       { "id": "rights-contact", "title": "你的权利", "body": "你有权了解、更正或要求删除与你相关的数据。通过本站页面提供的联系渠道提出请求，运营者会在合理时限内回应。" },

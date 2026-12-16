@@ -1,3 +1,4 @@
+import { waffo } from "./waffo.mjs";
 import { json, errorJson, hexId, nowIso, rateLimited, getSessionUser } from "./util.mjs";
 import { allowanceFor, activeTier, periodFor } from "./billing.mjs";
 
@@ -72,8 +73,20 @@ export async function handleGenerate(request, env) {
      WHERE count < ?3 RETURNING count`
   ).bind(user.userId, period, allowance).first();
   if (!reserved) return errorJson("quota_exceeded", 429);
+  let failure = "scan_unavailable";
   try {
-    const answer = await rewrite(config, env.LLM_API_KEY, task, text.trim(), language);
+    const prompt = text.trim();
+    const scanner = waffo(env, (url, options) => fetch(url, {
+      ...options, redirect: "error", signal: AbortSignal.timeout(10000),
+    }));
+    const verdict = await scanner?.contentSafety.scanPrompt({ prompt, locale: language });
+    if (verdict?.action !== "allow") {
+      if (verdict?.action === "block") failure = "prompt_blocked";
+      if (verdict?.action === "review") failure = "prompt_review";
+      throw new Error(failure);
+    }
+    failure = "llm_error";
+    const answer = await rewrite(config, env.LLM_API_KEY, task, prompt, language);
     if (!answer) throw new Error("incomplete_output");
     await env.DB.prepare(
       "INSERT INTO generations (id, user_id, mode, task, section, input_text, output_text, created_at) VALUES (?1, ?2, 'rewrite', ?3, ?4, ?5, ?6, ?7)"
@@ -83,6 +96,6 @@ export async function handleGenerate(request, env) {
     await env.DB.prepare(
       "UPDATE usage_counters SET count=count-1 WHERE visitor_key='' AND user_id=?1 AND period=?2 AND count>0"
     ).bind(user.userId, period).run();
-    return errorJson("llm_error", 502);
+    return errorJson(failure, failure === "prompt_blocked" ? 422 : failure === "llm_error" ? 502 : 503);
   }
 }

@@ -16,7 +16,8 @@ import { signInReady } from "./auth.mjs";
 
 import { json, errorJson, hexId, nowIso, rateLimited, requestKey, getSessionUser } from "./util.mjs";
 import { planRows, TIER_ALLOWANCE, TIER_SEATS, TIER_PRICE, ANNUAL_PRICE, activeTier, monthlyUsed, periodFor } from "./billing.mjs";
-import { WaffoPancake, verifyWebhook, WebhookEventType } from "@waffo/pancake-ts";
+import { paymentEnv, waffo } from "./waffo.mjs";
+import { verifyWebhook, WebhookEventType } from "@waffo/pancake-ts";
 
 // The pricing contract's ladder (subscription_tier_ids). ?plan= takes these
 // ids; each maps to one Waffo subscription product recorded in wrangler.toml.
@@ -47,23 +48,10 @@ function refererPath(request, site) {
   } catch { return null; }
 }
 
-function paymentEnv(env) {
-  const production = env.SHIPSITE_ENVIRONMENT === "production";
-  const merchantId = production ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
-  const privateKey = production ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
-  return { production, ready: Boolean(merchantId && privateKey && env.WAFFO_STORE_ID), merchantId, privateKey };
-}
-
 function salesReady(env) {
   const e = paymentEnv(env);
   return e.ready && signInReady(env) && Boolean(modelConfig(env)) &&
     (env.SHIPSITE_ENVIRONMENT === "preview" || (e.production && env.PUBLIC_SALES_ENABLED === "true"));
-}
-
-function waffo(env) {
-  const e = paymentEnv(env);
-  if (!e.ready) return null;
-  return new WaffoPancake({ merchantId: e.merchantId, privateKey: e.privateKey });
 }
 
 function wantsHtml(request) {

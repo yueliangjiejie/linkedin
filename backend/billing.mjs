@@ -35,6 +35,12 @@ export async function allowanceFor(env, tier) {
 // new access: generations already produced stay readable for their own
 // 7-day window and nothing the buyer downloaded is touched.
 export async function activeTier(env, user) {
+  // Waffo review access expires independently of subscriptions and never creates an order.
+  if (user?.userId && user.googleSub && user.sessionId?.startsWith("verified_") &&
+      env.WAFFO_REVIEW_EMAIL && user.email?.toLowerCase() === env.WAFFO_REVIEW_EMAIL &&
+      Date.parse(env.WAFFO_REVIEW_UNTIL) > Date.now()) {
+    return { tier: "team", expiresAt: env.WAFFO_REVIEW_UNTIL };
+  }
   if (!user || !user.userId || !user.tier || user.tier === "free") return { tier: "free", expiresAt: null };
   const row = await env.DB.prepare(
     `SELECT tier, billing_period, created_at FROM orders

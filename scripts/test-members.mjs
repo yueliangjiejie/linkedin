@@ -47,11 +47,17 @@ test("checkout → verified payment → membership → AI → quota → refund",
     method: "POST", headers: { cookie: session, "Content-Type": "application/json" },
     body: JSON.stringify({ text: "I design gardens.", task: "company", language }),
   }), env);
-  let calls = 0, fail = false, last;
+  let action = "allow", scans = 0, calls = 0, fail = false, last;
   t.mock.method(globalThis, "fetch", async (url, options) => {
     const body = JSON.parse(options.body);
     if (String(url).startsWith("https://api.waffo.ai/")) {
       if (String(url).endsWith("/issue-session-token")) return Response.json({ data: { token: "fixture" } });
+      if (String(url).endsWith("/v1/actions/verification/scan-prompt")) {
+        scans++;
+        assert.equal(body.prompt, "I design gardens.");
+        if (action === "offline") throw new Error("offline");
+        return Response.json({ data: { action } });
+      }
       assert.equal(body.productId, env.WAFFO_PRODUCT_PRO);
       assert.equal(body.couponId, env.WAFFO_COUPON_PRO_INTRO);
       return Response.json({ data: { sessionId: "session1", checkoutUrl: "https://example.org/hosted" } });
@@ -86,6 +92,13 @@ test("checkout → verified payment → membership → AI → quota → refund",
   assert.equal((await plan()).current, "pro");
   assert.equal((await (await pay("return?order=" + order.id)).json()).status, "active");
   assert.equal((await (await pay("plan?session_id=session1", {})).json()).paid, false);
+  assert.equal(scans, 0);
+  for (action of ["block", "review", "unknown", "offline"]) {
+    assert.equal((await generate()).status, action === "block" ? 422 : 503);
+    assert.equal(calls, 0);
+    assert.equal((await plan()).used.cloud_generation, 0);
+  }
+  action = "allow";
   assert.deepEqual(await (await generate()).json(), { text: "Garden designer.", remaining: 199 });
   assert.equal(last.url, "https://api.deepseek.com/chat/completions");
   assert.equal(last.headers.Authorization, "Bearer fixture");
@@ -96,6 +109,7 @@ test("checkout → verified payment → membership → AI → quota → refund",
   assert.equal((await generate("zh")).status, 200);
   assert.match(last.body.messages[0].content, /Chinese/);
   assert.equal(last.url, "https://model.example.org/v1/chat/completions");
+  assert.equal(scans, 6);
   fail = true;
   assert.equal((await generate()).status, 502);
   assert.equal((await plan()).used.cloud_generation, 2);
@@ -107,4 +121,14 @@ test("checkout → verified payment → membership → AI → quota → refund",
   assert.equal((await plan()).used.cloud_generation, 200);
   assert.equal((await hook("refund.succeeded")).status, 200);
   assert.equal((await generate()).status, 402);
+  env.WAFFO_REVIEW_EMAIL = "member@example.org";
+  env.WAFFO_REVIEW_UNTIL = new Date(Date.now() + 86400000).toISOString();
+  assert.equal((await plan()).current, "free");
+  db.exec("UPDATE sessions SET id='verified_s'");
+  const review = async () => (await pay("plan", { headers: { cookie: "li_session=verified_s" } })).json();
+  assert.equal((await review()).current, "team");
+  assert.equal((await review()).limits.cloud_generation, 600);
+  assert.equal((await generate("en", "li_session=verified_s")).status, 200);
+  env.WAFFO_REVIEW_UNTIL = "2020-01-01T00:00:00Z";
+  assert.equal((await review()).current, "free");
 });

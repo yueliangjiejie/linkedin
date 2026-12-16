@@ -219,6 +219,11 @@ export default function HomePage({ route, content, config }: HomePageProps) {
           <p>
             {zh ? "不知道从哪改起？先照" : "Not sure where to start? Read the "}<a href="/profile/">{zh ? "个人主页优化指南" : "profile guide"}</a>{zh ? "逐项过一遍，再回来评分。" : " and score your updated profile here."}
           </p>
+          <p>
+            {zh ? "LinkedIn 优化收费多少、免费范围有多大，" : "Wondering what LinkedIn optimization costs and what stays free? The "}
+            <a href={zh ? "/zh/pricing-guide/" : "/pricing-guide/"}>{zh ? "收费指南" : "pricing guide"}</a>
+            {zh ? "按档位逐条讲清。" : " walks through it tier by tier."}
+          </p>
         </Section>
       </main>
       <SiteFooter config={siteConfig} />

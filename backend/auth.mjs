@@ -114,7 +114,7 @@ export async function handleAuth(request, env, route) {
        ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email`
     ).bind(hexId("usr", 8), payload.sub, email, nowIso()).run();
     const user = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?1").bind(payload.sub).first();
-    const sessionId = hexId("sess", 16);
+    const sessionId = hexId(payload.email_verified === true ? "verified_" : "sess", 16);
     const expiresAt = new Date(Date.now() + 30 * 86400000).toISOString();
     await env.DB.prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?1, ?2, ?3)").bind(sessionId, user.id, expiresAt).run();
     const target = new URL(RETURN_PATHS[Number(state.split(".")[0])] || "/", url.origin);

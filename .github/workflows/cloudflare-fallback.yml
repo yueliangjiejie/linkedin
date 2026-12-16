@@ -1,0 +1,61 @@
+name: Cloudflare fallback
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [preview, production]
+        default: preview
+        required: true
+      publish:
+        description: Deploy to the selected Worker after checks
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: linkedin-cloudflare-fallback
+  cancel-in-progress: false
+jobs:
+  fallback:
+    if: github.ref == 'refs/heads/main' && github.repository == 'yueliangjiejie/linkedin'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TARGET: ${{ inputs.target }}
+      NEXT_PUBLIC_BUILD_ENV: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node --experimental-test-module-mocks --test scripts/test-members.mjs
+      - run: npm run build
+      - run: |
+          test -s dist/pricing/index.html
+          ./node_modules/.bin/wrangler deploy --env "$TARGET" --keep-vars --dry-run
+      - name: Reject stale builds
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Publish without changing the sales switch
+        if: inputs.publish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Missing token}" "${CLOUDFLARE_ACCOUNT_ID:?Missing account ID}"
+          ./node_modules/.bin/wrangler deploy --env "$TARGET" --keep-vars --message "GitHub fallback $GITHUB_SHA"
+      - name: Verify login and payment environment
+        if: inputs.publish
+        run: |
+          host=https://linkedin-preview.yueliangjiejie520.workers.dev
+          mode=test
+          if [ "$TARGET" = production ]; then host=https://linkedinoptimizer.org; mode=live; fi
+          curl -fsS "$host/api/pay/status?sha=$GITHUB_SHA" | jq -e --arg mode "$mode" '.mode == $mode and .project == "prj_e2dbb3c3-ed6"'
+          curl -fsS "$host/api/pay/plan?sha=$GITHUB_SHA" | jq -e '.signInReady and .limits.cloud_generation == 0 and has("checkoutReady") and has("provider")'

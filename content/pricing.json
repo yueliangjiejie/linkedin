@@ -3,14 +3,14 @@
     "title": "LinkedIn Optimizer pricing: free scoring and Pro plan prices | LinkedIn Optimizer",
     "description": "LinkedIn Optimizer offers free on-device item-by-item scoring with no sign-up. For high-quality cloud rewrites choose Pro: $2 for the first month, then $9/month with 200 cloud rewrites, cancel anytime.",
     "h1": "LinkedIn Optimizer pricing: score for free, pay only when you need more",
-    "heroText": "The free tier scores your LinkedIn optimization right on your device — no sign-up, no limits. When you want a publish-ready rewrite in seconds, step up to Pro or Team.",
+    "heroText": "LinkedIn optimizer pricing comes down to one free-or-paid line: the free tier scores your LinkedIn profile right on your device — no sign-up, no limits. When you want a publish-ready rewrite in seconds, step up to Pro or Team.",
     "ctas": [
       { "label": "Start with a free score", "href": "/", "primary": true }
     ],
     "sections": [
       {
         "id": "plans",
-        "title": "Choose a plan",
+        "title": "LinkedIn optimizer pricing: choose a plan",
         "body": "Three plans, pay for what you use, no hidden fees.",
         "items": [
           { "title": "Free", "body": "$0. Item-by-item scoring on your device: headline, summary, core keywords, skills, and experience. No sign-up, the free tier never leaves your device, unlimited runs." },
@@ -37,13 +37,13 @@
       },
       {
         "id": "faq",
-        "title": "Billing questions",
+        "title": "LinkedIn optimizer pricing questions",
         "body": "Charges, cancellation, and refunds, explained once here."
       },
       {
         "id": "cta",
         "title": "Get started",
-        "body": "Every plan checks out through secure payment and can be cancelled anytime. Start with the free tier's item-by-item scoring to see where your profile falls short, then decide whether the cloud rewrite is worth it."
+        "body": "Every plan checks out through secure payment and can be cancelled anytime. Start with the free tier's item-by-item scoring to see where your profile falls short, then decide whether the cloud rewrite is worth it. Not sure yet? Run a free [LinkedIn profile review](/) — on-device and unlimited — then work through the [LinkedIn profile review guide](/profile/) item by item before you pay."
       }
     ],
     "faq": [

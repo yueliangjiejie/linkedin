@@ -1,1 +1,7 @@
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="44" height="44" rx="9" fill="#17262E"/><path d="M20 40 L28 30 L34 36 L45 22" stroke="#B3261E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">LinkedIn Optimizer</title>
+  <rect width="100" height="100" rx="23" fill="#17262E"/>
+  <circle cx="37" cy="31" r="13.5" fill="#FFFFFF"/>
+  <path fill="#FFFFFF" d="M12 72C12 56 29 45 47 51Q39 65 36 78H18Q12 78 12 72Z"/>
+  <path fill="#FF786B" d="M41 79C49 52 59 28 87 18Q86 36 78 46L64 53 75 52Q67 66 53 70Q60 54 72 38Q56 53 46 81C44.8 84 40 82.5 41 79Z"/>
+</svg>

@@ -1,10 +1,10 @@
 {
   "en": {
-    "title": "LinkedIn profile optimization guide: how to write your photo, headline, About, and experience, item by item | LinkedIn Optimizer",
-    "description": "The complete LinkedIn profile optimization guide: item by item, how to write your photo and banner, headline, About summary, and experience and skills so recruiters can find you by job keywords, skill terms, and location; then re-score your profile with the site's free scoring tool and work through the checklist during hiring season.",
-    "h1": "LinkedIn profile optimization guide: how to write your photo, headline, About, and experience, item by item",
+    "title": "LinkedIn profile review and optimization guide: how to write your photo, headline, About, and experience, item by item | LinkedIn Optimizer",
+    "description": "The complete LinkedIn profile review and optimization guide: item by item, how to review and rewrite your photo and banner, headline, About summary, and experience and skills so recruiters can find you by job keywords, skill terms, and location; then re-score your profile with the site's free scoring tool and work through the checklist during hiring season.",
+    "h1": "LinkedIn profile review and optimization guide: how to write your photo, headline, About, and experience, item by item",
     "lastUpdated": "2026-12-13",
-    "heroText": "Treat your profile revamp as a checklist you can follow: photo and banner, headline, About summary, experience and skills — work through them in order. When you're done, come back to the home page and score your profile item by item with the free tool, fixing the low scorers first.",
+    "heroText": "Run this LinkedIn profile review as a checklist you can follow: photo and banner, headline, About summary, experience and skills — work through them in order. When you're done, come back to the home page and score your profile item by item with the free tool, fixing the low scorers first.",
     "ctas": [
       { "label": "Paste your profile for a free item-by-item score", "href": "/", "primary": true }
     ],
@@ -38,7 +38,7 @@
       },
       {
         "id": "self-check",
-        "title": "Profile completeness self-check: find the gaps and fill them",
+        "title": "LinkedIn profile review: completeness self-check — find the gaps and fill them",
         "body": "Beyond keywords, completeness itself shapes the judgment people make once they open your profile. Check for these gaps:",
         "items": [
           { "title": "Photo and banner", "body": "Missing or blurry photo, or an empty banner: fix these first. Use a clear, front-facing photo and pick a banner related to your professional direction — it doesn't need to be a design masterpiece." },
@@ -51,7 +51,7 @@
       {
         "id": "free-score",
         "title": "Free self-check: the scorecard tells you what to fix first",
-        "body": "After editing item by item, how do you know it's enough? Go back to the home page, paste your headline, About, and other profile text into the free scoring tool, and it scores each item — no sign-up, computed on your device. When you get the scorecard, don't start over from the top: prioritize the lowest-scoring items, because those are what's dragging you down now. Revise, re-score, and repeat until the key items are no longer low.",
+        "body": "After editing item by item, how do you know it's enough? Run a [LinkedIn profile review](/) on the home page: paste your headline, About, and other profile text into the free scoring tool, and it scores each item — no sign-up, computed on your device. When you get the scorecard, don't start over from the top: prioritize the lowest-scoring items, because those are what's dragging you down now. Revise, re-score, and repeat until the key items are no longer low. Considering the paid rewrite instead of fixing every line yourself? The [LinkedIn optimizer pricing](/pricing/) page lists every tier, what stays free, and when upgrading is worth it.",
         "items": [
           { "title": "Go to the home page and start scoring", "body": "Paste your profile text for a free item-by-item score, then fix the low scorers first off the scorecard." }
         ]
@@ -138,6 +138,10 @@
       }
     ],
     "faq": [
+      {
+        "question": "What is a LinkedIn profile review?",
+        "answer": "A LinkedIn profile review is a structured check of every searchable field — photo and banner, headline, About summary, experience, skills, and the location setting — to confirm the words recruiters actually search for appear in your profile and nothing important is left blank. This guide walks through that review item by item, and the free scoring tool on the home page runs the same check automatically in your browser, so you can review before and after each edit."
+      },
       {
         "question": "Is there a character limit on the headline? How do I write right up to it?",
         "answer": "Yes — the headline editor shows the remaining characters as you type; treat that as the limit. The priority for writing it: the common job title must occupy the very front, expertise terms come next, and the who-you-serve-and-what-value sentence goes last, in the truncatable position — even if display folds it, the searchable part stays intact."

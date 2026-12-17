@@ -1,8 +1,6 @@
 import { pageLanguage } from "@/lib/i18n";
 import type { Route } from "@/lib/content";
 import { inline, Points } from "@/components/Layout";
-import ScoreRewriteTool from "./ScoreRewriteTool";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 
@@ -30,7 +28,9 @@ type ProfilePageProps = { route: Route; content: unknown; config: unknown };
  * verbatim). Same document family as /pricing/: shared header, footer, doc
  * article, the kit's Points for item lists and the open FAQ. The content's
  * call-to-action points at the homepage tool, so "/" maps to "/#tool" like
- * every other page does.
+ * every other page does. Post teaching is collapsed into a single handoff
+ * (content section "post-handoff") linking to the home page tool's post
+ * mode; no scorer is embedded on this page.
  */
 export default function ProfilePage({ route, content }: ProfilePageProps) {
   const zh = pageLanguage(route.path) === "zh";
@@ -38,7 +38,6 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
   const sections = c.sections ?? [];
   const faq = c.faq ?? [];
   const ctas = c.ctas ?? [];
-  const toolStrings = uiStringsFor(pageLanguage(route.path));
 
   return (
     <>
@@ -106,7 +105,6 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
                   ) : null}
                 </>
               ) : null}
-              {section.id === "post-scorer" ? <ScoreRewriteTool language={pageLanguage(route.path)} labels={toolStrings} initialTask="post" /> : null}
               {section.items ? (
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
               ) : null}

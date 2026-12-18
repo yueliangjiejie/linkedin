@@ -1,10 +1,10 @@
 {
   "en": {
-    "title": "LinkedIn profile optimization guide: how to write your photo, headline, About, and experience, item by item | LinkedIn Optimizer",
-    "description": "The complete LinkedIn profile optimization guide: item by item, how to write your photo and banner, headline, About summary, and experience and skills so recruiters can find you by job keywords, skill terms, and location; then re-score your profile with the site's free scoring tool and work through the checklist during hiring season.",
-    "h1": "LinkedIn profile optimization guide: how to write your photo, headline, About, and experience, item by item",
+    "title": "LinkedIn profile optimization guide: how to write your photo, headline, About, and experience, item by item — check it with a free LinkedIn profile review | LinkedIn Optimizer",
+    "description": "The complete LinkedIn profile optimization guide: item by item, how to write your photo and banner, headline, About summary, and experience and skills so recruiters can find you by job keywords, skill terms, and location; then run a free LinkedIn profile review with the site's scoring tool and work through the checklist during hiring season.",
+    "h1": "LinkedIn profile optimization guide: how to write your photo, headline, About, and experience, item by item, with a free LinkedIn profile review",
     "lastUpdated": "2026-12-13",
-    "heroText": "Treat your profile revamp as a checklist you can follow: photo and banner, headline, About summary, experience and skills — work through them in order. When you're done, come back to the home page and score your profile item by item with the free tool, fixing the low scorers first.",
+    "heroText": "Treat your profile revamp as a checklist you can follow: photo and banner, headline, About summary, experience and skills — work through them in order. When you're done, come back to the home page for a free LinkedIn profile review — the tool scores your profile item by item, and you fix the low scorers first.",
     "ctas": [
       { "label": "Paste your profile for a free item-by-item score", "href": "/", "primary": true }
     ],
@@ -18,7 +18,7 @@
           { "title": "2. Headline", "body": "Don't write only a job title. Put “what you do + for whom + your core expertise” into this line so people searching job keywords can hit you. See the rewrite examples below." },
           { "title": "3. About (summary)", "body": "Open with two or three lines on who you are and what problem you solve; expand your key skills and signature experience in the middle; close with a contact or call to action. Core keywords appear naturally here — not stacked." },
           { "title": "4. Experience and skills", "body": "Write each role as “responsibility + result”, starting with a verb and ending with a concrete outcome; order skills by relevance to the target role and curate rather than list." },
-          { "title": "5. Re-score on the site", "body": "After all edits, paste your profile text into the free scoring tool on the home page, review the item-by-item scores, and prioritize the low ones." }
+          { "title": "5. Re-score on the site", "body": "After all edits, paste your profile text into the free scoring tool on the home page for an item-by-item LinkedIn profile review, and prioritize the low ones." }
         ]
       },
       {
@@ -50,10 +50,10 @@
       },
       {
         "id": "free-score",
-        "title": "Free self-check: the scorecard tells you what to fix first",
-        "body": "After editing item by item, how do you know it's enough? Go back to the home page, paste your headline, About, and other profile text into the free scoring tool, and it scores each item — no sign-up, computed on your device. When you get the scorecard, don't start over from the top: prioritize the lowest-scoring items, because those are what's dragging you down now. Revise, re-score, and repeat until the key items are no longer low.",
+        "title": "Free LinkedIn profile review: the scorecard tells you what to fix first",
+        "body": "After editing item by item, how do you know it's enough? Go back to the home page, paste your headline, About, and other profile text into the free scoring tool, and it scores each item — no sign-up, computed on your device. That scorecard is your LinkedIn profile review, so don't start over from the top: prioritize the lowest-scoring items, because those are what's dragging you down now. Revise, re-score, and repeat until the key items are no longer low. Weighing the paid plans against what stays free? The [LinkedIn optimizer pricing](/pricing/) page lays out each tier — the review itself and the [scoring tool on the home page](/#tool) stay free.",
         "items": [
-          { "title": "Go to the home page and start scoring", "body": "Paste your profile text for a free item-by-item score, then fix the low scorers first off the scorecard." }
+          { "title": "Go to the home page and start scoring", "body": "[Paste your profile text for a free LinkedIn profile review](/#tool), then fix the low scorers first off the scorecard." }
         ]
       },
       {

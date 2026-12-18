@@ -1,18 +1,18 @@
 {
   "en": {
-    "title": "LinkedIn Optimizer | Free Profile and Post Review",
-    "description": "Score your LinkedIn profile, company page or post. Get specific feedback and copy an edited draft in your browser. No account required.",
-    "h1": "Improve your LinkedIn profile or post",
-    "heroText": "Paste your text to see what works, where you lose points and how to improve it. Review each suggestion or copy the full draft. Free scoring and editing run in your browser.",
+    "title": "LinkedIn Optimizer | Free LinkedIn Profile Review and Pricing",
+    "description": "A free LinkedIn profile review and post scorer: get specific feedback and copy an edited draft in your browser. No account required; LinkedIn optimizer pricing only applies to the optional cloud rewrite.",
+    "h1": "LinkedIn profile review: improve your profile or post",
+    "heroText": "Paste your text for a free LinkedIn profile review: see what works, where you lose points and how to improve it. Review each suggestion or copy the full draft. Free scoring and editing run in your browser, and LinkedIn optimizer pricing only applies if you later want cloud rewrites.",
     "ctas": [
       { "label": "Paste text, start a free score", "href": "/", "primary": true },
-      { "label": "See Pro pricing", "href": "/pricing/", "primary": false }
+      { "label": "See LinkedIn optimizer pricing", "href": "/pricing/", "primary": false }
     ],
     "sections": [
       {
         "id": "tool",
-        "title": "Score first, then rewrite",
-        "body": "Free scoring runs entirely in your browser: the free tier never leaves your device, while the paid tiers send the text you paste to the cloud for generation. Rewrite suggestions come as before/after pairs you can copy straight over the original.",
+        "title": "Free LinkedIn profile review: score first, then rewrite",
+        "body": "Free scoring runs entirely in your browser: the free tier never leaves your device, while the paid tiers send the text you paste to the cloud for generation. Rewrite suggestions come as before/after pairs you can copy straight over the original. Not sure where to begin? Start with the [LinkedIn profile review](/profile/) walkthrough, then come back and score your edits.",
         "items": [
           {
             "title": "Score every dimension",
@@ -95,7 +95,7 @@
     "faq": [
       {
         "question": "What is the difference between the free tier and Pro?",
-        "answer": "The difference is only the last step. The free tier covers item-by-item scoring, the profile completeness total, and basic rewrite comparisons you can copy straight over the original. Pro adds a full-passage cloud rewrite on top, returning a publish-ready draft in seconds. Tiers and prices are on the [pricing page](/pricing/), and the free features stay free whether or not you pay."
+        "answer": "The difference is only the last step. The free tier covers item-by-item scoring, the profile completeness total, and basic rewrite comparisons you can copy straight over the original. Pro adds a full-passage cloud rewrite on top, returning a publish-ready draft in seconds. Tiers and prices are on the [LinkedIn optimizer pricing](/pricing/) page, and the free features stay free whether or not you pay."
       },
       {
         "question": "Is my text uploaded?",

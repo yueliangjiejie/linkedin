@@ -1,9 +1,9 @@
 {
   "en": {
-    "title": "LinkedIn Optimizer pricing: free scoring and Pro plan prices | LinkedIn Optimizer",
-    "description": "LinkedIn Optimizer offers free on-device item-by-item scoring with no sign-up. For high-quality cloud rewrites choose Pro: $2 for the first month, then $9/month with 200 cloud rewrites, cancel anytime.",
-    "h1": "LinkedIn Optimizer pricing: score for free, pay only when you need more",
-    "heroText": "The free tier scores your LinkedIn optimization right on your device — no sign-up, no limits. When you want a publish-ready rewrite in seconds, step up to Pro or Team.",
+    "title": "LinkedIn Optimizer pricing: free LinkedIn profile review and Pro plan prices | LinkedIn Optimizer",
+    "description": "LinkedIn Optimizer pricing explained: the free tier is a complete LinkedIn profile review, scored on your device with no sign-up. For high-quality cloud rewrites choose Pro: $2 for the first month, then $9/month with 200 cloud rewrites, cancel anytime.",
+    "h1": "LinkedIn Optimizer pricing: a free LinkedIn profile review, pay only when you need more",
+    "heroText": "LinkedIn Optimizer pricing starts free: the free tier is a full LinkedIn profile review, scored item by item right on your device — no sign-up, no limits. When you want a publish-ready rewrite in seconds, step up to Pro or Team.",
     "ctas": [
       { "label": "Start with a free score", "href": "/", "primary": true }
     ],
@@ -11,7 +11,7 @@
       {
         "id": "plans",
         "title": "Choose a plan",
-        "body": "Three plans, pay for what you use, no hidden fees.",
+        "body": "LinkedIn optimizer pricing comes down to three plans: pay for what you use, no hidden fees.",
         "items": [
           { "title": "Free", "body": "$0. Item-by-item scoring on your device: headline, summary, core keywords, skills, and experience. No sign-up, the free tier never leaves your device, unlimited runs." },
           { "title": "Pro", "body": "$2 for the first month, then the standard monthly price. 200 cloud rewrites a month: a stronger cloud model turns the scoring suggestions into natural, publish-ready copy, back in seconds. Cancel anytime." },
@@ -43,7 +43,7 @@
       {
         "id": "cta",
         "title": "Get started",
-        "body": "Every plan checks out through secure payment and can be cancelled anytime. Start with the free tier's item-by-item scoring to see where your profile falls short, then decide whether the cloud rewrite is worth it."
+        "body": "Every plan checks out through secure payment and can be cancelled anytime. Start with the free tier's item-by-item scoring to see where your profile falls short, then decide whether the cloud rewrite is worth it. Not sure what to fix first? Work through the [LinkedIn profile review](/profile/) checklist item by item, then score the updated text with the free [LinkedIn profile review tool](/#tool)."
       }
     ],
     "faq": [

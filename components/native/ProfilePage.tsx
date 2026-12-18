@@ -25,17 +25,40 @@ type ProfileContent = {
 };
 type ProfilePageProps = { route: Route; content: unknown; config: unknown };
 
+// Chinese post-optimization chapters (strat-2026-12-18-cd8ac92e): the full
+// guide — scorer, hooks, de-AI, examples, rules, checks — moves to the
+// dedicated /zh/posts/ page, and the Chinese profile page keeps a short
+// handoff in its place. This shrink only ships in the same merge as that
+// page, never on its own. The handoff keeps the live section title and the
+// #post-scorer anchor so inbound links keep resolving; the English page
+// stays on the live version verbatim, embedded post scorer included.
+const POST_SECTION_IDS = new Set([
+  "post-scorer",
+  "hook-writing",
+  "de-ai",
+  "post-before-after",
+  "hook-ai-rules",
+  "three-questions",
+  "recheck-or-profile",
+]);
+
 /**
- * The LinkedIn profile-optimization guide (content/profile.json, rendered
- * verbatim). Same document family as /pricing/: shared header, footer, doc
- * article, the kit's Points for item lists and the open FAQ. The content's
- * call-to-action points at the homepage tool, so "/" maps to "/#tool" like
- * every other page does.
+ * The LinkedIn profile-optimization guide (content/profile.json). Same
+ * document family as /pricing/: shared header, footer, doc article, the
+ * kit's Points for item lists and the open FAQ. The content's call-to-action
+ * points at the homepage tool, so "/" maps to "/#tool" like every other page
+ * does. On the Chinese page the post-optimization chapters render as one
+ * handoff section to /zh/posts/; the English page renders the content
+ * verbatim.
  */
 export default function ProfilePage({ route, content }: ProfilePageProps) {
   const zh = pageLanguage(route.path) === "zh";
   const c = content as ProfileContent;
-  const sections = c.sections ?? [];
+  const allSections = c.sections ?? [];
+  const postScorer = allSections.find((section) => section.id === "post-scorer");
+  const sections = zh
+    ? allSections.filter((section) => !POST_SECTION_IDS.has(section.id))
+    : allSections;
   const faq = c.faq ?? [];
   const ctas = c.ctas ?? [];
   const toolStrings = uiStringsFor(pageLanguage(route.path));
@@ -112,6 +135,16 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
               ) : null}
             </section>
           ))}
+          {zh && postScorer ? (
+            <section id="post-scorer" className="doc-section">
+              {postScorer.title ? <h2>{postScorer.title}</h2> : null}
+              <p>
+                LinkedIn 帖子优化的完整评分与逐句改写已移至
+                <a href="/zh/posts/">帖子优化专页</a>
+                ：贴入帖子全文，即可按公开的八维规则打分，并逐句给出「改前 → 改后」改写对照。
+              </p>
+            </section>
+          ) : null}
           {faq.length ? (
             <section id="faq" className="doc-section">
               <h2>{zh ? "常见问题" : "Frequently asked questions"}</h2>

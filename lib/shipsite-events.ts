@@ -266,7 +266,7 @@ export function pageView(): void {
   // navigation happens during the usual own-helper detection delay.
   if (measurementMode === "session") track("page_view", props, { kit: true });
   else trackSeen("page_view", props);
-  if (/^\/(?:pricing|plans)\/?$/.test(w.location.pathname) && w.document.querySelector?.("[data-shipsite-checkout], [data-shipsite-cta]")) {
+  if (/^\/(?:pricing|plans|zh\/pricing)\/?$/.test(w.location.pathname) && w.document.querySelector?.("[data-shipsite-checkout], [data-shipsite-cta]")) {
     trackSeen("price_view", { where: "pricing", moment: "page" });
   }
 }

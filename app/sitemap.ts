@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
 import { absoluteSiteUrl, localePublicPath, normalizeRoutePath, siteConfig } from "../lib/site-config";
+// Strategy pages authored directly under app/ (outside the contract config)
+// join the same sitemap; the Chinese「linkedin 优化收费」posts page draws its
+// lastmod from its own content file, never the build time.
+import zhPostsContent from "../content/zh-posts.json";
 
 export const dynamic = "force-static";
 
@@ -20,5 +24,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // Pages authored directly under app/ (outside the contract config): the
+  // Chinese posts page, at the locale pages' monthly priority.
+  const strategy: MetadataRoute.Sitemap = [
+    {
+      url: absoluteSiteUrl("/zh/posts/"),
+      lastModified: zhPostsContent.lastUpdated,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
+  return [...primary, ...locales, ...strategy];
 }

@@ -5,7 +5,7 @@
     "h1": "LinkedIn Optimizer pricing: a free LinkedIn profile review, pay only when you need more",
     "heroText": "LinkedIn Optimizer pricing starts free: the free tier is a full LinkedIn profile review, scored item by item right on your device — no sign-up, no limits. When you want a publish-ready rewrite in seconds, step up to Pro or Team.",
     "ctas": [
-      { "label": "Start with a free score", "href": "/", "primary": true }
+      { "label": "Start with a free LinkedIn profile review", "href": "/", "primary": true }
     ],
     "sections": [
       {
@@ -21,7 +21,7 @@
       },
       {
         "id": "comparison",
-        "title": "How the plans differ",
+        "title": "LinkedIn optimizer pricing: how the plans differ",
         "body": "The difference is only the cloud rewrite and its quota.",
         "table": {
           "caption": "Free vs paid comparison",
@@ -37,12 +37,12 @@
       },
       {
         "id": "faq",
-        "title": "Billing questions",
+        "title": "LinkedIn optimizer pricing: billing questions",
         "body": "Charges, cancellation, and refunds, explained once here."
       },
       {
         "id": "cta",
-        "title": "Get started",
+        "title": "Start with a free LinkedIn profile review",
         "body": "Every plan checks out through secure payment and can be cancelled anytime. Start with the free tier's item-by-item scoring to see where your profile falls short, then decide whether the cloud rewrite is worth it. Not sure what to fix first? Work through the [LinkedIn profile review](/profile/) checklist item by item, then score the updated text with the free [LinkedIn profile review tool](/#tool)."
       }
     ],

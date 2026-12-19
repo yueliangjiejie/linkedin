@@ -214,6 +214,7 @@ export async function handlePay(request, env, route) {
     try {
       const params = {
         productId: product,
+        language: back.startsWith("/zh/") ? "zh-Hans" : "en",
         currency: "USD",
         priceSnapshot: { amount: plan.price_usd.toFixed(2), taxCategory: "saas" },
         buyerEmail: user.email,

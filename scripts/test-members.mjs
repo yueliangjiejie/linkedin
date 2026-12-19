@@ -43,9 +43,9 @@ test("checkout → verified payment → membership → AI → quota → refund",
   const make = (path, options) => new Request("https://example.org" + path, options);
   const pay = (path, options = { headers: { cookie } }) =>
     handlePay(make("/api/pay/" + path, options), env, "/api/pay/" + path.split("?")[0]);
-  const generate = (language, session = cookie) => handleGenerate(make("/api/generate", {
+  const generate = (language, session = cookie, task = "company") => handleGenerate(make("/api/generate", {
     method: "POST", headers: { cookie: session, "Content-Type": "application/json" },
-    body: JSON.stringify({ text: "I design gardens.", task: "company", language }),
+    body: JSON.stringify({ text: "I design gardens.", task, language }),
   }), env);
   let action = "allow", scans = 0, calls = 0, fail = false, last;
   t.mock.method(globalThis, "fetch", async (url, options) => {
@@ -112,9 +112,12 @@ test("checkout → verified payment → membership → AI → quota → refund",
   assert.match(last.body.messages[0].content, /Chinese/);
   assert.equal(last.url, "https://model.example.org/v1/chat/completions");
   assert.equal(scans, 6);
+  assert.equal((await generate("en", cookie, "strategy")).status, 200);
+  assert.match(last.body.messages[0].content, /30 distinct/);
+  assert.equal(scans, 7);
   fail = true;
   assert.equal((await generate()).status, 502);
-  assert.equal((await plan()).used.cloud_generation, 2);
+  assert.equal((await plan()).used.cloud_generation, 3);
   fail = false;
   db.prepare("UPDATE usage_counters SET count=199 WHERE period=?").run(periodFor());
   const before = calls;

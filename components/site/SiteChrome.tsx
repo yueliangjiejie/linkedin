@@ -8,6 +8,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const labels: Record<string, string> = {
+  "/linkedin-content-calendar/": "Content calendar",
   "/": "Free scoring tool", "/profile/": "Profile guide", "/pricing/": "Pricing",
   "/contact/": "Contact", "/privacy/": "Privacy policy", "/terms/": "Terms of service",
   "/cookies/": "Cookie policy", "/refund/": "Refunds and cancellations",

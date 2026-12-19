@@ -23,6 +23,7 @@ jobs:
           python3 -m http.server 4173 --directory dist >/tmp/english-http.log 2>&1 &
           node scripts/check-english.mjs
           node scripts/check-member-ui.mjs
+          node scripts/check-calendar.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -232,10 +232,15 @@ export async function handlePay(request, env, route) {
       session = typeof auth?.create === "function" ? await auth.create.call(auth, { ...params, buyerIdentity: user.userId }) : await client.checkout.createSession(params);
     } catch (error) {
       console.error("checkout-error:", error?.message ?? String(error));
-      return errorJson("checkout_failed", 502);
     }
     const checkoutUrl = session?.checkoutUrl ?? session?.url ?? null;
-    if (!checkoutUrl) return errorJson("checkout_failed", 502);
+    if (!checkoutUrl) {
+      if (wantsHtml(request)) {
+        const pricing = back.startsWith("/zh/") ? "/zh/pricing/" : "/pricing/";
+        return redirect(site + pricing + "?checkout=failed");
+      }
+      return errorJson("checkout_failed", 502);
+    }
     await env.DB.prepare(
       `INSERT INTO orders (id, user_id, tier, billing_period, status, provider_session_id, amount_usd, currency, kept_back, created_at)
        VALUES (?1, ?2, ?3, ?4, 'pending', ?5, ?6, 'USD', ?7, ?8)`

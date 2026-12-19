@@ -47,6 +47,7 @@ test("checkout → verified payment → membership → AI → quota → refund",
     method: "POST", headers: { cookie: session, "Content-Type": "application/json" },
     body: JSON.stringify({ text: "I design gardens.", task, language }),
   }), env);
+  let rejectCoupon = true;
   let action = "allow", scans = 0, calls = 0, fail = false, last;
   t.mock.method(globalThis, "fetch", async (url, options) => {
     const body = JSON.parse(options.body);
@@ -61,6 +62,7 @@ test("checkout → verified payment → membership → AI → quota → refund",
       }
       assert.equal(body.productId, env.WAFFO_PRODUCT_PRO);
       assert.equal(body.couponId, env.WAFFO_COUPON_PRO_INTRO);
+      if (rejectCoupon) throw new Error("PRODUCT_NOT_ELIGIBLE");
       return Response.json({ data: { sessionId: "session1", checkoutUrl: "https://example.org/hosted" } });
     }
     assert.equal(options.redirect, "manual");
@@ -75,6 +77,12 @@ test("checkout → verified payment → membership → AI → quota → refund",
   db.exec("UPDATE plans SET generation_allowance=5 WHERE tier='free'");
   assert.equal((await generate()).status, 402);
   assert.equal(calls, 0);
+  for (const path of ["/pricing/", "/zh/pricing/"]) {
+    const rejected = await pay("checkout?plan=pro&from=" + encodeURIComponent(path), { headers: { cookie, Accept: "text/html" } });
+    assert.equal(rejected.headers.get("location"), "https://example.org" + path + "?checkout=failed");
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 0);
+  }
+  rejectCoupon = false;
   const checkout = await pay("checkout?plan=pro");
   assert.equal(checkout.headers.get("location"), "https://example.org/hosted#token=fixture");
   const order = db.prepare("SELECT * FROM orders").get();

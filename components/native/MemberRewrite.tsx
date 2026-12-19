@@ -15,12 +15,12 @@ export default function MemberRewrite({ text, task, language, copyText }: {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [balance, setBalance] = useState<number>();
-  if (!plan) return null;
   const strategy = task === "strategy";
-  if (!plan.paid) {
-    if (strategy) return <a className="ss-secondary" data-shipsite-cta="" data-shipsite-moment="calendar" href={home + "pricing/"}>
+  if (strategy && !plan?.paid) return <a className="ss-secondary" data-shipsite-cta="" data-shipsite-moment="calendar" href={home + "pricing/"}>
       {zh ? "查看会员套餐，解锁 AI 内容策略" : "See plans for a personalized AI strategy"}
     </a>;
+  if (!plan) return null;
+  if (!plan.paid) {
     if (!plan.signedIn && plan.signInReady) {
       return <a className="ss-secondary" target="_blank" rel="noopener" href={"/api/auth/google/start?return=" + encodeURIComponent(home)}>
         {zh ? "登录后使用会员改写" : "Sign in to use member rewrites"}

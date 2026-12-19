@@ -64,6 +64,26 @@ try {
     await page.goto("/", { waitUntil: "networkidle" });
     assert.equal(await page.locator("html").getAttribute("lang"), "en");
     console.log(width, "English entry and explicit language switching passed");
+
+    const campaign = "?utm_source=qa&utm_campaign=link%20test&utm_content=A%2BB&utm_content=C";
+    for (const [path, suffix] of [["/", campaign], ["/pricing/", "#plans"], ["/profile/", campaign + "#faq"]]) {
+      await page.goto(path + suffix, { waitUntil: "networkidle" });
+      for (const prefix of ["/zh", ""]) {
+        const target = prefix + path + suffix;
+        await page.locator(`a.language-link[href="${target}"]`).click();
+        await page.waitForURL(target);
+        if (suffix.includes("#")) {
+          await page.waitForFunction(() => {
+            const rect = document.querySelector(":target")?.getBoundingClientRect();
+            return rect && rect.top < innerHeight && rect.bottom > 0;
+          });
+        }
+      }
+    }
+    await page.evaluate(() => { location.hash = "checklist"; });
+    await page.locator(`a.language-link[href="/zh/profile/${campaign}#checklist"]`).click();
+    await page.waitForURL("/zh/profile/" + campaign + "#checklist");
+    console.log(width, "Campaign parameters and anchors survived language switching");
     await page.close();
   }
 } finally {

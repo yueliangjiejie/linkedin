@@ -47,6 +47,7 @@ test("checkout → verified payment → membership → AI → quota → refund",
     method: "POST", headers: { cookie: session, "Content-Type": "application/json" },
     body: JSON.stringify({ text: "I design gardens.", task, language }),
   }), env);
+  const checkoutLanguages = [];
   let rejectCoupon = true;
   let action = "allow", scans = 0, calls = 0, fail = false, last;
   t.mock.method(globalThis, "fetch", async (url, options) => {
@@ -60,6 +61,7 @@ test("checkout → verified payment → membership → AI → quota → refund",
         if (action === "offline") throw new Error("offline");
         return Response.json({ data: { action } });
       }
+      checkoutLanguages.push(body.language);
       assert.equal(body.productId, env.WAFFO_PRODUCT_PRO);
       assert.equal(body.couponId, env.WAFFO_COUPON_PRO_INTRO);
       if (rejectCoupon) throw new Error("PRODUCT_NOT_ELIGIBLE");
@@ -85,6 +87,7 @@ test("checkout → verified payment → membership → AI → quota → refund",
   rejectCoupon = false;
   const checkout = await pay("checkout?plan=pro");
   assert.equal(checkout.headers.get("location"), "https://example.org/hosted#token=fixture");
+  assert.deepEqual(checkoutLanguages, ["en", "zh-Hans", "en"]);
   const order = db.prepare("SELECT * FROM orders").get();
   const hook = (eventType, mode = "test", valid = true) => {
     const body = JSON.stringify({ storeId: env.WAFFO_STORE_ID, eventType, eventId: eventType + "-1", mode,

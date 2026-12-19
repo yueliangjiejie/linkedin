@@ -94,7 +94,8 @@ WAFFO_STORE_ID = "STO_0z8cvwq4BwoQJPusM2rX5n"
 # coupon. Production charges with the live PAYMENT_* pair and never goes live
 # before the owner's explicit approval; the first real checkout must be
 # verified then (P48/P50).
-WAFFO_PRODUCT_PRO = "PROD_6sLGjYpmJpjEFsaf4EiPMe"
+# PROFIRST2 covers this specific monthly product, not the other $9 listing.
+WAFFO_PRODUCT_PRO = "PROD_21k4Dm38quEOoOwDD16jDJ"
 WAFFO_PRODUCT_PRO_ANNUAL = "PROD_4fVBC286EO4xr6fikJaPMV"
 WAFFO_PRODUCT_TEAM = "PROD_605FR3NcLZhvVZkVsxa5YP"
 WAFFO_PRODUCT_TEAM_ANNUAL = "PROD_12bnowTJ6bjIuda2a06il5"

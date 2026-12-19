@@ -60,11 +60,11 @@ export default function PricingPlans({
           {labels.year}
         </button>
       </div>
-      <ul className="plans-grid" data-billing={billing}>
+      <ul data-price-table="" className="plans-grid" data-billing={billing}>
         {(billing === "month" ? month : year).map((tier, index) => (
           <PlanCard key={`${billing === "month" ? "m" : "y"}${index}-${tier.id}`} tier={tier}
             checkout={plan?.checkoutReady && !plan.paid && !pending && tier.id !== "free" ? (
-              <a className="ss-secondary plan-cta" href={plan.signedIn
+              <a data-shipsite-cta="" data-shipsite-offer={tier.id} data-shipsite-moment="pricing" className="ss-secondary plan-cta" href={plan.signedIn
                 ? "/api/pay/checkout?plan=" + tier.id + "&from=" + encodeURIComponent(back)
                 : "/api/auth/google/start?return=" + encodeURIComponent(back)}>
                 {plan.signedIn ? (zh ? "订阅" : "Subscribe to") : (zh ? "登录后订阅" : "Sign in for")} {tier.name}

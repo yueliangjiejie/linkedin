@@ -12,7 +12,7 @@ try {
       permissions: ["clipboard-read", "clipboard-write"],
     });
     page.setDefaultTimeout(10000);
-    for (const slug of ["profile", "pricing", "contact", "privacy", "cookies", "terms", "refund", ""]) {
+    for (const slug of ["linkedin-content-calendar", "profile", "pricing", "contact", "privacy", "cookies", "terms", "refund", ""]) {
       const path = slug ? "/" + slug + "/" : "/";
       assert.equal((await page.goto(path)).status(), 200, path);
       assert.equal(await page.locator("html").getAttribute("lang"), "en");

@@ -51,6 +51,14 @@ try {
         assert.equal(calls, 1);
       }
     }
+    await page.route("**/api/pay/plan", route => route.fulfill({ status: 503 }));
+    await page.reload();
+    await page.waitForResponse(res => res.request().postData()?.includes('"page_view"'));
+    for (const field of await page.locator('main input[type="text"]').all()) await field.fill("Sample");
+    await page.locator("main form button").click();
+    await page.locator("main [data-shipsite-cta]").click();
+    await page.waitForURL(url => url.pathname === prefix + "/pricing/");
+    assert.equal(calls, 1);
     assert.doesNotMatch(JSON.stringify(events), /Developers|Landscape design/);
     console.log(width, prefix || "en", "pricing, 30 dates, download, free and paid gates passed");
     await page.close();

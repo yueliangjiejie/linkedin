@@ -46,16 +46,24 @@ try {
       await page.getByText("Copied", { exact: true }).first().waitFor();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
     }
-    for (const lang of ["zh", "en"]) {
+    // Returning visitors may still have the previous site's saved language.
+    await page.evaluate(() => localStorage.setItem("lio.locale", "zh"));
+    for (const path of ["/", "/pricing/", "/profile/"]) {
+      await page.goto(path, { waitUntil: "networkidle" });
+      assert.equal(new URL(page.url()).pathname, path);
+      assert.equal(await page.locator("html").getAttribute("lang"), "en");
       await page.locator(".language-link").click();
-      await page.waitForURL("**/?lang=" + lang);
-      await page.waitForFunction(l => localStorage.getItem("lio.locale") === l, lang);
-      await page.goto("/");
-      await page.locator('html[lang="' + lang + '"] #score-text').waitFor();
+      await page.waitForURL("/zh" + path);
       await page.reload();
-      assert.equal(await page.locator("html").getAttribute("lang"), lang);
-      console.log(width, lang, await page.title());
+      assert.equal(await page.locator("html").getAttribute("lang"), "zh");
+      await page.locator(".language-link").click();
+      await page.waitForURL(path);
+      assert.equal(await page.locator("html").getAttribute("lang"), "en");
     }
+    await page.goto("/zh/");
+    await page.goto("/", { waitUntil: "networkidle" });
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    console.log(width, "English entry and explicit language switching passed");
     await page.close();
   }
 } finally {

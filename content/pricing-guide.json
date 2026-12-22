@@ -1,0 +1,189 @@
+{
+  "en": {
+    "title": "LinkedIn optimization pricing guide: what it costs, what stays free, and when paying is worth it | LinkedIn Optimizer",
+    "description": "A plain guide to LinkedIn optimization pricing: the free tier scores on your device at $0, Pro costs $2 for the first month then $9/month, Pro annually $90, Team $29/month and $290 a year. What each price buys, what stays free forever, and how to judge when upgrading pays off.",
+    "h1": "LinkedIn optimization pricing: what it costs, what stays free, and when paying is worth it",
+    "lastUpdated": "2026-12-16",
+    "heroText": "This page answers the pricing question in one place: how much each tier of this LinkedIn optimization tool costs, exactly what the free tier covers, and how to tell whether the paid tiers are worth it for your situation. Every number here quotes the current plans, and the free scoring tool keeps working whether or not you ever pay.",
+    "ctas": [
+      { "label": "Try the free score first", "href": "/", "primary": true },
+      { "label": "See current plans on the pricing page", "href": "/pricing/", "primary": false }
+    ],
+    "sections": [
+      {
+        "id": "how-much",
+        "title": "How much LinkedIn optimization costs here: the four price points",
+        "body": "The tool's pricing comes down to four numbers, all quoted from the current plans — nothing on this page changes a price or opens a checkout:",
+        "table": {
+          "caption": "Current prices by tier",
+          "columns": ["Tier", "Price", "What the price buys"],
+          "rows": [
+            { "cells": ["Free", "$0", "Item-by-item scoring on your device: headline, summary, core keywords, skills, experience, post hooks, AI tone, and a completeness total. No sign-up, unlimited runs."], "status": "working", "recordKey": "pricing-guide-free", "observedAt": "2026-12-16" },
+            { "cells": ["Pro (monthly)", "$2 for the first month, then $9/month", "200 cloud rewrites a month on top of everything in Free: a stronger cloud model turns the scoring suggestions into natural, publish-ready copy in seconds."], "status": "working", "recordKey": "pricing-guide-pro", "observedAt": "2026-12-16" },
+            { "cells": ["Pro (annual)", "$90/year (about $7.50 a month, 17% off)", "The same 200 monthly cloud rewrites, billed once a year instead of monthly."], "status": "working", "recordKey": "pricing-guide-pro-annual", "observedAt": "2026-12-16" },
+            { "cells": ["Team (monthly $29 / annual $290)", "$29/month or $290/year (about $24.17 a month, 17% off)", "600 cloud rewrites a month, sized for HR, sales leads, and operators optimizing LinkedIn for a whole team or several clients."], "status": "working", "recordKey": "pricing-guide-team", "observedAt": "2026-12-16" }
+          ],
+          "lastCheckedAt": "2026-12-16"
+        },
+        "items": [
+          { "title": "The one-line summary of the price ladder", "body": "Scoring is always free; the cloud rewrite is the paid feature. The only reason a tier charges is cloud generation quota — 0, 200, or 600 rewrites a month. If a page ever quotes a different LinkedIn optimization price, the pricing page is the source of truth." }
+        ]
+      },
+      {
+        "id": "free-scope",
+        "title": "What the free tier covers — and why it stays free",
+        "body": "The $0 tier is not a trial with a countdown. Item-by-item scoring runs as a page script entirely in your browser: it calls no server, so there is no per-use cost to bill, and with no per-use bill there is no per-use limit. Concretely, free covers:",
+        "items": [
+          { "title": "All eight scoring dimensions", "body": "Photo and banner guidance, headline, summary, core keywords, experience and skills, post hooks, AI tone, and the weighted completeness total — the same table the tool computes against is published on the home page." },
+          { "title": "Basic before/after rewrite comparisons", "body": "Each issue ships with a rewrite pair you can copy straight over the original. Free users get these, not just paid users." },
+          { "title": "No account, no usage counter", "body": "Free scoring never requires sign-up and never leaves your device; close the tab and the text is gone. The privacy policy documents the data flow item by item." },
+          { "title": "What free does not include", "body": "The full-passage cloud rewrite — the stronger model that rewrites a whole section into finished, natural copy in seconds — exists only in Pro and Team. There is no free trial of it and no complimentary credits; the score is free, and turning suggestions into finished copy is the part you pay for." }
+        ]
+      },
+      {
+        "id": "when-worth-it",
+        "title": "When paying is worth it (and when it isn't)",
+        "body": "The honest answer is that most people should start free and only pay when a specific bottleneck appears. Use these three tests:",
+        "items": [
+          { "title": "Worth it: you know what's wrong but can't rewrite it well", "body": "If free scoring already told you the headline lacks core keywords and the summary buries results, and you've failed to fix it yourself after a few tries, the cloud rewrite returns a paste-ready version targeted at your role in seconds. That is exactly the work the $9/month buys." },
+          { "title": "Worth it: you optimize at a steady volume", "body": "Once you're revising posts weekly or tuning several people's profiles, 200 rewrites a month (Pro) or 600 (Team) matches real throughput. Team's LinkedIn optimization cost per person drops sharply once three or more people share the quota." },
+          { "title": "Not worth it yet: your score is high, or volume is one-off", "body": "If the completeness total is already strong, or you just need one headline fixed once, spend an afternoon with the free comparisons instead — paying for a rewrite you could copy from a suggestion is paying for nothing." },
+          { "title": "The $2 first month exists for this decision", "body": "The intro price lets you test the cloud rewrite against one real rewrite task for $2 before the standard $9/month begins; you can cancel in account settings anytime, and cancellation stops at the end of the period — the refund and cancellation terms are on the refund page." }
+        ]
+      },
+      {
+        "id": "billing-basics",
+        "title": "Billing in brief: how charges, cancellation, and refunds work",
+        "body": "Paying tiers are subscriptions, not one-off purchases: monthly plans renew automatically and can be cancelled anytime, with service running to the end of the paid period and unused monthly rewrites not rolling over. Annual plans bill once a year ($90 for Pro, $290 for Team) and annual subscriptions can be prorated-refunded within 14 days of purchase; monthly periods that have started are generally not refunded, though mistaken charges — duplicates, wrong amounts, a charge after cancellation — are corrected through the contact form. The item-by-item terms live on the refund and cancellation page, and the plan table on the pricing page is the authoritative statement of the current LinkedIn optimization pricing."
+      }
+    ],
+    "faq": [
+      {
+        "question": "How much does LinkedIn optimization cost in total if I stay on Pro for a year monthly?",
+        "answer": "Twelve months at the standard $9/month is $108, versus $90 on the annual plan — which is why the annual option exists. The first month is $2 for new customers, so the actual first-year monthly total is $101."
+      },
+      {
+        "question": "Is the free score really free forever, or does it become limited after I pay once?",
+        "answer": "Free stays free whether or not you pay. The free tier is a browser-side script with no server cost, so there is no limit to remove; a subscription adds the cloud rewrite quota on top and takes nothing away."
+      },
+      {
+        "question": "What is the difference between the $9 Pro and the $29 Team price?",
+        "answer": "Only the monthly cloud rewrite quota: 200 versus 600. Features, scoring, and the free tier underneath are identical, so the choice is purely about volume — individuals fit Pro, teams and multi-client operators fit Team."
+      },
+      {
+        "question": "Do I have to pay to get a usable result?",
+        "answer": "No. The free scorecard names each issue and gives a before/after rewrite for it; many visitors fix their profile entirely on the free tier. The paid rewrite is a convenience for people who want finished copy in seconds rather than editing suggestions themselves."
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "name": "LinkedIn optimization pricing guide",
+          "publisher": { "@type": "Organization", "name": "LinkedIn Optimizer" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "How much does LinkedIn optimization cost?", "acceptedAnswer": { "@type": "Answer", "text": "The free tier costs $0 and scores on your device with no sign-up. Pro is $2 for the first month then $9/month (or $90 a year) with 200 cloud rewrites a month; Team is $29/month (or $290 a year) with 600 rewrites a month." } },
+            { "@type": "Question", "name": "Is the free score really free forever?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Free scoring runs entirely in your browser, so it has no per-use cost and no per-use limit, whether or not you ever subscribe." } }
+          ]
+        }
+      ]
+    }
+  },
+  "zh": {
+    "title": "LinkedIn 优化收费指南：各档位价格、免费范围与何时值得付费 | Linkedin 优化",
+    "description": "LinkedIn 优化收费一次讲清：免费版 $0 在你的设备上逐项评分，专业版首月 $2 之后 $9/月（年付 $90），团队版 $29/月（年付 $290）。各档收费买什么、免费范围有多大、什么情况下付费才划算。",
+    "h1": "LinkedIn 优化收费：各档位价格、免费范围与何时值得付费",
+    "lastUpdated": "2026-12-16",
+    "heroText": "这一页把 LinkedIn 优化收费一次讲清：各档位收多少钱、免费评分到底覆盖什么、什么情况下值得付费。文中所有数字都引用当前档位的现状，免费评分工具无论你付不付费都照常可用。",
+    "ctas": [
+      { "label": "先试免费评分", "href": "/", "primary": true },
+      { "label": "查看价格页当前方案", "href": "/pricing/", "primary": false }
+    ],
+    "sections": [
+      {
+        "id": "how-much",
+        "title": "LinkedIn 优化收费是多少：四个价格档位",
+        "body": "本站的 LinkedIn 优化收费可以归结为四个数字，全部引自当前档位现状——本页不改任何价格，也不开启任何支付入口：",
+        "table": {
+          "caption": "各档位当前价格",
+          "columns": ["档位", "价格", "这个价格买到什么"],
+          "rows": [
+            { "cells": ["免费版", "$0", "在你的设备上逐项评分：专业标题、个人简介、核心关键词、技能与经历、帖子钩子、去 AI 味，以及档案完整度总分。无需注册，不限次数。"], "status": "working", "recordKey": "pricing-guide-free", "observedAt": "2026-12-16" },
+            { "cells": ["专业版（月付）", "首月 $2，之后 $9/月", "在免费版全部能力之上，每月 200 次云端改写：更强的云端模型把评分建议改成地道、可直接发布的成品，几秒返回。"], "status": "working", "recordKey": "pricing-guide-pro", "observedAt": "2026-12-16" },
+            { "cells": ["专业版（年付）", "$90/年（合每月约 $7.50，省 17%）", "同样每月 200 次云端改写，只是按年一次扣款，代替按月扣。"], "status": "working", "recordKey": "pricing-guide-pro-annual", "observedAt": "2026-12-16" },
+            { "cells": ["团队版（月付 $29 / 年付 $290）", "$29/月或 $290/年（合每月约 $24.17，省 17%）", "每月 600 次云端改写，适合帮整个团队或多个客户做 LinkedIn 优化的 HR、销售主管和运营。"], "status": "working", "recordKey": "pricing-guide-team", "observedAt": "2026-12-16" }
+          ],
+          "lastCheckedAt": "2026-12-16"
+        },
+        "items": [
+          { "title": "一句话概括 LinkedIn 优化价格", "body": "评分永远免费，云端改写才是收费功能。各档位收费的唯一原因是云端生成额度——每月 0、200 或 600 次改写。如果任何页面引用的 LinkedIn 优化价格与这里不同，以价格页为准。" }
+        ]
+      },
+      {
+        "id": "free-scope",
+        "title": "免费范围有多大——以及为什么敢一直免费",
+        "body": "$0 档不是带倒计时的试用。逐项评分是直接跑在你浏览器里的页面脚本，不调用任何服务器，也就没有按次计费的成本——没有按次计的账单，就没有按次设的限额。具体来说，免费覆盖：",
+        "items": [
+          { "title": "全部八个评分维度", "body": "头像与封面建议、专业标题、个人简介、核心关键词、经历与技能、帖子钩子、去 AI 味，以及加权后的档案完整度总分——工具所依据的那张评分表就公开在首页。" },
+          { "title": "基础改写前后对照", "body": "每条问题都附带改写前后的对照，可直接复制替换原文。免费用户同样有这些对照，不是付费专属。" },
+          { "title": "不注册、不设使用计数", "body": "免费评分全程不需要注册，也从不离开你的设备；关掉页面文本即清空。数据流向在隐私政策里逐条写明。" },
+          { "title": "免费不含什么", "body": "云端整段改写——用更强的模型把一整段文字改写成自然、可直接发布的成品——只存在于专业版和团队版。它没有免费试用，也没有赠送条数：分数免费，把建议改写成成品才是付费的部分。" }
+        ]
+      },
+      {
+        "id": "when-worth-it",
+        "title": "什么时候值得付费（什么时候不值得）",
+        "body": "诚实的答案是：大多数人应该先用免费版，只在出现具体瓶颈时才付费。用这三个判断标准：",
+        "items": [
+          { "title": "值得付：知道问题在哪，但自己改不好", "body": "如果免费评分已经告诉你专业标题缺核心关键词、简介把成果埋在后面，而你自己改了几版都不满意，云端改写几秒就能按你的目标职位给出可直接粘贴的版本——这正是每月 $9 买到的工作。" },
+          { "title": "值得付：优化已成稳定节奏", "body": "当你每周都在改帖子、或要同时打磨几个人的档案，每月 200 次（专业版）或 600 次（团队版）才对得上真实用量。三个人以上共用额度时，团队版的 LinkedIn 优化费用摊到每人身上会明显更低。" },
+          { "title": "还不值得付：分数已经不低，或只是一次性需求", "body": "如果档案完整度总分已经不错，或者只是要改一次标题行，花一个下午用免费的改写对照就够了——为一个本可以复制建议解决的改写付费，等于白花。" },
+          { "title": "首月 $2 就是为这个决定准备的", "body": "首月优惠价让你花 $2、用一个真实的改写任务先试云端改写，再进入标准的 $9/月；随时可在账户设置里取消，取消后服务保留到当期结束——取消与退款的逐条条款见退款与取消页。" }
+        ]
+      },
+      {
+        "id": "billing-basics",
+        "title": "计费常识：扣费、取消与退款怎么算",
+        "body": "付费档位是订阅而不是一次性买断：月付方案自动续费、随时可取消，服务保留到已付费周期结束，当月未用完的改写条数不累计到下月。年付按年一次扣款（专业版 $90、团队版 $290），年付订阅在购买后 14 天内可按比例退款；月付已开始的周期原则上不退，但错误扣款——重复扣、金额不符、取消后仍被扣——通过联系表单核实后按原路退回。逐条条款在退款与取消页，价格页的方案表是当前 LinkedIn 优化费用与价格的权威来源。"
+      }
+    ],
+    "faq": [
+      {
+        "question": "LinkedIn 优化费用一年下来是多少？",
+        "answer": "按标准月价 $9 用满 12 个月是 $108，而年付方案是 $90——这正是年付存在的原因。新客户首月只要 $2，所以月付第一年实际是 $101。"
+      },
+      {
+        "question": "免费评分是真的永远免费，还是付过一次费就受限？",
+        "answer": "免费永远免费，与你付不付费无关。免费评分是浏览器内的脚本，没有按次成本，也就没有可收紧的限额；订阅只是在它之上增加云端改写额度，不会拿走任何免费能力。"
+      },
+      {
+        "question": "$9 的专业版和 $29 的团队版差别在哪？",
+        "answer": "差别只在每月云端改写额度：200 次对 600 次。评分能力、免费版底座完全相同，所以纯粹按用量选——个人用专业版，团队和多客户运营用团队版。"
+      },
+      {
+        "question": "不付费能拿到能用的结果吗？",
+        "answer": "能。免费得分卡会指名每个问题并给出改写前后对照，很多访客完全靠免费档改完档案。付费改写是为想要几秒拿到成品、不想自己动手改建议的人准备的便利项。"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "name": "LinkedIn 优化收费指南",
+          "publisher": { "@type": "Organization", "name": "Linkedin 优化" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "LinkedIn 优化收费是多少？", "acceptedAnswer": { "@type": "Answer", "text": "免费版 $0，在你的设备上评分、无需注册；专业版首月 $2、之后 $9/月（年付 $90），每月 200 次云端改写；团队版 $29/月（年付 $290），每月 600 次云端改写。" } },
+            { "@type": "Question", "name": "免费评分真的永远免费吗？", "acceptedAnswer": { "@type": "Answer", "text": "是的。免费评分完全在你的浏览器内完成，没有按次成本也没有按次限额，无论你是否订阅都保持免费。" } }
+          ]
+        }
+      ]
+    }
+  }\}

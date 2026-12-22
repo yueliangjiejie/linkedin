@@ -1,16 +1,16 @@
 {
   "en": {
-    "title": "LinkedIn Optimizer pricing: free scoring and Pro plan prices | LinkedIn Optimizer",
-    "description": "LinkedIn Optimizer offers free on-device item-by-item scoring with no sign-up. For high-quality cloud rewrites choose Pro: $2 for the first month, then $9/month with 200 cloud rewrites, cancel anytime.",
-    "h1": "LinkedIn Optimizer pricing: score for free, pay only when you need more",
-    "heroText": "The free tier scores your LinkedIn optimization right on your device — no sign-up, no limits. When you want a publish-ready rewrite in seconds, step up to Pro or Team.",
+    "title": "LinkedIn Optimizer pricing: free LinkedIn profile review and Pro plan prices | LinkedIn Optimizer",
+    "description": "LinkedIn optimizer pricing, explained: a free on-device LinkedIn profile review with no sign-up, and Pro from $2 for the first month, then $9/month with 200 cloud rewrites, cancel anytime.",
+    "h1": "LinkedIn optimizer pricing: start with a free LinkedIn profile review, pay only when you need more",
+    "heroText": "The free tier runs a full LinkedIn profile review right on your device — no sign-up, no limits. When you want a publish-ready rewrite in seconds, step up to Pro or Team.",
     "ctas": [
       { "label": "Start with a free score", "href": "/", "primary": true }
     ],
     "sections": [
       {
         "id": "plans",
-        "title": "Choose a plan",
+        "title": "LinkedIn optimizer pricing: choose a plan",
         "body": "Three plans, pay for what you use, no hidden fees.",
         "items": [
           { "title": "Free", "body": "$0. Item-by-item scoring on your device: headline, summary, core keywords, skills, and experience. No sign-up, the free tier never leaves your device, unlimited runs." },
@@ -22,7 +22,7 @@
       {
         "id": "comparison",
         "title": "How the plans differ",
-        "body": "Download a 30-day template for free. Pro and Team add personalized AI strategies and rewrites. Each successful request uses one credit from the same monthly allowance.",
+        "body": "Download a 30-day template for free. Every tier includes the on-device LinkedIn profile review, and Pro and Team add personalized AI strategies and rewrites. Each successful request uses one credit from the same monthly allowance.",
         "table": {
           "caption": "Free vs paid comparison",
           "columns": ["Capability", "Free", "Pro", "Team"],
@@ -43,10 +43,14 @@
       {
         "id": "cta",
         "title": "Get started",
-        "body": "Every plan checks out through secure payment and can be cancelled anytime. Start with the free tier's item-by-item scoring to see where your profile falls short, then decide whether the cloud rewrite is worth it."
+        "body": "Every plan checks out through secure payment and can be cancelled anytime. Start with the free tier's item-by-item scoring to see where your profile falls short, work through the [LinkedIn profile review](/profile/) checklist field by field, and come back to the [free LinkedIn profile review tool](/) to re-score — then decide whether the cloud rewrite is worth it."
       }
     ],
     "faq": [
+      {
+        "question": "How much does a LinkedIn profile review cost?",
+        "answer": "Nothing. The on-device LinkedIn profile review — item-by-item scoring of your headline, About, core keywords, skills, and experience — is free and unlimited, with no sign-up. LinkedIn optimizer pricing only applies to the paid cloud rewrite: Pro is $2 for the first month, then $9/month, and Team is $29/month."
+      },
       {
         "question": "How does the $2 first month for Pro work?",
         "answer": "New customers pay $2 for the first month, then it renews automatically at $9/month. You can cancel when the first month ends; only if you don't cancel does the $9/month continue. Annual plans are a single $90 payment, renewing once a year thereafter."

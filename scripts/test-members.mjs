@@ -43,10 +43,12 @@ test("checkout → verified payment → membership → AI → quota → refund",
   const make = (path, options) => new Request("https://example.org" + path, options);
   const pay = (path, options = { headers: { cookie } }) =>
     handlePay(make("/api/pay/" + path, options), env, "/api/pay/" + path.split("?")[0]);
-  const generate = (language, session = cookie) => handleGenerate(make("/api/generate", {
+  const generate = (language, session = cookie, task = "company") => handleGenerate(make("/api/generate", {
     method: "POST", headers: { cookie: session, "Content-Type": "application/json" },
-    body: JSON.stringify({ text: "I design gardens.", task: "company", language }),
+    body: JSON.stringify({ text: "I design gardens.", task, language }),
   }), env);
+  const checkoutLanguages = [];
+  let rejectCoupon = true;
   let action = "allow", scans = 0, calls = 0, fail = false, last;
   t.mock.method(globalThis, "fetch", async (url, options) => {
     const body = JSON.parse(options.body);
@@ -59,8 +61,10 @@ test("checkout → verified payment → membership → AI → quota → refund",
         if (action === "offline") throw new Error("offline");
         return Response.json({ data: { action } });
       }
+      checkoutLanguages.push(body.language);
       assert.equal(body.productId, env.WAFFO_PRODUCT_PRO);
       assert.equal(body.couponId, env.WAFFO_COUPON_PRO_INTRO);
+      if (rejectCoupon) throw new Error("PRODUCT_NOT_ELIGIBLE");
       return Response.json({ data: { sessionId: "session1", checkoutUrl: "https://example.org/hosted" } });
     }
     assert.equal(options.redirect, "manual");
@@ -75,8 +79,15 @@ test("checkout → verified payment → membership → AI → quota → refund",
   db.exec("UPDATE plans SET generation_allowance=5 WHERE tier='free'");
   assert.equal((await generate()).status, 402);
   assert.equal(calls, 0);
+  for (const path of ["/pricing/", "/zh/pricing/"]) {
+    const rejected = await pay("checkout?plan=pro&from=" + encodeURIComponent(path), { headers: { cookie, Accept: "text/html" } });
+    assert.equal(rejected.headers.get("location"), "https://example.org" + path + "?checkout=failed");
+    assert.equal(db.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 0);
+  }
+  rejectCoupon = false;
   const checkout = await pay("checkout?plan=pro");
   assert.equal(checkout.headers.get("location"), "https://example.org/hosted#token=fixture");
+  assert.deepEqual(checkoutLanguages, ["en", "zh-Hans", "en"]);
   const order = db.prepare("SELECT * FROM orders").get();
   const hook = (eventType, mode = "test", valid = true) => {
     const body = JSON.stringify({ storeId: env.WAFFO_STORE_ID, eventType, eventId: eventType + "-1", mode,
@@ -112,9 +123,12 @@ test("checkout → verified payment → membership → AI → quota → refund",
   assert.match(last.body.messages[0].content, /Chinese/);
   assert.equal(last.url, "https://model.example.org/v1/chat/completions");
   assert.equal(scans, 6);
+  assert.equal((await generate("en", cookie, "strategy")).status, 200);
+  assert.match(last.body.messages[0].content, /30 distinct/);
+  assert.equal(scans, 7);
   fail = true;
   assert.equal((await generate()).status, 502);
-  assert.equal((await plan()).used.cloud_generation, 2);
+  assert.equal((await plan()).used.cloud_generation, 3);
   fail = false;
   db.prepare("UPDATE usage_counters SET count=199 WHERE period=?").run(periodFor());
   const before = calls;

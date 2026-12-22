@@ -11,6 +11,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
+import CalendarPage from "./CalendarPage";
 import ProfilePage from "./ProfilePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
+  "/linkedin-content-calendar/": CalendarPage,
   "/profile/": ProfilePage,
 };
 

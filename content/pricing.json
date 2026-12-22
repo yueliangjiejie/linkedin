@@ -72,16 +72,18 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Product",
+          "@type": "Service",
           "name": "LinkedIn Optimizer Pro",
           "description": "The Pro tier of the LinkedIn optimization tool: 200 high-quality AI credits a month, including item-by-item scoring.",
-          "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
+          "provider": { "@type": "Organization", "name": "LinkedIn Optimizer" },
+          "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://linkedinoptimizer.org/pricing/" }
         },
         {
-          "@type": "Product",
+          "@type": "Service",
           "name": "LinkedIn Optimizer Team",
           "description": "The Team tier of the LinkedIn optimization tool: 600 high-quality AI credits a month.",
-          "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
+          "provider": { "@type": "Organization", "name": "LinkedIn Optimizer" },
+          "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://linkedinoptimizer.org/pricing/" }
         },
         {
           "@type": "FAQPage",
@@ -144,16 +146,18 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Product",
+          "@type": "Service",
           "name": "Linkedin 优化 专业版",
           "description": "LinkedIn 优化工具的专业版：每月 200 次云端高质量改写，含逐项评分。",
-          "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
+          "provider": { "@type": "Organization", "name": "LinkedIn Optimizer" },
+          "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://linkedinoptimizer.org/zh/pricing/" }
         },
         {
-          "@type": "Product",
+          "@type": "Service",
           "name": "Linkedin 优化 团队版",
           "description": "LinkedIn 优化工具的团队版：每月 600 次云端高质量改写。",
-          "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
+          "provider": { "@type": "Organization", "name": "LinkedIn Optimizer" },
+          "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://linkedinoptimizer.org/zh/pricing/" }
         },
         {
           "@type": "FAQPage",

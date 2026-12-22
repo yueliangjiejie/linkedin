@@ -103,6 +103,8 @@ export default function HomePage({ route, content, config }: HomePageProps) {
       <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool id="tool" title={c.h1} intro={c.heroText}>
+          <p><a className="ss-secondary" href={(zh ? "/zh" : "") + "/linkedin-content-calendar/"}>{zh ? "免费规划30天内容" : "Plan 30 days of posts →"}</a>{" "}
+            <a href={(zh ? "/zh" : "") + "/profile/"}>{zh ? "查看个人主页指南" : "Read the profile guide"}</a></p>
           <ScoreRewriteTool language={language} labels={s} />
         </HeroTool>
 

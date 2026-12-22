@@ -5,7 +5,7 @@ import type { TaskId } from "@/lib/ui-strings";
 import { usePlan } from "./usePlan";
 
 export default function MemberRewrite({ text, task, language, copyText }: {
-  text: string; task: TaskId; language: "en" | "zh"; copyText: (value: string) => Promise<boolean>;
+  text: string; task: TaskId | "strategy"; language: "en" | "zh"; copyText: (value: string) => Promise<boolean>;
 }) {
   const { plan } = usePlan();
   const zh = language === "zh";
@@ -15,6 +15,10 @@ export default function MemberRewrite({ text, task, language, copyText }: {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [balance, setBalance] = useState<number>();
+  const strategy = task === "strategy";
+  if (strategy && !plan?.paid) return <a className="ss-secondary" data-shipsite-cta="" data-shipsite-moment="calendar" href={home + "pricing/"}>
+      {zh ? "查看会员套餐，解锁 AI 内容策略" : "See plans for a personalized AI strategy"}
+    </a>;
   if (!plan) return null;
   if (!plan.paid) {
     if (!plan.signedIn && plan.signInReady) {
@@ -46,7 +50,7 @@ export default function MemberRewrite({ text, task, language, copyText }: {
       } else if (res.status === 401 || res.status === 402) {
         setMessage(zh ? "请重新登录并检查订阅状态。" : "Sign in again and check your subscription.");
       } else {
-        setMessage(zh ? "改写失败，请稍后再试。" : "Rewrite failed. Please try again later.");
+        setMessage(zh ? "生成失败，请稍后再试。" : "Generation failed. Please try again later.");
       }
     } catch {
       setMessage(zh ? "网络异常，请刷新查看剩余额度。" : "Connection lost. Refresh to check your balance.");
@@ -56,8 +60,8 @@ export default function MemberRewrite({ text, task, language, copyText }: {
   }
   return (
     <section className="score-card" data-member-rewrite="">
-      <h2>{zh ? "会员 AI 改写" : "AI rewrite"}</h2>
-      <p>{zh ? "本月剩余次数" : "Rewrites left this month"} · {remaining}</p>
+      <h2>{zh ? (strategy ? "AI 内容策略" : "会员 AI 改写") : (strategy ? "AI content strategy" : "AI rewrite")}</h2>
+      <p>{zh ? "本月剩余次数" : "AI credits left this month"} · {remaining}</p>
       {plan.provider ? <>
         <label className="score-label" htmlFor="rewrite-language">{zh ? "输出语言" : "Output language"}</label>
         <select className="score-select" id="rewrite-language" disabled={busy} value={output}
@@ -65,12 +69,12 @@ export default function MemberRewrite({ text, task, language, copyText }: {
           <option value="en">English</option>
           <option value="zh">中文</option>
         </select>
-        <p>{zh ? "原文先由 Waffo 安全检查，通过后才发给模型，成功后使用一次额度。" : "Waffo checks your draft for safety before it goes to the AI provider. Each successful rewrite uses one credit."}{" "}
+        <p>{zh ? "原文先由 Waffo 安全检查，通过后才发给模型，成功后使用一次额度。" : "Waffo checks your draft for safety before it goes to the AI provider. Each successful request uses one credit."}{" "}
           <a href={home + "privacy/"} target="_blank" rel="noopener">{zh ? "隐私政策" : "Privacy policy"}</a>
         </p>
         {text.length > 5000 && <p>{zh ? "请缩短到 5000 字符以内。" : "Shorten your text to 5,000 characters or fewer."}</p>}
         <button type="button" className="ss-secondary" disabled={busy || !remaining || text.length > 5000} onClick={run}>
-          {busy ? (zh ? "改写中…" : "Rewriting…") : (zh ? "用 AI 改写" : "Rewrite with AI")}
+          {busy ? (zh ? (strategy ? "生成中…" : "改写中…") : (strategy ? "Planning…" : "Rewriting…")) : (zh ? (strategy ? "生成 AI 策略" : "用 AI 改写") : (strategy ? "Create AI strategy" : "Rewrite with AI"))}
         </button>
       </> : <p>{zh ? "模型暂时不可用。" : "AI rewrites are temporarily unavailable."}</p>}
       {answer && <>

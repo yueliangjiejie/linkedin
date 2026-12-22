@@ -2,8 +2,8 @@
   "en": {
     "title": "LinkedIn Optimizer | Free Profile and Post Review",
     "description": "Score your LinkedIn profile, company page or post. Get specific feedback and copy an edited draft in your browser. No account required.",
-    "h1": "Improve your LinkedIn profile or post",
-    "heroText": "Paste your text to see what works, where you lose points and how to improve it. Review each suggestion or copy the full draft. Free scoring and editing run in your browser.",
+    "h1": "Build your professional brand on LinkedIn",
+    "heroText": "Show potential clients what you do best. Review your profile or post for free, then plan a month of topics for your audience. Free tools run in your browser. Only a requested member AI action sends your draft for processing.",
     "ctas": [
       { "label": "Paste text, start a free score", "href": "/", "primary": true },
       { "label": "See Pro pricing", "href": "/pricing/", "primary": false }
@@ -150,8 +150,8 @@
   "zh": {
     "title": "Linkedin 优化｜免费逐项评分与改写工具",
     "description": "免费逐项评分你的 LinkedIn 个人档案与帖子，指出问题、给可复制的改写建议；不用注册、不限次数。需要更地道的成品时，专业版在云端几秒完成。",
-    "h1": "LinkedIn 优化：逐项评分，改到能发布",
-    "heroText": "把你的个人档案或帖子文本粘进来，工具立即逐项打分：从头像与封面、专业标题、个人简介，到帖子钩子和去 AI 味，每项都说明差在哪、怎么改。评分和基础改写在你的设备上完成，不用注册，也没有使用计数；要几秒拿到可直接发布的成品时，再考虑专业版的云端改写。",
+    "h1": "打造你的 LinkedIn 专业品牌",
+    "heroText": "让潜在客户看懂你的专长。免费检查个人简介或帖子，再为目标受众规划一个月的选题。免费工具在浏览器内处理，主动使用会员 AI 功能才会提交文稿。",
     "ctas": [
       { "label": "粘贴文本，开始免费评分", "href": "/", "primary": true },
       { "label": "查看专业版", "href": "/pricing/", "primary": false }

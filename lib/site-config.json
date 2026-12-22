@@ -212,6 +212,17 @@
       "lastModified": "2026-12-11"
     },
     {
+      "path": "/linkedin-content-calendar/",
+      "contentKey": "calendar",
+      "role": "tool",
+      "title": "领英内容日历与个人品牌定位",
+      "description": "免费制作30天领英内容日历",
+      "index": true,
+      "navLabel": "内容日历",
+      "lastModified": "2026-12-19",
+      "canonical": "/linkedin-content-calendar/"
+    },
+    {
       "path": "/profile/",
       "contentKey": "profile",
       "role": "guide",
@@ -224,6 +235,7 @@
     }
   ],
   "nav": [
+    { "label": "内容日历", "href": "/linkedin-content-calendar/" },
     {
       "label": "LinkedIn 优化",
       "href": "/"

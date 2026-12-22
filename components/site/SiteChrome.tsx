@@ -2,12 +2,13 @@
 
 import { Brand, Footer, Header } from "@/components/Layout";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { normalizeRoutePath, splitLocalePath } from "@/lib/site-config";
-import { useEffect } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const labels: Record<string, string> = {
+  "/linkedin-content-calendar/": "Content calendar",
   "/": "Free scoring tool", "/profile/": "Profile guide", "/pricing/": "Pricing",
   "/contact/": "Contact", "/privacy/": "Privacy policy", "/terms/": "Terms of service",
   "/cookies/": "Cookie policy", "/refund/": "Refunds and cancellations",
@@ -34,20 +35,18 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const s = uiStringsFor(zh ? "zh" : "en");
   const current = splitLocalePath(currentPath ?? path).basePath;
   const opposite = zh ? path.slice(3) || "/" : "/zh" + path;
+  const [suffix, setSuffix] = useState("");
   useEffect(() => {
-    const url = new URL(location.href);
-    const requested = url.searchParams.get("lang");
-    let preferred = requested;
-    try {
-      if (requested === "en" || requested === "zh") localStorage.setItem("lio.locale", requested);
-      else if (zh) localStorage.setItem("lio.locale", "zh");
-      else preferred = localStorage.getItem("lio.locale");
-    } catch { /* Explicit language links also work without storage. */ }
-    if ((zh && preferred === "en") || (!zh && preferred === "zh")) {
-      url.pathname = opposite;
-      location.replace(url);
-    }
-  }, [opposite, zh]);
+    // Keep the original query encoding and follow in-page navigation.
+    const sync = () => setSuffix(window.location.search + window.location.hash);
+    sync();
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
+  }, [path]);
   return (
     <Header
       brand={
@@ -64,7 +63,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       ))}
       actions={
         <>
-          <a className="language-link" href={opposite + "?lang=" + (zh ? "en" : "zh")} lang={zh ? "en" : "zh"}>
+          <a className="language-link" href={opposite + suffix} lang={zh ? "en" : "zh"}>
             {zh ? "English" : "中文"}
           </a>
           <a className="ss-cta" href={zh ? "/zh/#tool" : "/#tool"}>

@@ -67,7 +67,7 @@ const zh = {
   pricingYear: "年付",
   plansComingSoon: "即将上线，暂不可购买",
   plansProTeamPrefix: "专业版与团队版",
-  paymentMarks: "支持的付款方式：信用卡（Visa / Mastercard）、支付宝、微信支付",
+  paymentMarks: "订阅可使用 Visa 或 Mastercard，其他可用方式请查看结账页。",
   realResultsNote: "近 7 天有 {n} 次真实评分结果。",
 
   tasks: {
@@ -247,7 +247,7 @@ const en: UiStrings = {
   pricingYear: "Yearly",
   plansComingSoon: "Coming soon — not available for purchase yet",
   plansProTeamPrefix: "Pro and Team: ",
-  paymentMarks: "Payment methods accepted: credit card (Visa / Mastercard), Alipay, WeChat Pay",
+  paymentMarks: "Pay by Visa or Mastercard. Other available methods appear at checkout.",
   realResultsNote: "{n} real scoring results in the past 7 days.",
 
   tasks: {

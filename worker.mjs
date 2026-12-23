@@ -53,6 +53,13 @@ import { handlePay } from "./backend/pay.mjs";
 import { handleGenerate } from "./backend/generate.mjs";
 import { handleContact } from "./backend/contact.mjs";
 import { handleEvents, handleStats } from "./backend/events.mjs";
+import { json, errorJson } from "./backend/util.mjs";
+// The site's measurement mode (lib/site-config.json runtimePrivacy, read
+// through the kit's own module at build time): "none" records nothing,
+// "session" records only consented visits, "aggregate" records anonymous
+// counts. The events route derives its consent policy from this constant, so
+// it never depends on an API or the database to know its own policy.
+import measurementMode from "./lib/shipsite-measure-mode.js";
 
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
 export function withMeasurementHosts(policy, extraHosts = []) {
@@ -246,7 +253,7 @@ async function apiResponse(request, env) {
     else if (pathname.startsWith("/api/pay/")) api = await handlePay(request, env, pathname);
     else if (pathname === "/api/generate") api = await handleGenerate(request, env);
     else if (pathname === "/api/_site/contact") api = await handleContact(request, env);
-    else if (pathname === "/api/_site/events") api = await handleEvents(request, env);
+    else if (pathname === "/api/_site/events") api = await handleSiteEvents(request, env);
     else if (pathname === "/api/_site/stats") api = await handleStats(request, env);
     else api = jsonError("not_found", 404);
   } catch (error) {
@@ -267,6 +274,99 @@ async function apiResponse(request, env) {
     headers.set("X-Frame-Options", "DENY");
   }
   return new Response(api.body, { status: api.status, headers });
+}
+
+// POST /api/_site/events — the Worker-side gate in front of the page
+// measurement inbox (owner-accounts.md "Events"). backend/events.mjs keeps
+// the shape checks, the reserved-name 400, the per-visitor rate limit and
+// the best-effort D1 insert; this wrapper applies the privacy policy before
+// anything reaches storage:
+// - the server-only funnel names (purchase, refund, checkout_started,
+//   checkout_completed, checkout_expired, payment_failed) are refused with
+//   400 reserved_event, before the probe drop, so Shipsite's own
+//   checkout_completed check still gets the 400 it expects;
+// - x-shipsite-probe: 1 (Shipsite's own checks) and props.probe=1 (the kit's
+//   marking for automated visits) get a clean 2xx but are never persisted;
+// - DNT: 1 and Sec-GPC: 1 are never recorded;
+// - consent follows the site's measurement mode: "none" records nothing,
+//   "session" records only consented visits (the kit sends sid only after
+//   consent), "aggregate" records anonymous counts and never keeps a visit
+//   id, so this site (aggregate) stores no sid at all;
+// - props are reduced to the plan's whitelist: short validated
+//   utm_source/utm_medium/utm_campaign/utm_content labels, kept only on
+//   external entrances (props.entrance === true). Raw URLs, query strings
+//   and user identifiers cannot survive: every other prop is dropped here.
+// The route answers without the database: storage failures come back as
+// stored:false inside a 2xx and the limiter fails open.
+const WORKER_ONLY_EVENT_NAMES = new Set([
+  "purchase", "refund", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed",
+]);
+const EVENT_UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+// The same short plain-label shape the checkout route validates attribution
+// with — nothing that could carry a URL, a query string or an identifier.
+const EVENT_UTM_LABEL_RE = /^[a-z0-9][a-z0-9_.-]{0,39}$/;
+
+async function handleSiteEvents(request, env) {
+  if (request.method !== "POST") return handleEvents(request, env);
+  if ((request.headers.get("dnt") ?? "").trim() === "1" || (request.headers.get("sec-gpc") ?? "").trim() === "1") {
+    return json({ ok: true, stored: false });
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return errorJson("invalid_input", 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return errorJson("invalid_input", 400);
+  if (WORKER_ONLY_EVENT_NAMES.has(body.name)) return errorJson("reserved_event", 400);
+  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  if ((request.headers.get("x-shipsite-probe") ?? "").trim() === "1" || props.probe === 1 || props.probe === "1" || props.probe === true || body.probe === 1 || body.probe === "1") {
+    return json({ ok: true, stored: false });
+  }
+  if (measurementMode === "none") return json({ ok: true, stored: false });
+  const sid = typeof body.sid === "string" && body.sid ? body.sid.slice(0, 64) : "";
+  if (measurementMode === "session" && !sid) return json({ ok: true, stored: false });
+  const cleanProps = {};
+  if (props.entrance === true) {
+    for (const key of EVENT_UTM_KEYS) {
+      const value = typeof props[key] === "string" ? props[key].trim().toLowerCase() : "";
+      if (EVENT_UTM_LABEL_RE.test(value)) cleanProps[key] = value;
+    }
+  }
+  const forward = new Request(request.url, {
+    method: "POST",
+    headers: eventForwardHeaders(request),
+    body: JSON.stringify({
+      name: body.name,
+      path: sanitizedEventPath(body.path),
+      props: cleanProps,
+      sid: measurementMode === "session" ? sid : null,
+    }),
+  });
+  return handleEvents(forward, env);
+}
+
+// Headers for the rebuilt inbox request: keep the rate-limit identity
+// (x-shipsite-qa-visit, CF-Connecting-IP), drop the probe marker and the old
+// body's length and type so the sanitized body defines them.
+function eventForwardHeaders(request) {
+  const headers = new Headers();
+  for (const [name, value] of request.headers) {
+    const lower = name.toLowerCase();
+    if (lower === "content-length" || lower === "content-type" || lower === "x-shipsite-probe") continue;
+    headers.set(name, value);
+  }
+  headers.set("Content-Type", "application/json");
+  return headers;
+}
+
+// The page path only: no query string, no fragment; anything that does not
+// look like a site path collapses to "/" so no raw URL is ever stored.
+function sanitizedEventPath(value) {
+  let path = typeof value === "string" ? value.split("?")[0].split("#")[0] : "";
+  if (!path.startsWith("/")) path = `/${path}`;
+  if (path.length > 1 && !/^[A-Za-z0-9._~\-/%]+$/.test(path.slice(1))) return "/";
+  return path.slice(0, 200) || "/";
 }
 
 function jsonError(error, status) {

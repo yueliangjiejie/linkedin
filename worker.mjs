@@ -52,7 +52,8 @@ import { handleAuth } from "./backend/auth.mjs";
 import { handlePay } from "./backend/pay.mjs";
 import { handleGenerate } from "./backend/generate.mjs";
 import { handleContact } from "./backend/contact.mjs";
-import { handleEvents, handleStats } from "./backend/events.mjs";
+import { handleStats } from "./backend/events.mjs";
+import { json, errorJson, hexId, nowIso, rateLimited, requestKey } from "./backend/util.mjs";
 
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
 export function withMeasurementHosts(policy, extraHosts = []) {
@@ -246,7 +247,7 @@ async function apiResponse(request, env) {
     else if (pathname.startsWith("/api/pay/")) api = await handlePay(request, env, pathname);
     else if (pathname === "/api/generate") api = await handleGenerate(request, env);
     else if (pathname === "/api/_site/contact") api = await handleContact(request, env);
-    else if (pathname === "/api/_site/events") api = await handleEvents(request, env);
+    else if (pathname === "/api/_site/events") api = await handleSiteEvents(request, env);
     else if (pathname === "/api/_site/stats") api = await handleStats(request, env);
     else api = jsonError("not_found", 404);
   } catch (error) {
@@ -274,4 +275,144 @@ function jsonError(error, status) {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
   });
+}
+
+// POST /api/_site/events — the site's measurement inbox, served by this
+// Worker itself (task_d62dad8d09fb4fb1a2ba): visitors ran the tool on the
+// live site but their task_start/task_complete never reached shipsite_events.
+// The route now lives here with the delivery contract from owner-accounts.md
+// "Events", mirroring backend/events.mjs's best-effort insert (2xx even when
+// storage fails) and adding what the record owes:
+//   - the kit's single {name, path, props, sid} body, empty sid in aggregate
+//     mode included;
+//   - a probe is acknowledged, never stored: header x-shipsite-probe: 1 or
+//     props.probe=1 answers 200 {stored:false}, so Shipsite's own checks and
+//     every automated browser write no row on production;
+//   - the Worker-only names are refused with 400 reserved_event — a browser
+//     can send anything, and only the Worker's own code writes those rows
+//     with an "evs_" id;
+//   - no raw URL, no query string and no user identifier is ever stored:
+//     path keeps only its path part, sid only the kit's 16-hex visit id, and
+//     props survive a whitelist of short scalars (the plan's event vocabulary
+//     plus tool_job's four own numbers).
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const EVENT_SID_RE = /^[0-9a-f]{16}$/;
+const EVENT_BODY_MAX = 8192;
+const EVENT_PATH_MAX = 200;
+const EVENT_PROPS_MAX = 2000;
+const WORKER_ONLY_EVENTS = new Set([
+  "purchase", "refund", "paid_task", "checkout_started", "checkout_completed",
+  "checkout_error", "checkout_expired", "payment_failed",
+]);
+const EVENT_PROPS = new Set([
+  // page_view: a host and utm_source, never an address.
+  "entrance", "referrer", "utm_source", "returning",
+  // paywall_shown / cta_click / price_view: the selling funnel's marks.
+  "where", "reason", "moment", "offer_id", "variant",
+  // tool_job / task_error / first_paid_use: the job without its content.
+  "next", "outcome", "lane", "ms", "dur_s", "fmt", "kbps", "use", "plan_id",
+  // the kit's own tags.
+  "retry", "probe", "test", "site_version_id",
+]);
+// Only a valid sid (a consented "session" visit) may carry these; this site
+// measures in aggregate, where they are never kept.
+const EVENT_SESSION_PROPS = new Set(["attempt_id", "ref", "sfr"]);
+const EVENT_MOMENTS = new Set(["wait", "limit", "result", "export", "return", "page"]);
+const EVENT_NEXT = new Set(["play", "download", "adjust", "retry", "another", "leave"]);
+const EVENT_OUTCOMES = new Set(["ok", "error", "stopped"]);
+const EVENT_LANES = new Set(["device", "cloud"]);
+
+// One whitelisted prop: a short scalar only. Anything that could carry an
+// address (a scheme, a protocol-relative host, a "?"), a control byte or a
+// value past 120 characters is dropped; an enumerated key keeps only the
+// plan's own code, so a bad value drops the key, never the event.
+function cleanEventProp(key, value) {
+  if (typeof value === "boolean") {
+    return key === "entrance" || key === "returning" || key === "retry" || key === "probe" || key === "test" ? value : undefined;
+  }
+  if (typeof value === "number") {
+    return Number.isFinite(value) && (key === "ms" || key === "dur_s" || key === "kbps" || key === "probe" || key === "test") ? value : undefined;
+  }
+  if (typeof value !== "string" || !value || value.length > 120) return undefined;
+  if (/(?:https?|ftp):/i.test(value) || value.includes("://") || value.startsWith("//") || value.includes("?") || /[\u0000-\u001f\u007f]/.test(value)) return undefined;
+  if (key === "moment") return EVENT_MOMENTS.has(value) ? value : undefined;
+  if (key === "next") return EVENT_NEXT.has(value) ? value : undefined;
+  if (key === "outcome") return EVENT_OUTCOMES.has(value) ? value : undefined;
+  if (key === "lane") return EVENT_LANES.has(value) ? value : undefined;
+  if (key === "utm_source") return /^[a-z0-9][a-z0-9._-]{0,79}$/i.test(value) ? value.toLowerCase() : undefined;
+  if (key === "referrer") return /^[a-z0-9][a-z0-9.-]*$/i.test(value) ? value.toLowerCase() : undefined;
+  return value;
+}
+
+// The row's props: the whitelist, then the session-only tags (only beside the
+// kit's own 16-hex visit id), then at most 4 plain numbers under lowercase
+// keys of the tool's own (tool_job), and never more JSON than the inbox
+// keeps — extra keys are dropped whole, never truncated into invalid JSON.
+function eventPropsJson(rawProps, sid) {
+  const out = {};
+  if (rawProps && typeof rawProps === "object" && !Array.isArray(rawProps)) {
+    let ownNumbers = 0;
+    for (const [key, value] of Object.entries(rawProps)) {
+      if (EVENT_PROPS.has(key)) {
+        const cleaned = cleanEventProp(key, value);
+        if (cleaned !== undefined) out[key] = cleaned;
+      } else if (sid && EVENT_SESSION_PROPS.has(key)) {
+        if (typeof value === "string" && EVENT_SID_RE.test(value)) out[key] = value;
+      } else if (
+        ownNumbers < 4 && !EVENT_SESSION_PROPS.has(key) &&
+        /^[a-z][a-z0-9_]{0,39}$/.test(key) &&
+        typeof value === "number" && Number.isFinite(value)
+      ) {
+        out[key] = value;
+        ownNumbers += 1;
+      }
+    }
+  }
+  let propsJson = JSON.stringify(out);
+  for (const key of Object.keys(out)) {
+    if (propsJson.length <= EVENT_PROPS_MAX) break;
+    delete out[key];
+    propsJson = JSON.stringify(out);
+  }
+  return propsJson;
+}
+
+// The route. A delivered or deliberately ignored event answers 2xx, a body
+// it refuses a safe 4xx (never 404), and the insert stays best-effort: the
+// page has already sent the event, so a storage failure must never fail the
+// visitor's request — it is acknowledged with {stored:false} either way.
+async function handleSiteEvents(request, env) {
+  if (request.method !== "POST") return errorJson("method_not_allowed", 405);
+  if ((request.headers.get("x-shipsite-probe") ?? "").trim() === "1") return json({ ok: true, stored: false });
+  if (Number(request.headers.get("content-length") ?? "0") > EVENT_BODY_MAX) return errorJson("payload_too_large", 413);
+  if (await rateLimited(env, "events", requestKey(request), 120, 60)) return errorJson("rate_limited", 429);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return errorJson("invalid_input", 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return errorJson("invalid_input", 400);
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!EVENT_NAME_RE.test(name)) return errorJson("invalid_input", 400);
+  if (WORKER_ONLY_EVENTS.has(name)) return errorJson("reserved_event", 400);
+  const rawProps = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  if (rawProps.probe === 1 || rawProps.probe === "1" || rawProps.probe === true) return json({ ok: true, stored: false });
+  // The page's pathname only: the query string and any full URL are cut off
+  // before they can reach the row.
+  let path = typeof body.path === "string" && body.path ? body.path.split(/[?#]/)[0].slice(0, EVENT_PATH_MAX) : "/";
+  if (!path.startsWith("/")) path = "/";
+  // Only the kit's own 16-hex visit id is kept as sid; anything else — any
+  // identifier a client invents — is stored as nothing.
+  const sid = typeof body.sid === "string" && EVENT_SID_RE.test(body.sid) ? body.sid : null;
+  const props = eventPropsJson(rawProps, sid);
+  let stored = true;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)"
+    ).bind(hexId("evt", 8), name, path, props, nowIso(), sid).run();
+  } catch {
+    stored = false;
+  }
+  return json({ ok: true, stored });
 }

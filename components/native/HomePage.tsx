@@ -23,10 +23,25 @@ type SectionLike = {
   table?: TableLike;
 };
 type CtaLike = { label: string; href: string; primary?: boolean };
+type CompareTable = {
+  caption?: string;
+  columns: string[];
+  rows: Array<{ cells: string[] }>;
+};
+type FollowBlock = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: ItemLike[];
+  compare?: CompareTable;
+  note?: string;
+  cta?: CtaLike;
+};
 type HomeContent = {
   h1?: string;
   heroText?: string;
   ctas?: CtaLike[];
+  toolFollow?: FollowBlock[];
   sections?: SectionLike[];
   faq?: Array<{ question: string; answer: string }>;
 };
@@ -107,6 +122,50 @@ export default function HomePage({ route, content, config }: HomePageProps) {
             <a href={(zh ? "/zh" : "") + "/profile/"}>{zh ? "查看个人主页指南" : "Read the profile guide"}</a></p>
           <ScoreRewriteTool language={language} labels={s} />
         </HeroTool>
+
+        {(c.toolFollow ?? []).map((block) => (
+          <Section key={block.id} id={block.id} title={block.title} lead={block.body}>
+            {block.items ? (
+              <Points items={block.items.map((item) => ({ title: item.title, text: item.body }))} />
+            ) : null}
+            {block.compare ? (
+              <div className="ss-scroll">
+                <table className="score-table">
+                  {block.compare.caption ? <caption>{block.compare.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {block.compare.columns.map((column) => (
+                        <th key={column} scope="col">
+                          {column}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.compare.rows.map((row, index) => (
+                      <tr key={index}>
+                        {row.cells.map((cell, cellIndex) => (
+                          <td key={cellIndex}>{inline(cell)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
+            {block.note ? <p className="score-table-note">{block.note}</p> : null}
+            {block.cta ? (
+              <p>
+                <a
+                  className="ss-secondary"
+                  href={(zh ? "/zh" : "") + (block.cta.href === "/" ? "/#tool" : block.cta.href)}
+                >
+                  {block.cta.label}
+                </a>
+              </p>
+            ) : null}
+          </Section>
+        ))}
 
         {sections.map((section) => {
           switch (section.id) {

@@ -1,0 +1,11 @@
+.page {max-width: 860px; margin: 3rem auto; padding: 0 22px; line-height: 1.6; overflow-wrap: anywhere}
+.page strong {color:#03645a; letter-spacing:.12em}
+.page h1 {font-size:clamp(2rem,5vw,3.4rem); line-height:1.08; margin:.6em 0}
+.page h2 {font-size:1.5rem; margin-top:1.6em}
+.page p {margin:1em 0}
+.page form {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;background:#edf5f3;color:#143b38;padding:1.3rem;border-radius:16px;align-items:end}
+.page label {font-weight:600;min-width:0}
+.page input,.page select {width:100%;display:block;padding:10px;margin-top:6px;border:1px solid #849d99;background:white;color:#182d2b;border-radius:7px;font:400 16px/1.4 system-ui}
+.page form button {background:#065f55;color:white;border-radius:8px;padding:12px;cursor:pointer}
+.page ol {list-style:decimal;padding-left:2rem}
+.page li {padding:.65em;border-bottom:1px solid #cadbd7}

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePlan } from "./usePlan";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export type PlanTier = {
   id: string;
@@ -37,11 +37,19 @@ export default function PricingPlans({
   year: PlanTier[];
 }) {
   const { plan, pending } = usePlan();
+  const [checkoutFailed, setCheckoutFailed] = useState(false);
+  useEffect(() => {
+    setCheckoutFailed(new URLSearchParams(location.search).get("checkout") === "failed");
+  }, []);
   const home = zh ? "/zh/" : "/";
   const back = home + "pricing/";
   const [billing, setBilling] = useState<"month" | "year">("month");
   return (
     <div className="plans">
+      {checkoutFailed && <p role="alert">
+        {zh ? "暂时无法打开收银台，订阅未确认。请稍后重试，或" : "We couldn’t open checkout. Your subscription hasn’t been confirmed. Try again later or "}
+        <a href={home + "contact/"}>{zh ? "联系支持" : "contact support"}</a>{zh ? "。" : "."}
+      </p>}
       <div className="plan-toggle" role="group" aria-label={labels.groupAria}>
         <button
           type="button"
@@ -60,11 +68,11 @@ export default function PricingPlans({
           {labels.year}
         </button>
       </div>
-      <ul className="plans-grid" data-billing={billing}>
+      <ul data-price-table="" className="plans-grid" data-billing={billing}>
         {(billing === "month" ? month : year).map((tier, index) => (
           <PlanCard key={`${billing === "month" ? "m" : "y"}${index}-${tier.id}`} tier={tier}
             checkout={plan?.checkoutReady && !plan.paid && !pending && tier.id !== "free" ? (
-              <a className="ss-secondary plan-cta" href={plan.signedIn
+              <a data-shipsite-checkout="" data-product={tier.id} data-shipsite-cta="" data-shipsite-offer={tier.id} data-shipsite-moment="pricing" className="ss-secondary plan-cta" href={plan.signedIn
                 ? "/api/pay/checkout?plan=" + tier.id + "&from=" + encodeURIComponent(back)
                 : "/api/auth/google/start?return=" + encodeURIComponent(back)}>
                 {plan.signedIn ? (zh ? "订阅" : "Subscribe to") : (zh ? "登录后订阅" : "Sign in for")} {tier.name}

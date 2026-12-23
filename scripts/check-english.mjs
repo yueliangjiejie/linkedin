@@ -12,7 +12,7 @@ try {
       permissions: ["clipboard-read", "clipboard-write"],
     });
     page.setDefaultTimeout(10000);
-    for (const slug of ["profile", "pricing", "contact", "privacy", "cookies", "terms", "refund", ""]) {
+    for (const slug of ["linkedin-content-calendar", "profile", "pricing", "contact", "privacy", "cookies", "terms", "refund", ""]) {
       const path = slug ? "/" + slug + "/" : "/";
       assert.equal((await page.goto(path)).status(), 200, path);
       assert.equal(await page.locator("html").getAttribute("lang"), "en");
@@ -46,16 +46,44 @@ try {
       await page.getByText("Copied", { exact: true }).first().waitFor();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
     }
-    for (const lang of ["zh", "en"]) {
+    // Returning visitors may still have the previous site's saved language.
+    await page.evaluate(() => localStorage.setItem("lio.locale", "zh"));
+    for (const path of ["/", "/pricing/", "/profile/"]) {
+      await page.goto(path, { waitUntil: "networkidle" });
+      assert.equal(new URL(page.url()).pathname, path);
+      assert.equal(await page.locator("html").getAttribute("lang"), "en");
       await page.locator(".language-link").click();
-      await page.waitForURL("**/?lang=" + lang);
-      await page.waitForFunction(l => localStorage.getItem("lio.locale") === l, lang);
-      await page.goto("/");
-      await page.locator('html[lang="' + lang + '"] #score-text').waitFor();
+      await page.waitForURL("/zh" + path);
       await page.reload();
-      assert.equal(await page.locator("html").getAttribute("lang"), lang);
-      console.log(width, lang, await page.title());
+      assert.equal(await page.locator("html").getAttribute("lang"), "zh");
+      await page.locator(".language-link").click();
+      await page.waitForURL(path);
+      assert.equal(await page.locator("html").getAttribute("lang"), "en");
     }
+    await page.goto("/zh/");
+    await page.goto("/", { waitUntil: "networkidle" });
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    console.log(width, "English entry and explicit language switching passed");
+
+    const campaign = "?utm_source=qa&utm_campaign=link%20test&utm_content=A%2BB&utm_content=C";
+    for (const [path, suffix] of [["/", campaign], ["/pricing/", "#plans"], ["/profile/", campaign + "#faq"]]) {
+      await page.goto(path + suffix, { waitUntil: "networkidle" });
+      for (const prefix of ["/zh", ""]) {
+        const target = prefix + path + suffix;
+        await page.locator(`a.language-link[href="${target}"]`).click();
+        await page.waitForURL(target);
+        if (suffix.includes("#")) {
+          await page.waitForFunction(() => {
+            const rect = document.querySelector(":target")?.getBoundingClientRect();
+            return rect && rect.top < innerHeight && rect.bottom > 0;
+          });
+        }
+      }
+    }
+    await page.evaluate(() => { location.hash = "checklist"; });
+    await page.locator(`a.language-link[href="/zh/profile/${campaign}#checklist"]`).click();
+    await page.waitForURL("/zh/profile/" + campaign + "#checklist");
+    console.log(width, "Campaign parameters and anchors survived language switching");
     await page.close();
   }
 } finally {

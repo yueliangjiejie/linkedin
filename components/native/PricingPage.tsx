@@ -49,6 +49,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
     bullets: [
       zh ? "逐项评分不限次数" : "Unlimited reviews",
       zh ? "专业标题、个人简介、核心关键词、经历与技能四个维度" : "Headline, summary, keywords and experience",
+      zh ? "30 天选题模板，可下载" : "Downloadable 30-day calendar template",
       zh ? "无需注册，打开就能用" : "No account required",
       zh ? "文本全程不出设备" : "Your text stays on your device",
     ],
@@ -56,16 +57,16 @@ export default function PricingPage({ route, content }: { route: Route; content:
   };
 
   const proBullets = [
-    zh ? "改写配额按个人使用计算" : "Individual rewrite allowance",
+    zh ? "每月 200 次 AI 额度" : "200 AI credits per month",
     zh ? "八个维度与改写对照全部解锁" : "All eight dimensions and side-by-side rewrites",
     zh ? "改写对照一键复制，评分报告一键导出" : "Copy revisions and export your report",
-    zh ? "云端改写排队优先" : "Priority cloud rewrites",
+    zh ? "AI 改写和个性化内容策略" : "AI rewrites and personalized content strategy",
   ];
   const teamBullets = [
-    zh ? "改写配额按团队共享" : "Shared rewrite allowance",
+    zh ? "每月 600 次 AI 额度" : "600 AI credits per month",
     zh ? "3 个席位，适合小团队" : "Three seats for small teams",
-    zh ? "团队统一的语气规范与关键词库" : "Shared tone guidelines and keywords",
-    zh ? "云端改写最高优先级" : "Highest priority for cloud rewrites",
+    zh ? "按受众和目标规划选题" : "Plan topics by audience and goal",
+    zh ? "AI 改写和个性化内容策略" : "AI rewrites and personalized content strategy",
   ];
 
   const month: PlanTier[] = [
@@ -194,7 +195,7 @@ export default function PricingPage({ route, content }: { route: Route; content:
                   {section.table.lastCheckedAt ? (
                     <p className="table-note">
                       {zh ? "价格核对于" : "Prices checked on"}{" "}
-                      <time dateTime={section.lastCheckedAt}>{section.lastCheckedAt}</time>
+                      <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>
                       {zh ? "，如有调整以结账页为准。" : ". The checkout page shows the current price."}
                     </p>
                   ) : null}

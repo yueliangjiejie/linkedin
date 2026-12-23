@@ -158,7 +158,8 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
               </div>
               <p>
                 {zh ? "改完档案后，把文本粘贴到" : "After editing your profile, paste it into the "}<a href="/#tool">{zh ? "免费评分工具" : "free scoring tool"}</a>{zh ? "逐项打分；方案与额度见" : ". For plans and limits, see "}
-                <a href="/pricing/">{zh ? "价格页" : "pricing"}</a>{zh ? "。" : "."}
+                <a href="/pricing/">{zh ? "价格页" : "pricing"}</a>{zh ? "；各档位收费、免费范围与付费时机的完整说明见" : "; for the complete picture — tier prices, what stays free, and when paying is worth it — see the "}
+                <a href={zh ? "/zh/pricing-guide/" : "/pricing-guide/"}>{zh ? "收费指南" : "pricing guide"}</a>{zh ? "。" : "."}
               </p>
             </section>
           ) : null}

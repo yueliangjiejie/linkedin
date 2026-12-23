@@ -1,35 +1,35 @@
 {
   "en": {
-    "title": "LinkedIn Optimizer pricing: free scoring and Pro plan prices | LinkedIn Optimizer",
-    "description": "LinkedIn Optimizer offers free on-device item-by-item scoring with no sign-up. For high-quality cloud rewrites choose Pro: $2 for the first month, then $9/month with 200 cloud rewrites, cancel anytime.",
-    "h1": "LinkedIn Optimizer pricing: score for free, pay only when you need more",
-    "heroText": "The free tier scores your LinkedIn optimization right on your device — no sign-up, no limits. When you want a publish-ready rewrite in seconds, step up to Pro or Team.",
+    "title": "LinkedIn Optimizer pricing: free LinkedIn profile review and Pro plan prices | LinkedIn Optimizer",
+    "description": "LinkedIn optimizer pricing, explained: a free on-device LinkedIn profile review with no sign-up, and Pro from $2 for the first month, then $9/month with 200 cloud rewrites, cancel anytime.",
+    "h1": "LinkedIn optimizer pricing: start with a free LinkedIn profile review, pay only when you need more",
+    "heroText": "The free tier runs a full LinkedIn profile review right on your device — no sign-up, no limits. When you want a publish-ready rewrite in seconds, step up to Pro or Team.",
     "ctas": [
       { "label": "Start with a free score", "href": "/", "primary": true }
     ],
     "sections": [
       {
         "id": "plans",
-        "title": "Choose a plan",
+        "title": "LinkedIn optimizer pricing: choose a plan",
         "body": "Three plans, pay for what you use, no hidden fees.",
         "items": [
           { "title": "Free", "body": "$0. Item-by-item scoring on your device: headline, summary, core keywords, skills, and experience. No sign-up, the free tier never leaves your device, unlimited runs." },
-          { "title": "Pro", "body": "$2 for the first month, then the standard monthly price. 200 cloud rewrites a month: a stronger cloud model turns the scoring suggestions into natural, publish-ready copy, back in seconds. Cancel anytime." },
-          { "title": "Team", "body": "$29/month. 600 cloud rewrites a month, built for HR, sales leaders, and operators who optimize LinkedIn for a whole team or several clients. Cancel anytime." },
+          { "title": "Pro", "body": "$2 for the first month, then the standard monthly price. 200 AI credits a month: a stronger cloud model turns the scoring suggestions into natural, publish-ready copy, back in seconds. Cancel anytime." },
+          { "title": "Team", "body": "$29/month. 600 AI credits a month, built for HR, sales leaders, and operators who optimize LinkedIn for a whole team or several clients. Cancel anytime." },
           { "title": "Save two months annually", "body": "Pro annually $90 ($7.50 a month, 17% off) and Team annually $290 ($24.17 a month, 17% off). Benefits identical to the matching monthly plans." }
         ]
       },
       {
         "id": "comparison",
         "title": "How the plans differ",
-        "body": "The difference is only the cloud rewrite and its quota.",
+        "body": "Download a 30-day template for free. Every tier includes the on-device LinkedIn profile review, and Pro and Team add personalized AI strategies and rewrites. Each successful request uses one credit from the same monthly allowance.",
         "table": {
           "caption": "Free vs paid comparison",
           "columns": ["Capability", "Free", "Pro", "Team"],
           "rows": [
             { "cells": ["Item-by-item scoring (headline, summary, core keywords, and more)", "Unlimited", "Unlimited", "Unlimited"], "status": "working", "recordKey": "pricing-score-rows", "observedAt": "2026-12-11" },
             { "cells": ["Where it runs", "Locally — the free tier never leaves your device", "In the cloud — input is sent to this site's server", "In the cloud — input is sent to this site's server"], "status": "working", "recordKey": "pricing-runs-where", "observedAt": "2026-12-11" },
-            { "cells": ["Cloud rewrites / month", "0", "200", "600"], "status": "working", "recordKey": "pricing-quota", "observedAt": "2026-12-11" },
+            { "cells": ["AI credits / month", "0", "200", "600"], "status": "working", "recordKey": "pricing-quota", "observedAt": "2026-12-11" },
             { "cells": ["Sign-up required", "No", "Yes", "Yes"], "status": "working", "recordKey": "pricing-signin", "observedAt": "2026-12-11" }
           ],
           "lastCheckedAt": "2026-12-11"
@@ -43,10 +43,14 @@
       {
         "id": "cta",
         "title": "Get started",
-        "body": "Every plan checks out through secure payment and can be cancelled anytime. Start with the free tier's item-by-item scoring to see where your profile falls short, then decide whether the cloud rewrite is worth it."
+        "body": "Every plan checks out through secure payment and can be cancelled anytime. Start with the free tier's item-by-item scoring to see where your profile falls short, work through the [LinkedIn profile review](/profile/) checklist field by field, and come back to the [free LinkedIn profile review tool](/) to re-score — then decide whether the cloud rewrite is worth it."
       }
     ],
     "faq": [
+      {
+        "question": "How much does a LinkedIn profile review cost?",
+        "answer": "Nothing. The on-device LinkedIn profile review — item-by-item scoring of your headline, About, core keywords, skills, and experience — is free and unlimited, with no sign-up. LinkedIn optimizer pricing only applies to the paid cloud rewrite: Pro is $2 for the first month, then $9/month, and Team is $29/month."
+      },
       {
         "question": "How does the $2 first month for Pro work?",
         "answer": "New customers pay $2 for the first month, then it renews automatically at $9/month. You can cancel when the first month ends; only if you don't cancel does the $9/month continue. Annual plans are a single $90 payment, renewing once a year thereafter."
@@ -72,16 +76,18 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Product",
+          "@type": "Service",
           "name": "LinkedIn Optimizer Pro",
-          "description": "The Pro tier of the LinkedIn optimization tool: 200 high-quality cloud rewrites a month, including item-by-item scoring.",
-          "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
+          "description": "The Pro tier of the LinkedIn optimization tool: 200 high-quality AI credits a month, including item-by-item scoring.",
+          "provider": { "@type": "Organization", "name": "LinkedIn Optimizer" },
+          "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://linkedinoptimizer.org/pricing/" }
         },
         {
-          "@type": "Product",
+          "@type": "Service",
           "name": "LinkedIn Optimizer Team",
-          "description": "The Team tier of the LinkedIn optimization tool: 600 high-quality cloud rewrites a month.",
-          "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
+          "description": "The Team tier of the LinkedIn optimization tool: 600 high-quality AI credits a month.",
+          "provider": { "@type": "Organization", "name": "LinkedIn Optimizer" },
+          "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://linkedinoptimizer.org/pricing/" }
         },
         {
           "@type": "FAQPage",
@@ -96,7 +102,7 @@
   },
   "zh": {
     "title": "LinkedIn 优化收费：免费评分与专业版价格 | Linkedin 优化",
-    "description": "Linkedin 优化提供免费设备端逐项评分，无需注册。需要云端高质量改写可选专业版，首月 $2，之后 $9/月，200 次云端改写，随时可取消。",
+    "description": "Linkedin 优化提供免费设备端逐项评分，无需注册。需要云端高质量改写可选专业版，首月 $2，之后 $9/月，200 次 AI 额度，随时可取消。",
     "h1": "Linkedin 优化收费：先免费评分，再按需付费",
     "heroText": "免费版在你的设备上完成 LinkedIn 优化评分，不用注册，不限次数。需要几秒拿到可直接发布的改写结果时，再选专业版或团队版。",
     "ctas": [
@@ -109,22 +115,22 @@
         "body": "三个方案，按用量付费，没有隐藏费用。",
         "items": [
           { "title": "免费版", "body": "$0。在你的设备上逐项评分：专业标题、个人简介、核心关键词、技能与经历。无需注册，免费档全程不出设备，不限次数。" },
-          { "title": "专业版", "body": "首月 $2，之后恢复标准月价。每月 200 次云端改写：更强的云端模型把评分建议改写成地道、可直接发布的中文文案，几秒返回。随时可取消。" },
-          { "title": "团队版", "body": "$29/月。每月 600 次云端改写，适合帮整个团队或多个客户做 LinkedIn 优化的 HR、销售主管和运营。随时可取消。" },
+          { "title": "专业版", "body": "首月 $2，之后恢复标准月价。每月 200 次 AI 额度：更强的云端模型把评分建议改写成地道、可直接发布的中文文案，几秒返回。随时可取消。" },
+          { "title": "团队版", "body": "$29/月。每月 600 次 AI 额度，适合帮整个团队或多个客户做 LinkedIn 优化的 HR、销售主管和运营。随时可取消。" },
           { "title": "年付省两个月", "body": "专业版年付 $90（合每月 $7.50，省 17%），团队版年付 $290（合每月 $24.17，省 17%）。权益与对应月付方案相同。" }
         ]
       },
       {
         "id": "comparison",
         "title": "方案差别",
-        "body": "两版的差别只在云端改写和配额。",
+        "body": "可免费下载 30 天选题模板。专业版和团队版支持 AI 个性化策略与改写，二者共用月额度，每次成功生成扣一次。",
         "table": {
           "caption": "免费版与付费版对比",
           "columns": ["能力", "免费版", "专业版", "团队版"],
           "rows": [
             { "cells": ["逐项评分（专业标题、个人简介、核心关键词等）", "不限次数", "不限次数", "不限次数"], "status": "working", "recordKey": "pricing-score-rows", "observedAt": "2026-12-11" },
             { "cells": ["运行位置", "本地，免费档全程不出设备", "云端，输入发送到本站服务器", "云端，输入发送到本站服务器"], "status": "working", "recordKey": "pricing-runs-where", "observedAt": "2026-12-11" },
-            { "cells": ["云端改写条数 / 月", "0", "200", "600"], "status": "working", "recordKey": "pricing-quota", "observedAt": "2026-12-11" },
+            { "cells": ["AI 额度 / 月", "0", "200", "600"], "status": "working", "recordKey": "pricing-quota", "observedAt": "2026-12-11" },
             { "cells": ["是否需要注册", "否", "是", "是"], "status": "working", "recordKey": "pricing-signin", "observedAt": "2026-12-11" }
           ],
           "lastCheckedAt": "2026-12-11"
@@ -144,16 +150,18 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Product",
+          "@type": "Service",
           "name": "Linkedin 优化 专业版",
           "description": "LinkedIn 优化工具的专业版：每月 200 次云端高质量改写，含逐项评分。",
-          "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
+          "provider": { "@type": "Organization", "name": "LinkedIn Optimizer" },
+          "offers": { "@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://linkedinoptimizer.org/zh/pricing/" }
         },
         {
-          "@type": "Product",
+          "@type": "Service",
           "name": "Linkedin 优化 团队版",
           "description": "LinkedIn 优化工具的团队版：每月 600 次云端高质量改写。",
-          "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://site.example/pricing/" }
+          "provider": { "@type": "Organization", "name": "LinkedIn Optimizer" },
+          "offers": { "@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://linkedinoptimizer.org/zh/pricing/" }
         },
         {
           "@type": "FAQPage",

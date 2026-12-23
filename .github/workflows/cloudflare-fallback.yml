@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 20
     env:
       TARGET: ${{ inputs.target }}
+      NEXT_PUBLIC_SITE_URL: ${{ inputs.target == 'production' && 'https://linkedinoptimizer.org' || 'https://linkedin-preview.yueliangjiejie520.workers.dev' }}
       NEXT_PUBLIC_BUILD_ENV: ${{ inputs.target }}
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +38,10 @@ jobs:
       - run: npm run build
       - run: |
           test -s dist/pricing/index.html
+          for page in linkedin-content-calendar zh/linkedin-content-calendar; do
+            grep -Fq "<loc>$NEXT_PUBLIC_SITE_URL/$page/</loc>" dist/sitemap.xml
+            grep -Fq "rel=\"canonical\" href=\"$NEXT_PUBLIC_SITE_URL/$page/\"" "dist/$page/index.html"
+          done
           ./node_modules/.bin/wrangler deploy --env "$TARGET" --keep-vars --dry-run
       - name: Reject stale builds
         if: inputs.publish

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import MemberRewrite from "./MemberRewrite";
 import { editDraft } from "@/lib/draft";
+import { track } from "@/lib/shipsite-events";
 import { PrimaryAction, ToolFrame } from "@/components/Layout";
 import {
   DIM_ORDER,
@@ -239,8 +240,11 @@ export default function ScoreRewriteTool({
   const [partial, setPartial] = useState<DimResult[]>([]);
   const [result, setResult] = useState<ScoreResult | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [errorReason, setErrorReason] = useState("");
   const textRef = useRef<HTMLTextAreaElement | null>(null);
   const runIdRef = useRef(0);
+  // Measurement: starts on this page load, so a later start carries retry.
+  const startsRef = useRef(0);
 
   const ready = text.trim().length > 0;
   const working = phase === "working";
@@ -269,7 +273,13 @@ export default function ScoreRewriteTool({
     }
     if (working) return;
     const runId = ++runIdRef.current;
+    const retry = startsRef.current > 0;
+    startsRef.current += 1;
+    // The visitor starts the core action now: one task_start at this moment
+    // through the shared helper, never on mount or page load.
+    track("task_start", retry ? { task, retry: true } : { task });
     setPhase("working");
+    setErrorReason("");
     setResult(null);
     setPartial([]);
     setDoneCount(0);
@@ -289,8 +299,14 @@ export default function ScoreRewriteTool({
       setDoneCount(totalDims);
       setResult(scoreAll(task, text, s));
       setPhase("done");
+      // The result is on screen now: one task_complete at this moment.
+      track("task_complete", { task });
     } catch {
-      if (runId === runIdRef.current) setPhase("error");
+      if (runId === runIdRef.current) {
+        setErrorReason("compute_error");
+        track("task_error", { task, reason: "compute_error" });
+        setPhase("error");
+      }
     }
   }, [text, working, task, s, totalDims]);
 
@@ -378,6 +394,8 @@ export default function ScoreRewriteTool({
             void run();
             return;
           }
+          setErrorReason("empty_input");
+          track("task_error", { task, reason: "empty_input" });
           setPhase("error");
           textRef.current?.focus();
         }}
@@ -456,6 +474,7 @@ export default function ScoreRewriteTool({
         id="score-tool"
       label={s.toolLabel}
       state={phase === "working" ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle"}
+        error={phase === "error" ? errorReason || "invalid_input" : undefined}
         input={input}
         result={resultPart}
       />

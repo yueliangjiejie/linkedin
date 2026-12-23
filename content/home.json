@@ -8,6 +8,48 @@
       { "label": "Paste text, start a free score", "href": "/", "primary": true },
       { "label": "See Pro pricing", "href": "/pricing/", "primary": false }
     ],
+    "toolFollow": [
+      {
+        "id": "what-is-linkedin-optimization",
+        "title": "What is LinkedIn optimization? (direct answer)",
+        "body": "LinkedIn optimization means improving your headline, About section, experience, and post openings item by item, against how LinkedIn search and recruiters actually read them, so the right clients and recruiters find you and trust you faster. The method: score each dimension against published rules first, then fix every deduction. The scorer above applies exactly these eight rules in your browser and returns copy-ready before/after rewrites."
+      },
+      {
+        "id": "scored-example",
+        "title": "A real example, scored by the published rules",
+        "body": "Scored below is the scorer's own sample text (press “Insert sample text” to load the same one, with the optimizer set to “Profile”). Every number can be recomputed against the rules table on this page:",
+        "items": [
+          { "title": "Photo & banner: 15 / 15", "body": "This dimension is verified manually on LinkedIn; the scorer deducts nothing here." },
+          { "title": "Headline: 12 / 12", "body": "The first sentence already says who you help (“helping companies go global”) and stays within the length rules." },
+          { "title": "Summary: 15 / 15", "body": "The length sits inside the 100–800 range, concrete numbers are present, and the text does not open with a greeting." },
+          { "title": "Core keywords: 12 / 12", "body": "Detected search terms include marketing, growth, content, brand, data, SEO, B2B, and SaaS — well over two." },
+          { "title": "Experience & skills: 12 / 12", "body": "Result sentences with numbers are present: “from zero to 80,000 visits” and “92% client renewal rate”." },
+          { "title": "Post hooks: 12 / 12", "body": "The first line is nine words — not a greeting, not an announcement, and short enough to avoid being folded in the feed." },
+          { "title": "AI tone: 10 / 12", "body": "One stacked parallel run (“…, …, and …”) deducts 2 points under the rules." },
+          { "title": "Profile completeness: 8 / 10", "body": "Five of six conditions are met (numbers, keywords, headline claim, hook, length); AI cleanup is still missing — 10 × 5 ÷ 6 ≈ 8." },
+          { "title": "Total: 96 / 100", "body": "The eight dimensions add up: 15 + 12 + 15 + 12 + 12 + 12 + 10 + 8 = 96. Paste the same text into the scorer above and you get exactly this scorecard." }
+        ]
+      },
+      {
+        "id": "rewrite-compare",
+        "title": "Before / after for this example",
+        "body": "The example triggers one rewrite suggestion: break the stacked parallel run into short sentences, each carrying a number or an example. Applying it gives:",
+        "compare": {
+          "caption": "Sample text: before / after",
+          "columns": ["Before", "After"],
+          "rows": [
+            { "cells": ["8 years in B2B marketing helping companies go global. Led a 3-person team that grew organic website traffic from zero to 80,000 visits a month, with a 92% client renewal rate. Specialized in SEO, LinkedIn content systems, and brand positioning for 20 SaaS companies. Committed to data-driven growth, so every post ships with numbers behind it.", "8 years in B2B marketing helping companies go global. Led a 3-person team that grew organic website traffic from zero to 80,000 visits a month, with a 92% client renewal rate. I work in SEO. I build LinkedIn content systems. 20 SaaS companies used them for brand positioning. Committed to data-driven growth, so every post ships with numbers behind it."] }
+          ]
+        }
+      },
+      {
+        "id": "try-the-scorer",
+        "title": "Paste your own profile into the scorer",
+        "body": "Paste your About section, headline, or the full text of a post into the scorer above, pick “Profile” or “Post”, and get the eight-dimension scorecard with per-item rewrites in seconds. Revise and score again — unlimited, no sign-up. When you want a full cloud rewrite, tiers and costs are on the [pricing page](/pricing/).",
+        "note": "Free scorer: paste your profile or post text, get scored against the published eight-dimension rules with before/after rewrites.",
+        "cta": { "label": "Back to the scorer — paste something and try it", "href": "/#tool" }
+      }
+    ],
     "sections": [
       {
         "id": "tool",
@@ -159,6 +201,48 @@
     "ctas": [
       { "label": "粘贴文本，开始免费评分", "href": "/", "primary": true },
       { "label": "查看专业版", "href": "/pricing/", "primary": false }
+    ],
+    "toolFollow": [
+      {
+        "id": "what-is-linkedin-optimization",
+        "title": "LinkedIn 优化是什么（直接回答）",
+        "body": "LinkedIn 优化指按平台的检索与招聘逻辑，逐项改进专业标题、个人简介、经历与帖子开头，让目标客户和招募者更容易搜到你、也更快信任你。做法是先按公开规则逐项评分，再按每条扣分理由改写：本页上方的评分器就按这八个维度在浏览器里打分，并给出可直接复制替换原文的改写对照。"
+      },
+      {
+        "id": "scored-example",
+        "title": "按公开评分规则算分的一条真实示例",
+        "body": "用评分器自带的示例文本（点「填入示例文本」可填入同一份，优化对象选「个人主页」）按公开规则逐维计算，每个数字都能对照本页评分表复算：",
+        "items": [
+          { "title": "头像与封面：15 / 15", "body": "这一维需在 LinkedIn 上人工核对，评分器不扣分。" },
+          { "title": "专业标题：8 / 12", "body": "第一句「深耕 B2B 出海营销 8 年。」只有背景、没有「为谁做什么」的价值主张，按规则扣 4 分。" },
+          { "title": "个人简介：15 / 15", "body": "全文 106 字落在 100–800 字区间，含具体数字，开头不是寒暄。" },
+          { "title": "核心关键词：12 / 12", "body": "检测到「增长」「数据」「营销」「出海」「内容」「品牌」与「SEO」「SaaS」等行业搜索词，数量超过 2 个。" },
+          { "title": "经历与技能：12 / 12", "body": "有「从 0 到每月 8 万次访问」「续约率 92%」等结果句。" },
+          { "title": "帖子钩子：12 / 12", "body": "首行「深耕 B2B 出海营销 8 年。」共 12 字，不是寒暄或宣告式开头，也没有长到被折叠。" },
+          { "title": "去 AI 味：8 / 12", "body": "命中「深耕」「致力于」两处套话，按规则各扣 2 分、共扣 4 分。" },
+          { "title": "档案完整度：7 / 10", "body": "六项条件满足四项（有数字、关键词达标、钩子达标、篇幅达标），缺标题价值主张与套话清理，10 × 4 ÷ 6 ≈ 7 分。" },
+          { "title": "总分：89 / 100", "body": "八个维度得分相加：15 + 8 + 15 + 12 + 12 + 12 + 8 + 7 = 89。把同一份文本粘进上方评分器，得到的正是这组分数。" }
+        ]
+      },
+      {
+        "id": "rewrite-compare",
+        "title": "这条示例的前后改写对照",
+        "body": "示例触发了两条改写建议：标题补一句「为谁做什么」，删掉「深耕」「致力于」两处套话。按建议改写后如下：",
+        "compare": {
+          "caption": "示例文本：改写前 / 改写后",
+          "columns": ["改写前", "改写后"],
+          "rows": [
+            { "cells": ["深耕 B2B 出海营销 8 年。带领 3 人团队把官网自然流量从 0 做到每月 8 万次访问，客户续约率 92%。擅长 SEO、LinkedIn 内容矩阵与品牌定位，服务过 20 家 SaaS 企业。致力于用数据驱动增长，让每一次发布都有据可依。", "B2B 出海营销顾问｜帮 SaaS 企业搭建 LinkedIn 获客渠道。带领 3 人团队把官网自然流量从 0 做到每月 8 万次访问，客户续约率 92%。擅长 SEO、LinkedIn 内容矩阵与品牌定位，服务过 20 家 SaaS 企业。用数据决定每一次发布，8 年服务 20 家企业的结果都有数字可查。"] }
+          ]
+        }
+      },
+      {
+        "id": "try-the-scorer",
+        "title": "把自己的档案贴进评分器试一试",
+        "body": "把你的个人简介、专业标题或一段帖子全文粘进上方评分器，选「个人主页」或「帖子」，几秒得到八维得分和逐条改写对照；改一段再评一次，不限次数、不用注册。需要云端整段改写时，档位与费用见[定价页](/pricing/)。",
+        "note": "免费评分器：粘贴档案或帖子文本，按公开八维规则打分并给前后改写。",
+        "cta": { "label": "回到评分器，粘一段试试", "href": "/#tool" }
+      }
     ],
     "sections": [
       {

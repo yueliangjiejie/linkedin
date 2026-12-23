@@ -14,6 +14,7 @@ import {
   type ScoreResult,
 } from "@/lib/scoring";
 import { fill, type TaskId, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 const TICK_MS = 140;
 const RING_C = 289.03;
@@ -241,6 +242,8 @@ export default function ScoreRewriteTool({
   const [copied, setCopied] = useState<string | null>(null);
   const textRef = useRef<HTMLTextAreaElement | null>(null);
   const runIdRef = useRef(0);
+  // Starts of the core action on this page; the second and later ones carry retry: true.
+  const startsRef = useRef(0);
 
   const ready = text.trim().length > 0;
   const working = phase === "working";
@@ -269,6 +272,10 @@ export default function ScoreRewriteTool({
     }
     if (working) return;
     const runId = ++runIdRef.current;
+    startsRef.current += 1;
+    // The Events contract: task_start at the moment the visitor starts the core action, through the one
+    // shared helper; the kit's data-state watcher deduplicates against this report, so it posts exactly once.
+    track("task_start", startsRef.current > 1 ? { retry: true } : {});
     setPhase("working");
     setResult(null);
     setPartial([]);
@@ -289,8 +296,13 @@ export default function ScoreRewriteTool({
       setDoneCount(totalDims);
       setResult(scoreAll(task, text, s));
       setPhase("done");
+      // task_complete when the result is actually there, once per run that started; never on a render or restore.
+      track("task_complete");
     } catch {
-      if (runId === runIdRef.current) setPhase("error");
+      if (runId === runIdRef.current) {
+        setPhase("error");
+        track("task_error", { reason: "score_failed" });
+      }
     }
   }, [text, working, task, s, totalDims]);
 

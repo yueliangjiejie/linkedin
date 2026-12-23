@@ -259,8 +259,21 @@ export function pageView(): void {
   if (first && host !== w.location.hostname && navigation?.type !== "reload") {
     props.entrance = true;
     if (host) props.referrer = host;
-    const utm = new URLSearchParams(w.location.search).get("utm_source");
-    if (utm && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(utm)) props.utm_source = utm.toLowerCase();
+    // The entrance's campaign labels: only the allowlisted short utm keys,
+    // a clean placement code for utm_content — never an address or a query.
+    const query = new URLSearchParams(w.location.search);
+    const label = (key: string): string => {
+      const value = query.get(key) || "";
+      return /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(value) ? value.toLowerCase() : "";
+    };
+    const source = label("utm_source");
+    if (source) props.utm_source = source;
+    const medium = label("utm_medium");
+    if (medium) props.utm_medium = medium;
+    const campaign = label("utm_campaign");
+    if (campaign) props.utm_campaign = campaign;
+    const placement = label("utm_content");
+    if (placement) props.utm_content = placement;
   }
   // Record the entrance before the visitor can open checkout, even if
   // navigation happens during the usual own-helper detection delay.

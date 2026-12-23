@@ -14,6 +14,7 @@ import {
   type ScoreResult,
 } from "@/lib/scoring";
 import { fill, type TaskId, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 const TICK_MS = 140;
 const RING_C = 289.03;
@@ -241,6 +242,8 @@ export default function ScoreRewriteTool({
   const [copied, setCopied] = useState<string | null>(null);
   const textRef = useRef<HTMLTextAreaElement | null>(null);
   const runIdRef = useRef(0);
+  /** Runs started on this page load, so a later start reports retry=true. */
+  const startedRunsRef = useRef(0);
 
   const ready = text.trim().length > 0;
   const working = phase === "working";
@@ -269,6 +272,13 @@ export default function ScoreRewriteTool({
     }
     if (working) return;
     const runId = ++runIdRef.current;
+    // The visitor starts the tool: the shared helper reports task_start at
+    // this moment, and the kit's watcher drops its own report of the same
+    // step, so the run still counts exactly once.
+    const startProps: { retry?: boolean } = {};
+    if (startedRunsRef.current > 0) startProps.retry = true;
+    track("task_start", startProps);
+    startedRunsRef.current += 1;
     setPhase("working");
     setResult(null);
     setPartial([]);
@@ -289,8 +299,16 @@ export default function ScoreRewriteTool({
       setDoneCount(totalDims);
       setResult(scoreAll(task, text, s));
       setPhase("done");
+      // The result is there: task_complete is reported at this moment, once
+      // for this run (an abandoned run returns above and reports nothing).
+      track("task_complete");
     } catch {
-      if (runId === runIdRef.current) setPhase("error");
+      if (runId === runIdRef.current) {
+        setPhase("error");
+        // The core action failed: a short code of the site's own — never the
+        // error's text or anything the visitor gave.
+        track("task_error", { reason: "scoring_failed" });
+      }
     }
   }, [text, working, task, s, totalDims]);
 

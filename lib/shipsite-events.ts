@@ -21,6 +21,10 @@ type Recorded = { name: string; path: string; at: string; props?: Props; kit?: b
 const canonical = (name: string) => Object.prototype.hasOwnProperty.call(eventAliases, name) ? eventAliases[name] : name;
 const NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const ROUTE = "/api/_site/events";
+/** An entrance's campaign labels: short plain words only, and utm_content
+ * only ever a Shipsite placement code. Never a URL or a visitor identifier. */
+const UTM_LABEL = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
+const PLACEMENT_CODE = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
 /** The same step of the same attempt on the same page within this long is one step. */
 const REPEAT_MS = 1_000;
 /** How long the kit waits for the site's own helper to report a step it saw, before it reports it itself. */
@@ -259,8 +263,22 @@ export function pageView(): void {
   if (first && host !== w.location.hostname && navigation?.type !== "reload") {
     props.entrance = true;
     if (host) props.referrer = host;
-    const utm = new URLSearchParams(w.location.search).get("utm_source");
-    if (utm && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(utm)) props.utm_source = utm.toLowerCase();
+    // The entrance's campaign labels, each kept only when short and plain;
+    // utm_content carries a Shipsite placement code. The page address, its
+    // query string and any visitor identifier are never attached.
+    const params = new URLSearchParams(w.location.search);
+    const label = (key: string, re: RegExp): string => {
+      const value = (params.get(key) || "").trim();
+      return re.test(value) ? value.toLowerCase() : "";
+    };
+    const utmSource = label("utm_source", UTM_LABEL);
+    if (utmSource) props.utm_source = utmSource;
+    const utmMedium = label("utm_medium", UTM_LABEL);
+    if (utmMedium) props.utm_medium = utmMedium;
+    const utmCampaign = label("utm_campaign", UTM_LABEL);
+    if (utmCampaign) props.utm_campaign = utmCampaign;
+    const utmContent = label("utm_content", PLACEMENT_CODE);
+    if (utmContent) props.utm_content = utmContent;
   }
   // Record the entrance before the visitor can open checkout, even if
   // navigation happens during the usual own-helper detection delay.

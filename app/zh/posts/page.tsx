@@ -47,6 +47,14 @@ type ZhPostsContent = {
 // canonical and preview noindex included.
 const CANONICAL_PATH = "/zh/posts/";
 
+// SEO strings pinned by the 2026-12-24 growth plan: the exported <title>,
+// meta description and their og mirrors are authored here so the head ships
+// exactly the specified copy instead of content/zh-posts.json's builder
+// defaults. Nothing else on the page changes.
+const PAGE_TITLE = "LinkedIn 帖子优化：免费逐项评分与逐句改写 | LinkedIn Optimizer";
+const PAGE_DESCRIPTION =
+  "在浏览器里免费检查 LinkedIn 帖子：开头、关键词、语气逐项评分，贴入即得逐句改写建议，文本不上传，无需注册。";
+
 export default function ZhPostsPage() {
   const c = zhPostsContent as ZhPostsContent;
   const s = uiStringsFor("zh");
@@ -58,8 +66,8 @@ export default function ZhPostsPage() {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{c.title}</title>
-        <meta name="description" content={c.description} />
+        <title>{PAGE_TITLE}</title>
+        <meta name="description" content={PAGE_DESCRIPTION} />
         <link rel="canonical" href={canonical} />
         <meta
           name="robots"
@@ -68,8 +76,8 @@ export default function ZhPostsPage() {
         <meta property="og:site_name" content={siteConfig.brandName} />
         <meta property="og:type" content="article" />
         <meta property="og:locale" content={ogLocaleFor("zh")} />
-        <meta property="og:title" content={c.title} />
-        <meta property="og:description" content={c.description} />
+        <meta property="og:title" content={PAGE_TITLE} />
+        <meta property="og:description" content={PAGE_DESCRIPTION} />
         <meta property="og:url" content={canonical} />
         {ogImage ? <meta property="og:image" content={ogImage} /> : null}
       </head>

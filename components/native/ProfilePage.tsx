@@ -1,8 +1,6 @@
 import { pageLanguage } from "@/lib/i18n";
 import type { Route } from "@/lib/content";
 import { inline, Points } from "@/components/Layout";
-import ScoreRewriteTool from "./ScoreRewriteTool";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 
@@ -25,13 +23,15 @@ type ProfileContent = {
 };
 type ProfilePageProps = { route: Route; content: unknown; config: unknown };
 
-// Chinese post-optimization chapters (strat-2026-12-18-cd8ac92e): the full
-// guide — scorer, hooks, de-AI, examples, rules, checks — moves to the
-// dedicated /zh/posts/ page, and the Chinese profile page keeps a short
-// handoff in its place. This shrink only ships in the same merge as that
-// page, never on its own. The handoff keeps the live section title and the
-// #post-scorer anchor so inbound links keep resolving; the English page
-// stays on the live version verbatim, embedded post scorer included.
+// Post-optimization chapters (strat-2026-12-17-f9eafa43): the full guide —
+// scorer, hooks, de-AI, examples, rules, checks — no longer renders on the
+// profile page in either language. In its place the page keeps a single
+// handoff section pointing at the homepage tool's post mode (the #tool
+// anchor on the root home page), never at the dedicated Chinese posts page.
+// The teaching sections stay in content/profile.json untouched — the shrink
+// is render-level — and it only ships in the same batch as that page, never
+// on its own. The handoff keeps the #post-scorer anchor so inbound links
+// keep resolving.
 const POST_SECTION_IDS = new Set([
   "post-scorer",
   "hook-writing",
@@ -47,21 +47,17 @@ const POST_SECTION_IDS = new Set([
  * document family as /pricing/: shared header, footer, doc article, the
  * kit's Points for item lists and the open FAQ. The content's call-to-action
  * points at the homepage tool, so "/" maps to "/#tool" like every other page
- * does. On the Chinese page the post-optimization chapters render as one
- * handoff section to /zh/posts/; the English page renders the content
- * verbatim.
+ * does. The post-optimization chapters render as one handoff section to the
+ * homepage tool's post mode (/#tool) in both languages.
  */
 export default function ProfilePage({ route, content }: ProfilePageProps) {
   const zh = pageLanguage(route.path) === "zh";
   const c = content as ProfileContent;
   const allSections = c.sections ?? [];
   const postScorer = allSections.find((section) => section.id === "post-scorer");
-  const sections = zh
-    ? allSections.filter((section) => !POST_SECTION_IDS.has(section.id))
-    : allSections;
+  const sections = allSections.filter((section) => !POST_SECTION_IDS.has(section.id));
   const faq = c.faq ?? [];
   const ctas = c.ctas ?? [];
-  const toolStrings = uiStringsFor(pageLanguage(route.path));
 
   return (
     <>
@@ -129,19 +125,34 @@ export default function ProfilePage({ route, content }: ProfilePageProps) {
                   ) : null}
                 </>
               ) : null}
-              {section.id === "post-scorer" ? <ScoreRewriteTool language={pageLanguage(route.path)} labels={toolStrings} initialTask="post" /> : null}
               {section.items ? (
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
               ) : null}
             </section>
           ))}
-          {zh && postScorer ? (
+          {postScorer ? (
             <section id="post-scorer" className="doc-section">
-              {postScorer.title ? <h2>{postScorer.title}</h2> : null}
+              <h2>{zh ? "帖子优化：用首页工具打分并逐句改写" : "Post optimization: score and rewrite it with the homepage tool"}</h2>
               <p>
-                LinkedIn 帖子优化的完整评分与逐句改写已移至
-                <a href="/zh/posts/">帖子优化专页</a>
-                ：贴入帖子全文，即可按公开的八维规则打分，并逐句给出「改前 → 改后」改写对照。
+                {zh ? (
+                  <>
+                    首行钩子、去 AI 味、改前改后对照，这些帖子写法不再逐节展开：把帖子全文粘进
+                    <a href="/#tool">首页的免费评分工具</a>
+                    ，把优化对象切到「帖子」，就会按公开的八维规则打分，并对每个问题逐句给出「改前 → 改后」改写；计算在你的浏览器里完成，不用注册，也没有次数限制。帖子改好后，回到
+                    <a href="#checklist">完整清单</a>
+                    ，把个人主页一并过一遍。
+                  </>
+                ) : (
+                  <>
+                    The post-writing chapters that used to live here — first-line hooks, removing the AI tone, before/after comparisons, the deduction rules — no longer get sections of their own. Paste the full post into
+                    {" "}
+                    <a href="/#tool">the homepage tool</a>
+                    {" "}with the task switched to post mode: it scores the post against the public eight-dimension rules and returns a sentence-by-sentence before → after rewrite for every flagged line. The computation runs in your browser — no sign-up, no usage limit. When the post reads right, return to the
+                    {" "}
+                    <a href="#checklist">full checklist</a>
+                    {" "}above and give your profile the same pass.
+                  </>
+                )}
               </p>
             </section>
           ) : null}

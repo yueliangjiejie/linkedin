@@ -282,7 +282,7 @@ export default function HomePage({ route, content, config }: HomePageProps) {
           </p>
           <p>
             {zh ? "LinkedIn 优化收费多少、免费范围有多大，" : "Wondering what LinkedIn optimization costs and what stays free? The "}
-            <a href={zh ? "/zh/pricing-guide/" : "/pricing-guide/"}>{zh ? "收费指南" : "pricing guide"}</a>
+            <a href="/pricing/">{zh ? "收费指南" : "Pricing"}</a>
             {zh ? "按档位逐条讲清。" : " walks through it tier by tier."}
           </p>
         </Section>

@@ -8,7 +8,10 @@ import zhPostsContent from "../content/zh-posts.json";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const primary: MetadataRoute.Sitemap = siteConfig.routes.filter((route) => route.index !== false).map((route) => ({
+  // /pricing-guide/ moved to /pricing/ (301 at the edge): the retired
+  // address stays out of the sitemap, for the root routes and every locale.
+  const retired = (path: string) => normalizeRoutePath(path) === "/pricing-guide";
+  const primary: MetadataRoute.Sitemap = siteConfig.routes.filter((route) => route.index !== false && !retired(route.path)).map((route) => ({
     url: absoluteSiteUrl(route.path === "/" ? "/" : route.path),
     // The page's own last content change (written when its words are), never the build time.
     ...(route.lastModified ? { lastModified: route.lastModified } : {}),
@@ -18,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Locale pages ship in the same sitemap under their public /{code}/ paths;
   // a site without locales contributes nothing here.
   const locales: MetadataRoute.Sitemap = (siteConfig.locales ?? []).flatMap((locale) =>
-    locale.routes.filter((route) => route.index !== false).map((route) => ({
+    locale.routes.filter((route) => route.index !== false && !retired(route.path)).map((route) => ({
       url: absoluteSiteUrl(localePublicPath(locale.code, route.path)),
       ...(route.lastModified ? { lastModified: route.lastModified } : {}),
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,

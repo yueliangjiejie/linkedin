@@ -47,13 +47,23 @@ type ZhPostsContent = {
 // canonical and preview noindex included.
 const CANONICAL_PATH = "/zh/posts/";
 
-// SEO strings pinned by the 2026-12-24 growth plan: the exported <title>,
-// meta description and their og mirrors are authored here so the head ships
-// exactly the specified copy instead of content/zh-posts.json's builder
-// defaults. Nothing else on the page changes.
+// SEO strings pinned by the 2026-12-26 growth plan: the route's exported
+// metadata below plus their og mirrors. Page metadata overrides
+// app/layout.tsx's "Shipsite Generated Site" default in the exported head —
+// an explicit <title> inside this document's JSX never beat it, which is why
+// the 2026-12-24 copy never reached the live head. Nothing else on the page
+// changes.
 const PAGE_TITLE = "LinkedIn 帖子优化：免费逐项评分与逐句改写 | LinkedIn Optimizer";
 const PAGE_DESCRIPTION =
-  "在浏览器里免费检查 LinkedIn 帖子：开头、关键词、语气逐项评分，贴入即得逐句改写建议，文本不上传，无需注册。";
+  "粘入帖子全文，浏览器内免费逐项评分与逐句改写，文本不上传；八维评分规则全部公开，钩子与去 AI 味逐条给出改前改后对照，复制即可替换。";
+
+// Next injects these into the exported head ahead of the layout default, so
+// /zh/posts ships exactly this title and description; every other route
+// keeps the root layout's metadata untouched.
+export const metadata = {
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+};
 
 export default function ZhPostsPage() {
   const c = zhPostsContent as ZhPostsContent;
@@ -66,8 +76,9 @@ export default function ZhPostsPage() {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{PAGE_TITLE}</title>
-        <meta name="description" content={PAGE_DESCRIPTION} />
+        {/* The <title> and meta description come from the route's exported
+            metadata above, ahead of the layout default in the exported head;
+            the rest of this document's head stays authored. */}
         <link rel="canonical" href={canonical} />
         <meta
           name="robots"

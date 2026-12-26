@@ -171,6 +171,12 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestPath = new URL(request.url).pathname;
     if (requestPath === "/api" || requestPath.startsWith("/api/")) return apiResponse(request, env);
+    // /pricing-guide/ moved to /pricing/ (2026-12-25): the retired address
+    // answers 301 to the canonical trailing-slash URL — with or without its
+    // own slash — before the assets layer ever sees the request.
+    if (requestPath === "/pricing-guide" || requestPath === "/pricing-guide/") {
+      return new Response(null, { status: 301, headers: { Location: "/pricing/", "Cache-Control": "public, max-age=3600" } });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
